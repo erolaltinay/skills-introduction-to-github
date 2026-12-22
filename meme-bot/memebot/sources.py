@@ -1,4 +1,5 @@
 """Read-only clients for the public market data APIs."""
+import http.client
 import json
 import os
 import time
@@ -58,7 +59,7 @@ class Http:
                 error = f"HTTP {e.code}"
                 if e.code != 429 and e.code < 500:
                     break
-            except (OSError, ValueError) as e:
+            except (OSError, ValueError, http.client.HTTPException) as e:
                 error = str(e)
             if attempt < tries - 1:
                 time.sleep(2 * (attempt + 1))

@@ -15,6 +15,7 @@ def main():
     ap.add_argument("--config", help="ayar dosyasi (JSON)")
     ap.add_argument("--data", default="data", help="kayit klasoru")
     args = ap.parse_args()
+    sys.stdout.reconfigure(errors="replace")  # emoji symbols on Windows consoles
     try:
         cfg = Config.load(args.config)
     except (OSError, ValueError, TypeError) as e:

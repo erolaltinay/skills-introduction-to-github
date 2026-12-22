@@ -188,3 +188,28 @@ def test_config_rejects_typos(tmp_path):
     f.write_text(json.dumps(dict(stop_los_pct=5)))
     with pytest.raises(ValueError):
         Config.load(f)
+
+
+def test_outage_is_not_a_total_loss(tmp_path):
+    bot, t = make(tmp_path, FakeMarket([coin()], prices=[1] + [ApiError("down")] * 300 + [1]))
+    assert bot.try_buy(bot.scan()[0])
+    t[0] += 8 * 3600  # computer slept
+    for _ in range(301):
+        bot.watch()
+    assert bot.s.trades[0]["reason"] == "sure doldu" and bot.s.trades[0]["pnl_pct"] > -5
+
+
+def test_unexpected_error_does_not_stop_the_bot(tmp_path):
+    m = FakeMarket([coin()])
+    real, calls = m.coins, []
+
+    def flaky(addresses):
+        calls.append(1)
+        if len(calls) == 1:
+            raise RuntimeError("odd data")
+        return real(addresses)
+
+    m.coins = flaky
+    bot, _ = make(tmp_path, m)
+    bot.run(1)
+    assert bot.s.trades

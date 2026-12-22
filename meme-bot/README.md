@@ -15,6 +15,9 @@ python3 -m memebot run --hours 6    # 30 sanal dolarla 6 saat
 python3 -m memebot report           # sonuçlar
 ```
 
+Uzun deneme için `--hours 336` (14 gün) verin; bilgisayar açık ve uyku modu kapalı kalmalı.
+Windows'ta `python3` yerine `py` yazın.
+
 `Ctrl+C` ile durur, aynı komutla kaldığı yerden sürer. İşlemler `data/trades.csv` dosyasında.
 Sıfırdan başlamak için `data` klasörünü silin.
 

@@ -32,6 +32,7 @@ class Bot:
         self.universe = {}       # address -> last time a list showed it
         self.contracts = {}      # (address, pair) -> (time, reason)
         self.next_discovery = 0
+        self.no_route = 0        # consecutive "no route" answers for the open position
         os.makedirs(folder, exist_ok=True)
         if os.path.exists(self.path):
             with open(self.path, encoding="utf-8") as f:
@@ -128,7 +129,8 @@ class Bot:
         now = self.clock()
         self.s.cash -= usd
         self.s.position = dict(address=c.address, symbol=c.symbol, raw=raw, cost=usd,
-                               value=back, peak=back, opened_at=now, last_quote=now)
+                               value=back, peak=back, opened_at=now)
+        self.no_route = 0
         self.save()
         self.log(f"ALIS {c.symbol} ${usd:.2f}  (5dk %{c.change_m5:+.1f}, 1sa %{c.change_h1:+.1f})")
         return True
@@ -138,13 +140,19 @@ class Bot:
         p, now = self.s.position, self.clock()
         try:
             p["value"] = self.sell_quote(p["address"], p["raw"])
-        except ApiError as e:
-            if now - p["last_quote"] >= self.cfg.dead_route_min * 60:
+        except NotFound as e:
+            # Counted per answer, not by clock: an outage or a sleeping computer
+            # says nothing about whether the coin can be sold.
+            self.no_route += 1
+            if self.no_route * self.cfg.monitor_every_s >= self.cfg.dead_route_min * 60:
                 self.close(0.0, "satilamadi")
             else:
-                self.log(f"UYARI {p['symbol']} icin satis teklifi yok: {e}")
+                self.log(f"UYARI {p['symbol']} icin alici yok: {e}")
             return
-        p["last_quote"] = now
+        except ApiError as e:
+            self.log(f"UYARI {p['symbol']} fiyati alinamadi: {e}")
+            return
+        self.no_route = 0
         p["peak"] = max(p["peak"], p["value"])
         reason = rules.exit_reason(p["cost"], p["value"], p["peak"],
                                    (now - p["opened_at"]) / 60, self.cfg) or force_close
@@ -171,20 +179,23 @@ class Bot:
                  f"(${pnl:+.2f})  bakiye ${s.cash:.2f}")
 
     # --- main loop ---------------------------------------------------------
+    def step(self):
+        if self.s.position:
+            self.watch()
+            self.sleep(self.cfg.monitor_every_s)
+        elif not any(self.try_buy(coin) for coin in self.scan()):
+            self.sleep(self.cfg.scan_every_s)
+
     def run(self, hours):
         end = self.clock() + hours * 3600
         while self.clock() < end:
-            if self.s.position:
-                self.watch()
-                self.sleep(self.cfg.monitor_every_s)
-                continue
-            if self.s.halted:
+            if self.s.halted and not self.s.position:
                 self.log("DURDU: azami dusus sinirina ulasildi.")
                 return
-            for coin in self.scan():
-                if self.try_buy(coin):
-                    break
-            else:
+            try:
+                self.step()
+            except Exception as e:  # unattended for days: log odd data and carry on
+                self.log(f"HATA: {e!r}")
                 self.sleep(self.cfg.scan_every_s)
         # Out of time: sell what is open. Retry until quoted or written off.
         while self.s.position:
@@ -211,6 +222,8 @@ def report(s):
         f"Taranan coin    {len(s.verdicts)}",
         f"Elenen coin     {sum(rejected.values())}",
         f"Islem           {len(s.trades)}  ({len(wins)} karli, {len(losses)} zararli)",
+        f"En iyi haric    ${sum(t['pnl_usd'] for t in s.trades) - max((t['pnl_usd'] for t in s.trades), default=0):+.2f}"
+        "  (en karli islem olmasaydi toplam kar/zarar)",
         f"Ortalama        kazanc %{avg(wins):+.1f}, kayip %{avg(losses):+.1f}",
     ]
     if s.position:
