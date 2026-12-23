@@ -61,3 +61,14 @@ def test_one_failure_is_reported_many_stop_the_run():
     bad = {1, 2, 3}
     with pytest.raises(RuntimeError):
         bist.gather(job, names, "x", lambda m: None)
+
+
+def test_clean_removes_impossible_jumps_and_one_day_value_errors():
+    days = pd.bdate_range("2020-01-01", periods=8)
+    price = pd.DataFrame({"A": [1, 1.1, 1.2, 2.4, 2.4, 2.64, 2.64, 2.64], "B": [5.0] * 8}, days)
+    mcap = pd.DataFrame({"A": price.A * 10, "B": [50, 50, 50, 50, 500, 50, 50, 50]}, days)
+    p, m, n = bist.clean(price, mcap)
+    r = p.A.pct_change()
+    assert n == 1 and abs(r.iloc[3]) < 1e-9 and r.iloc[1] == pytest.approx(0.1)
+    assert p.A.iloc[-1] == 2.64 and m.B.tolist() == [50] * 8
+    assert m.A.tolist() == pytest.approx(mcap.A.tolist())
