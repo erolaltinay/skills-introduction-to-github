@@ -20,6 +20,7 @@ class Data:
     member: pd.DataFrame | None = None   # True where the share was in the index that day
     notes: list = field(default_factory=list)
     usdtry: pd.Series | None = None
+    ids: dict = field(default_factory=dict)      # ticker -> company number at the regulator
 
 
 def eligible(d, date, rules, market):

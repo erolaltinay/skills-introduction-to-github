@@ -30,3 +30,50 @@ Bir aday sanal portföye ancak şu üçü birden sağlanırsa girer:
 Birden fazlası geçerse, iki dönemdeki kötü olan farkı en iyi olan seçilir. Her piyasadan en çok bir aday.
 Sekiz deneme yapıldığı için birinin şansla geçmesi beklenir: geçmek kanıt değil, yalnızca izlemeye değer demektir.
 Altının son yıllarda çok yükseldiği baştan biliniyordu; altın içeren adaylar bu yüzden avantajlı başlar.
+
+## Aday sonuçları (dolar bazında, Şubat 2012 - Aralık 2026)
+
+| Aday | ABD yıllık | ABD risk oranı 2012-20 / 2021+ | Türkiye yıllık | Türkiye risk oranı 2012-20 / 2021+ |
+|---|---|---|---|---|
+| trend | %8,5 | 0,73 / 0,37 | -%3,6 | -0,37 / 0,17 |
+| momentum | %8,0 | 0,47 / 0,50 | -%0,5 | -0,22 / 0,21 |
+| yari | %10,3 | 0,73 / 0,72 | %1,5 | -0,15 / 0,33 |
+| sakin | %11,0 | 0,77 / 0,34 | **%6,9** | **0,34 / 0,29** |
+| endeks | %13,9 | 0,86 / 0,66 | -%3,3 | -0,09 / 0,09 |
+
+ABD'de ölçütü geçen yok. Türkiye'de yalnızca **sakin** geçti. TL bazında yılda yaklaşık %34 kazandırdı;
+aynı hisselerin hepsine eşit para koymak %24 kazandırmıştı. Alım ayını kaydırmak, masrafı üç katına
+çıkarmak ve en iyi 5 hisseyi yasaklamak sonucu değiştirmedi (yıllık %32-34).
+
+Yine de kanıt değil: eşit ağırlığa göre farkın t değeri 2,2 ve sekiz deneme yapıldı. Listede borsadan
+çıkan şirketler yok. Aynı kural ABD'de işe yaramadı.
+
+## Sanal portföy ve haber freni (ilk karardan önce yazıldı)
+
+Başlangıç: 10.000 dolar ve 400.000 TL. Karar gününden sonraki ilk kapanışta işlem yapılmış sayılır.
+
+| Portföy | Seçim | Haber freni |
+|---|---|---|
+| us/kurallar, bist/kurallar | İlk botun kuralları | Yok |
+| us/kurallar_haber, bist/kurallar_haber | Aynı | Var |
+| bist/sakin | Sakin | Yok |
+| bist/sakin_haber | Sakin | Var |
+
+Frensiz ikizler, frenin işe yarayıp yaramadığını ölçmek içindir. Yenileme Şubat, Mayıs, Ağustos ve
+Kasım sonunda yapılır. Haberler haftada bir kontrol edilir.
+
+**Haber asla alım nedeni değildir.** Yalnızca satar veya alımı engeller:
+
+- **Otomatik satış:** SEC 8-K madde 1.03 (iflas) veya 4.02 (eski mali tablolara güvenilmez);
+  KAP'ta konusu iflas veya konkordato olan şirket bildirimi.
+- **İnceleme:** SEC 8-K madde 3.01 (borsadan çıkarılma uyarısı) ve şüpheli kelime içeren başlıklar.
+  Şu durumlardan biri *şirketin kendisi için* ve *güvenilir kaynakta* doğrulanırsa satılır: iflas veya
+  konkordato; mali tablolarda hile veya geri çekme; şirket ya da üst yönetimi hakkında ceza soruşturması
+  veya iddianame; borsadan çıkarılma; ana faaliyetin süresiz durması; borcunu ödeyememe.
+  Satılmaz: olağan davalar, idari para cezaları, analist yorumları, hukuk bürosu ilanları, fiyat düşüşü,
+  birleşme nedeniyle borsadan ayrılma, borsa değiştirme, geçici duruş. Şüphede kalınırsa tutulur.
+- Satılan hisse, olaydan sonraki 90 gün boyunca frenli portföylere alınmaz. Para yenilemeye kadar nakitte bekler.
+
+**Değerlendirme:** en erken 6 ay sonra, **Haziran 2027 sonunda**. Gerçek para ancak
+frenli portföy endeksi dolar bazında geçerse ve en büyük düşüşü endeksinkinden küçük kalırsa konuşulur.
+Altı ay da kısa bir süredir; iyi sonuç tek başına kanıt sayılmaz.

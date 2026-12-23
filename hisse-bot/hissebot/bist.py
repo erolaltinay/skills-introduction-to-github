@@ -74,7 +74,7 @@ def parse_prices(payload):
     return out.where(out > 0)
 
 
-def prices(ticker, folder, end):
+def prices(ticker, folder, end, first=2010):
     path = os.path.join(folder, "fiyat", f"{ticker}.pkl")
     if os.path.exists(path):
         return pd.read_pickle(path)
@@ -83,11 +83,11 @@ def prices(ticker, folder, end):
                                        f"&enddate={b:%d-%m-%Y}", folder, tries))
 
     try:
-        out = ask(pd.Timestamp(2010, 1, 1), end, 2)
+        out = ask(pd.Timestamp(first, 1, 1), end, 2)
     except (Missing, Unreliable, OSError):
         # Some long histories always fail in one piece: ask for a few years at a time.
         parts = []
-        for y in range(2010, end.year + 1, 3):
+        for y in range(first, end.year + 1, 3):
             try:
                 parts.append(ask(pd.Timestamp(y, 1, 1), min(end, pd.Timestamp(y + 2, 12, 31)), 4))
             except Missing:
@@ -112,11 +112,11 @@ def parse_reports(ticker, group, years, payload):
     return out
 
 
-def reports(ticker, folder, last_year):
+def reports(ticker, folder, last_year, first=2010):
     path = os.path.join(folder, "mali", f"{ticker}.pkl")
     if os.path.exists(path):
         return pd.read_pickle(path)
-    years, rows = list(range(last_year, 2009, -1)), []
+    years, rows = list(range(last_year, first - 1, -1)), []
     years += [years[-1] - 1 - i for i in range(-len(years) % 4)]
     for group in GROUPS:
         for i in range(0, len(years), 4):
@@ -173,10 +173,11 @@ def clean(price, mcap):
     return price * factor, value, int(jump.notna().sum().sum())
 
 
-def load(folder, log=print):
+def load(folder, log=print, light=False):
+    """`light` loads only what today's choice needs: about 4 years of prices, 3 of reports."""
     sectors = company_list(folder)
     today = pd.Timestamp.now(tz="Europe/Istanbul").tz_localize(None).normalize()
-    got, failed = gather(lambda t: prices(t, folder, today), list(sectors), "fiyat", log)
+    got, failed = gather(lambda t: prices(t, folder, today, today.year - 4 if light else 2010), list(sectors), "fiyat", log)
     got = {t: p for t, p in got.items() if not p.empty}
     price, mcap, turnover = (pd.DataFrame({t: p[c] for t, p in got.items()}).sort_index()
                              for c in ("price", "mcap", "turnover"))
@@ -184,11 +185,11 @@ def load(folder, log=print):
 
     # Financials are only needed for shares that were ever liquid enough to be chosen.
     top, liquid = MARKETS["bist"].top_by_turnover, set()
-    for d in rebalance_dates(price.index, range(1, 13)) + [price.index[-1]]:
+    for d in ([] if light else rebalance_dates(price.index, range(1, 13))) + [price.index[-1]]:
         m = turnover.loc[:d].iloc[-126:].fillna(0).median()
         liquid |= set(m[m > 0].nlargest(top + 20).index)
     liquid = sorted(liquid)
-    found, failed_reports = gather(lambda t: reports(t, folder, today.year - 1), liquid, "mali", log)
+    found, failed_reports = gather(lambda t: reports(t, folder, today.year - 1, today.year - 3 if light else 2010), liquid, "mali", log)
     reps = [r for r in found.values() if len(r)]
     price, mcap, faulty = clean(price, mcap)
     absent = sorted(set(sectors) - set(got))

@@ -246,10 +246,13 @@ def filings(job):
     return out
 
 
-def load(folder, log=print):
+def load(folder, log=print, light=False):
+    """`light` loads only what today's choice needs: the current index members."""
     spy, _ = prices("SPY", folder)
     index = spy.index
     dates = [d for d in rebalance_dates(index, range(2, 13, 3)) if d.year >= 2011] + [index[-1]]
+    if light:
+        dates = [index[-6]]            # a few days back: the newest bars may be incomplete
     member, ciks, sector, unknown = membership(snapshots(folder, dates), index)
     names = [t for t in member.columns if t not in SKIP]
 
@@ -299,4 +302,4 @@ def load(folder, log=print):
              f"{len(got) - len(price.columns)}, SEC kodu bulunamayan {len(unknown)} hisse."]
     return Data(price.loc[:last], pd.DataFrame(mcap).loc[:last], pd.DataFrame(turnover).loc[:last],
                 pd.concat([r for r in reps.values() if not r.empty], ignore_index=True),
-                sector, spy.adj.loc[:last], member.loc[:last], notes)
+                sector, spy.adj.loc[:last], member.loc[:last], [] if light else notes, ids=ciks)
