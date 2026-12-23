@@ -79,3 +79,21 @@ Kasım sonunda yapılır. Haberler haftada bir kontrol edilir.
 **Değerlendirme:** en erken 6 ay sonra, **Haziran 2027 sonunda**. Gerçek para ancak
 frenli portföy endeksi dolar bazında geçerse ve en büyük düşüşü endeksinkinden küçük kalırsa konuşulur.
 Altı ay da kısa bir süredir; iyi sonuç tek başına kanıt sayılmaz.
+
+## 2026 başında başlasaydık (23 Aralık 2026'da bakıldı)
+
+İlk seçim 31 Aralık 2025 kapanışıyla, yalnızca o gün bilinen verilerle (`hissebot/yil.py`).
+
+| 2026, 22 Aralık'a kadar | Getiri | Endeks | Dolar getirisi | Endeks, dolar |
+|---|---|---|---|---|
+| ABD, ilk kurallar | %8,9 | %8,5 | %8,9 | %8,5 |
+| ABD, sakin | %5,6 | %8,5 | %5,6 | %8,5 |
+| Türkiye, ilk kurallar | -%50,0 | -%2,9 | -%58,3 | -%19,1 |
+| Türkiye, sakin | -%12,4 | -%2,9 | -%26,9 | -%19,1 |
+
+- Yalnızca 2025 sonuna kadarki veriyle strateji seçimi tekrarlandı: Türkiye'de yine "sakin", ABD'de yine hiçbiri.
+- Her yıl ayrı ayrı (2012-2026) endeksi geçme: ABD ilk kurallar 6/15, sakin 3/15; Türkiye ilk kurallar 8/15, sakin 12/15.
+- Haber freni 2026 çöküşlerini (KLRHO, HEDEF, TEHOL) yakalamazdı. HEDEF'in 16 Eylül açıklamasında "soruşturma"
+  yalnızca metinde geçiyor; fren başlığa ve özete bakıyor.
+- Sonradan denenen fikir, "bir yılda X katına çıkanı alma": 2012-2025'te ilk kuralların yıllık ortalaması
+  sınırsız %32,2; 3 kat %35,5; 5 kat %31,7; 10 kat %32,2. 2026 yine -%38 ile -%45. Tutarlı değil, kurala eklenmedi.
