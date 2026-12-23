@@ -2,13 +2,14 @@
 import io
 import json
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 
 from .config import MARKETS
 from .engine import Data, rebalance_dates
-from .http import Missing, fetch
+from .http import fetch
 
 SITE = "https://www.isyatirim.com.tr"
 DATA = SITE + "/_layouts/15/IsYatirim.Website/Common/Data.aspx"
@@ -28,6 +29,19 @@ def published(year):
     Inflation accounting (2023 onwards) came with a ten week extension.
     """
     return pd.Timestamp(year, 12, 31) + pd.Timedelta(days=150 if year >= 2023 else 90)
+
+
+def fetch_data(url, folder, tries=6):
+    """The busy server sometimes answers with a non-JSON page: wait and ask again."""
+    for attempt in range(tries):
+        body = fetch(url, folder, cache=False)
+        try:
+            if json.loads(body).get("ok"):
+                return body
+        except ValueError:
+            pass
+        time.sleep(min(10 * 2 ** attempt, 120))
+    raise RuntimeError(f"gecersiz yanit: {url}")
 
 
 def company_list(folder):
@@ -51,8 +65,8 @@ def prices(ticker, folder, end):
     path = os.path.join(folder, "fiyat", f"{ticker}.pkl")
     if os.path.exists(path):
         return pd.read_pickle(path)
-    out = parse_prices(fetch(f"{DATA}/HisseTekil?hisse={ticker}&startdate=01-01-2010"
-                             f"&enddate={end:%d-%m-%Y}", folder, cache=False))
+    out = parse_prices(fetch_data(f"{DATA}/HisseTekil?hisse={ticker}&startdate=01-01-2010"
+                             f"&enddate={end:%d-%m-%Y}", folder))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     out.to_pickle(path)
     return out
@@ -81,9 +95,9 @@ def reports(ticker, folder, last_year):
         for i in range(0, len(years), 4):
             part = years[i:i + 4]
             q = "&".join(f"year{n}={y}&period{n}=12" for n, y in enumerate(part, 1))
-            rows += parse_reports(ticker, group, part, fetch(
+            rows += parse_reports(ticker, group, part, fetch_data(
                 f"{DATA}/MaliTablo?companyCode={ticker}&exchange=TRY&financialGroup={group}&{q}",
-                folder, cache=False))
+                folder))
             if not rows and i == 0:
                 break              # wrong statement type or a new listing: try the next group
         if rows:
@@ -98,7 +112,7 @@ def load(folder, log=print):
     sectors = company_list(folder)
     today = pd.Timestamp.now(tz="Europe/Istanbul").tz_localize(None).normalize()
     got = {}
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(4) as pool:
         for n, (t, p) in enumerate(zip(sectors, pool.map(
                 lambda t: prices(t, folder, today), sectors)), 1):
             if not p.empty:
@@ -116,7 +130,7 @@ def load(folder, log=print):
         liquid |= set(m[m > 0].nlargest(top + 20).index)
     liquid = sorted(liquid)
     reps, none = [], []
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(4) as pool:
         for n, (t, r) in enumerate(zip(liquid, pool.map(
                 lambda t: reports(t, folder, today.year - 1), liquid)), 1):
             reps.append(r) if len(r) else none.append(t)
