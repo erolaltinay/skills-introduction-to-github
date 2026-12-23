@@ -106,3 +106,11 @@ def test_no_skill_on_random_prices():
         gaps.append(stats(r["nav"])["yillik"]
                     - stats(equal_weight(d, RULES, FREE, r["picks"]))["yillik"])
     assert abs(np.mean(gaps)) < 3 * np.std(gaps) / np.sqrt(len(gaps)) + 0.5
+
+
+def test_impossible_valuation_is_treated_as_bad_data():
+    d = market()
+    day = d.price.index[500]
+    assert "S03" in scores(d, day, RULES, FREE).index
+    d.mcap["S03"] /= 1000
+    assert "S03" not in scores(d, day, RULES, FREE).index

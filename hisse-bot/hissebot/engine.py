@@ -59,7 +59,10 @@ def scores(d, date, rules, market):
     if not names:
         return pd.DataFrame()
     rep = latest_reports(d, date, names, rules)
-    names = [n for n in names if n in rep.index]
+    names = [n for n in names if n in rep.index and not
+             rep.equity[n] > rules.max_book_to_market * d.mcap.at[date, n]]
+    if not names:
+        return pd.DataFrame()
     rep = rep.loc[names]
     sectors = pd.Series({n: d.sector.get(n) or "?" for n in names}, dtype=object)
     cap = d.mcap.loc[date, names]

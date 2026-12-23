@@ -11,6 +11,7 @@ class Rules:
     min_history_days: int = 260
     min_sector_size: int = 5       # smaller sectors are ranked against the whole market
     max_report_age_days: int = 550
+    max_book_to_market: float = 4.0   # above this the share count is almost surely wrong
     stale_price_days: int = 10     # no price for this long = delisted, sold at last price
 
 
