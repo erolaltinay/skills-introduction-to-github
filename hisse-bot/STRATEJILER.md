@@ -134,3 +134,16 @@ Risk oranı, dolar bazında. Parantez içi sade "sakin".
 Dolar bazında yıllık getiri: Türkiye %5,9 (%6,9), ABD %9,7 (%11,0). 2026'da Türkiye -%12,9 (-%12,6), ABD %6,9 (%2,6).
 Bilgi için, yarısını eleme: Türkiye %7,9 (alım ayı kaydırılınca %4,7 ve %6,9), ABD %9,2. Alım ayına göre yön değiştirdiği için
 buna da güvenilmez.
+
+## Ek test: en ucuz 3 hisse + kâr hedefi (kullanıcının fikri; sonuç görülmeden önce yazıldı, 23 Aralık 2026)
+
+**Kural (ucuz3):** Para üç eşit parçaya bölünür. Her parça, aday hisseler içinde kâr eden ve fiyat/kazanç ile PD/DD
+sıralarının ortalamasına göre en ucuz hisseye girer (sektör ayrımı yok). Kapanışta kazanç hedefe ulaşmışsa ertesi
+kapanışta satılır, para sıradaki en ucuz hisseye geçer. Satılan hisse 21 işlem günü geri alınmaz. Fikirde zarar
+kuralı olmadığı için ana denemede de yok: hedefe ulaşmayan hisse beklenir.
+
+- Ana deneme: hedef %5. Yanında %3, %10 ve %20. Her biri bir de "63 işlem gününde ulaşmazsa sat" kuralıyla denenir.
+- Karşılaştırma: endeks; aynı hedefle rastgele 3 aday; en ucuz 3 hisseyi hedefsiz, 63 günde bir yenilemek.
+
+**Ölçüt:** Yukarıdaki üç maddelik endeks ölçütü (dolar bazında). Ana denemenin ve sekiz denemenin en az beşinin
+geçmesi gerekir. Geçerse ayrı bir sanal portföy olarak eklenir, geçmezse eklenmez. Mevcut portföyler değişmez.
