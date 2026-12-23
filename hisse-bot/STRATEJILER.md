@@ -177,3 +177,25 @@ bazı dönemleri etkilendi). Yukarıdaki ABD rakamları düzeltilmiş veriyle ye
 Aday listesi (en ucuz 30) her yenilemede baştan yazılır, kâr hedefi her günün kapanışıyla hesaplanır. Geçmiş testte liste her
 gün yenileniyordu. Üç ayda bir yenileyince sonuç: Türkiye yılda -%2,8 ile %0,2, ABD %14,5 ile %16,7, en büyük düşüş -%73 ile -%79.
 Haziran 2027 değerlendirmesinde yukarıdaki ölçüte tabidir.
+
+## Ek test: iş anlaşması ve yatırım haberleri (getiri hesaplanmadan önce yazıldı, 23 Aralık 2026)
+
+**Veri:** KAP'ta 2012'den bugüne şirket açıklamaları. Yalnızca o gün en çok işlem gören 100 hisse. Haber türü başlıktan
+belirlenir (`hissebot/olay.py`): *anlasma* (yeni iş ilişkisi, ihale, sözleşme imzası), *yatirim* (yatırım kararı, kapasite
+artışı, varlık veya şirket alımı). Fesih, iptal, kredi, kira gibi başlıklar çıkarılır.
+*buyuk_anlasma*: metinde yazan en büyük tutar, şirketin o günkü piyasa değerinin en az %5'i.
+
+**Haberin etkisi:** Haber saat 17.00'den önceyse o günün, sonraysa ertesi işlem gününün kapanışında alınır. O gün tavana yakın
+(%9,5 ve üstü) kapanan hisse alınamaz sayılır. 5, 21 ve 63 işlem günü sonraki getiri, aynı günün bütün adaylarının ortalamasıyla ve
+BIST 100 ile kıyaslanır. Aynı ayın haberleri tek gözlem sayılır (aylık ortalamaların t değeri).
+
+**Portföy (haber10):** 10 eşit parça. Kapanışa kadar gelen haberin hissesi ertesi kapanışta alınır, 63 işlem günü tutulup satılır.
+Boş parça yoksa haber atlanır. Masraf %0,25.
+
+**Ölçüt:** Üç tür ayrı değerlendirilir. Bir tür ancak şunların hepsi sağlanırsa sanal portföye eklenir:
+
+1. 63 günlük fark, aday ortalamasına göre %0,5 masraftan büyük ve t değeri en az 2,4 (üç deneme yapıldığı için).
+2. Fark hem 2012-2020'de hem 2021 sonrasında artı; BIST 100'e göre de artı.
+3. haber10 portföyü dolar bazında yukarıdaki üç maddelik endeks ölçütünü geçiyor.
+
+5 ve 21 günlük sonuçlar yalnızca bilgidir. Listede borsadan çıkan şirketler yok; bu, sonucu olduğundan iyi gösterebilir.

@@ -18,7 +18,7 @@ def cheapest(d, day, rules, market):
     return list(rank.sort_values(ascending=False, kind="stable").index)
 
 
-def rotate(price, pick, start, target, fee, cost_pct, capital, limit=None):
+def rotate(price, pick, start, target, fee, cost_pct, capital, limit=None, count=SLOTS):
     """Each slot keeps its own money. Decide at a close, trade at the next close.
 
     `pick(day)` lists candidates, best first. A share is sold when its gain reaches `target`,
@@ -30,7 +30,7 @@ def rotate(price, pick, start, target, fee, cost_pct, capital, limit=None):
     last = pd.DataFrame(np.where(seen, np.arange(len(index))[:, None], -1), index, price.columns).cummax()
     px_all, last_all = filled.to_numpy(), last.to_numpy()
     col = {t: i for i, t in enumerate(price.columns)}
-    slots = [dict(cash=capital / SLOTS, t=None) for _ in range(SLOTS)]
+    slots = [dict(cash=capital / count, t=None) for _ in range(count)]
     resting, nav, log = {}, {}, []
     for i in range(index.searchsorted(pd.Timestamp(start)), len(index)):
         px = px_all[i]
