@@ -2,7 +2,7 @@ import json
 
 import pandas as pd
 
-from hissebot.us import membership, reports, share_count, snapshot
+from hissebot.us import membership, parse_prices, reports, share_count, snapshot
 
 
 def fact(val, end, filed, start=None, form="10-Q"):
@@ -63,3 +63,13 @@ def test_snapshot_reads_cik_from_column_or_link():
     s = snapshot(html)
     assert len(s) == 500 and s["T1000-B"] == (1000, "Energy")
     assert snapshot(b"<table><tr><th>Symbol</th></tr><tr><td>A</td></tr></table>") is None
+
+
+def test_share_that_never_split():
+    body = json.dumps(dict(chart=dict(result=[dict(
+        timestamp=[1609770600], meta=dict(exchangeTimezoneName="America/New_York"),
+        indicators=dict(quote=[dict(close=[5], volume=[7])], adjclose=[dict(adjclose=[4])]))])))
+    px, splits = parse_prices(body)
+    assert px.index[0] == pd.Timestamp("2021-01-04") and px.adj.iloc[0] == 4
+    s = share_count(reports("T", payload(**BASE)), splits, pd.to_datetime(["2021-03-01"]))
+    assert list(s) == [10]

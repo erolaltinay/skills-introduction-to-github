@@ -166,20 +166,25 @@ def reports(ticker, payload):
 
 
 def prices(ticker, folder):
-    """Daily adjusted close, close, volume and splits from Yahoo."""
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
            "?period1=1262304000&period2=4102444800&interval=1d&events=div%2Csplit")
-    r = json.loads(fetch(url, folder, max_age_days=1))["chart"]["result"][0]
+    return parse_prices(fetch(url, folder, max_age_days=1))
+
+
+def parse_prices(payload):
+    """Daily adjusted close, close, volume and splits from Yahoo's reply."""
+    r = json.loads(payload)["chart"]["result"][0]
     if not r.get("timestamp"):
-        raise Missing(ticker)
+        raise Missing("fiyat")
     idx = pd.to_datetime(r["timestamp"], unit="s", utc=True).tz_convert(
         r["meta"]["exchangeTimezoneName"]).tz_localize(None).normalize()
     q = r["indicators"]["quote"][0]
     df = pd.DataFrame(dict(adj=r["indicators"]["adjclose"][0]["adjclose"], close=q["close"],
                            volume=q["volume"]), index=idx, dtype=float)
-    splits = pd.Series({pd.to_datetime(s["date"], unit="s").normalize():
-                        s["numerator"] / s["denominator"]
-                        for s in ((r.get("events") or {}).get("splits") or {}).values()}, dtype=float)
+    events = ((r.get("events") or {}).get("splits") or {}).values()
+    splits = pd.Series([e["numerator"] / e["denominator"] for e in events], dtype=float,
+                       index=pd.DatetimeIndex([pd.to_datetime(e["date"], unit="s").normalize()
+                                               for e in events]))
     return df[~df.index.duplicated(keep="last")], splits
 
 
