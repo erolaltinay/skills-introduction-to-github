@@ -28,7 +28,7 @@ Sıfırdan başlamak için `data` klasörünü silin.
 3. **Kontrat elemesi (RugCheck):** yeni coin basma, cüzdan dondurma, transfer vergisi,
    kilitsiz likidite, birkaç cüzdanda toplanma. Veri yoksa coin elenir.
 4. **Alım sinyali:** 5 dakikalık ve 1 saatlik yükseliş, alıcı baskısı, artan hacim.
-5. **Al-sat denemesi:** Jupiter'den gerçek fiyat teklifi; hemen satınca %4'ten çok kaybettiren coin alınmaz.
+5. **Al-sat denemesi:** Jupiter'den gerçek fiyat teklifi; hemen satınca %3'ten çok kaybettiren coin alınmaz.
 6. **Çıkış:** %14 zarar-kes; %20 kârdan sonra tepeden %10 düşüşte kâr-al; en çok 45 dakika.
 7. Bakiye tepesinden %50 düşerse bot durur.
 

@@ -34,7 +34,7 @@ class Config:
     min_holders: int = 500
 
     # Execution safety filter: buy then immediately sell, from live quotes
-    max_round_trip_loss_pct: float = 4.0
+    max_round_trip_loss_pct: float = 3.0
 
     # Entry signal
     min_change_m5_pct: float = 2.0
