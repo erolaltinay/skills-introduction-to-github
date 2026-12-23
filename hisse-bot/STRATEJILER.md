@@ -147,3 +147,21 @@ kuralı olmadığı için ana denemede de yok: hedefe ulaşmayan hisse beklenir.
 
 **Ölçüt:** Yukarıdaki üç maddelik endeks ölçütü (dolar bazında). Ana denemenin ve sekiz denemenin en az beşinin
 geçmesi gerekir. Geçerse ayrı bir sanal portföy olarak eklenir, geçmezse eklenmez. Mevcut portföyler değişmez.
+
+### Sonuç: geçmedi, eklenmedi
+
+Mart 2012 - Aralık 2026, dolar bazında, masraf düşülmüş.
+
+| Deneme | Türkiye yıllık | Türkiye en büyük düşüş | ABD yıllık | ABD en büyük düşüş |
+|---|---|---|---|---|
+| **Hedef %5, beklemeli (ana)** | %1,4 | -%83 | %11,6 | -%63 |
+| Hedef %3 / %10 / %20, beklemeli | -%2,1 / -%1,0 / -%2,0 | -%69 / -%76 / -%70 | %11,4 / %11,7 / %14,6 | -%63 / -%70 / -%66 |
+| Hedef %3 / %5 / %10 / %20, 63 günde sat | -%11,7 / -%2,8 / -%3,0 / -%12,5 | -%94 / -%87 / -%80 / -%90 | %16,5 / %7,9 / %18,5 / %11,9 | -%58 / -%66 / -%57 / -%69 |
+| En ucuz 3, hedefsiz, 63 günde yenile | -%17,7 | -%97 | %21,6 | -%64 |
+| Rastgele 3, hedef %5 (12 denemenin ortancası) | -%7,5 | -%78 | %10,8 | -%55 |
+| Endeks | -%3,3 | -%77 | %13,9 | -%34 |
+
+- Ölçütü geçen: Türkiye'de 2/8 (beklemeli %10 ve %20, küçük farkla; ana deneme düşüş yüzünden kaldı), ABD'de 0/8.
+- Ana denemede satışların Türkiye'de %95'i, ABD'de %99'u kârlı. Ama beklenen günlerin %60'ı ve %75'i bir yıldan
+  uzun takılan az sayıda hissede geçti (RIG: 2014'ten beri, -%86).
+- Başlangıç ayı kaydırılınca Türkiye sonucu yılda -%5,2 ile %3,4 arasında değişti.
