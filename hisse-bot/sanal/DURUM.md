@@ -10,6 +10,10 @@ Başlangıç kararı: 23.12.2026. Gerçek para yok, yatırım tavsiyesi değildi
 
 İlk işlem henüz gerçekleşmedi: ilk kapanış bekleniyor.
 
+## ucuz3 satışları
+
+Henüz satış yok.
+
 ## Haber freni
 
 - 2026-09-28 **ASTOR**: Basında Yer Alan Haberler Hakkında Açıklama: ...İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen bir soruşturma kapsamında şirketimiz Astor Enerji A.Ş.'n... - Savcilik sorusturmasinda sirkete ve ana hissedarlara tedbir uygulandigini sirket KAP'ta dogruladi; tedbirler kalkti ama sorusturmanin kapandigina dair aciklama yok ([kaynak](https://www.kap.org.tr/tr/Bildirim/1668403))
@@ -25,3 +29,5 @@ Başlangıç kararı: 23.12.2026. Gerçek para yok, yatırım tavsiyesi değildi
 - **bist/kurallar_haber**: TSKB, BRSAN, ARDYZ, AKFIS, THYAO, YEOTK, VAKBN, RGYAS, ULKER, TCKRC, ENKAI, CCOLA
 - **bist/sakin**: TUPRS, ASELS, ENERY, BIMAS, CCOLA, KRDMD, ENJSA, KRDMA, EREGL, AYGAZ, RGYAS, THYAO, MPARK, KCHOL, HALKB, TOASO, VAKBN, AKSEN, GARAN, ALARK
 - **bist/sakin_haber**: TUPRS, ASELS, ENERY, BIMAS, CCOLA, KRDMD, ENJSA, KRDMA, EREGL, AYGAZ, RGYAS, THYAO, MPARK, KCHOL, HALKB, TOASO, VAKBN, AKSEN, GARAN, ALARK
+- **us/ucuz3**: FIS, EXE, SMCI
+- **bist/ucuz3**: LIDER, RGYAS, TEHOL

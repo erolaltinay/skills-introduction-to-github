@@ -7,6 +7,7 @@ import pickle
 import pandas as pd
 
 from . import bist, haber, us
+from . import ucuz
 from .adaylar import calm
 from .config import MARKETS, Rules
 from .engine import choose, scores
@@ -18,6 +19,7 @@ FX = "TRY=X"
 PLANS = {"us": ["kurallar"], "bist": ["kurallar", "sakin"]}
 BAN_DAYS, LOOKBACK = 90, 90
 CALM_COUNT = 20
+CHEAP_LIST, CHEAP_TARGET = 30, 0.05     # ucuz3: written list of candidates, profit target
 
 
 def empty_journal():
@@ -163,7 +165,8 @@ def rank(j, market, d, today):
     if market == "bist":
         plan["sakin"] = [[t, d.sector.get(t) or "?"]
                          for t in calm(d, day, Rules(), MARKETS[market], CALM_COUNT + 10)]
-    j["aday"][market] = dict(veri=f"{day:%Y-%m-%d}", liste=plan)
+    j["aday"][market] = dict(veri=f"{day:%Y-%m-%d}", liste=plan,
+                             ucuz=ucuz.cheapest(d, day, Rules(), MARKETS[market])[:CHEAP_LIST])
     if d.ids:
         j["sec_no"].update({t: list(map(int, c)) for t, c in d.ids.items()
                             if t in {x[0] for x in plan["kurallar"]}})
@@ -232,7 +235,23 @@ def finish(j, today):
             decisions.append(dict(tarih=date, tur="yenile", hedef=goal))
         elif sell := [t for t in held(decisions) if t in ban]:
             decisions.append(dict(tarih=date, tur="haber", sat=sell))
+    for market, x in j["aday"].items():
+        if "ucuz" in x:
+            j.setdefault("ucuz3", {}).setdefault(market, []).append(dict(tarih=date, liste=x["ucuz"]))
     j["aday"] = {}
+
+
+def cheap_three(lists, price, market):
+    """Replay the ucuz3 portfolio. Only lists written before each decision are used."""
+    m, first = MARKETS[market], lists[0]
+    index, day = price.index, pd.Timestamp(first["tarih"])
+    begin = index[index < day][-1] if first.get("ayni_gun") else day
+
+    def pick(today):
+        known = [x for x in lists if pd.Timestamp(x["tarih"]) <= today] or lists[:1]
+        return [t for t in known[-1]["liste"] if price.at[today, t] > 0]
+
+    return ucuz.rotate(price, pick, begin, CHEAP_TARGET, m.fee_per_trade, m.cost_pct, m.capital)
 
 
 def report(j, folder):
@@ -244,9 +263,12 @@ def report(j, folder):
     for k, ds in j["portfoyler"].items():
         for d in ds:
             symbols |= {symbol(k.split("/")[0], t) for t in d.get("hedef", [])}
+    for market, lists in j.get("ucuz3", {}).items():
+        symbols |= {symbol(market, t) for x in lists for t in x["liste"]}
     price, gone = quotes(sorted(symbols), since, folder)
     lines = ["# Sanal portföy durumu", "",
              f"Başlangıç kararı: {since:%d.%m.%Y}. Gerçek para yok, yatırım tavsiyesi değildir.", ""]
+    trades, open_now = [], {f"{k}/ucuz3": v[0]["liste"][:3] for k, v in j.get("ucuz3", {}).items()}
     for market, index in INDEX.items():
         cols = [c for c in price if c != FX and c not in INDEX.values()
                 and c.endswith(".IS") == (market == "bist")]
@@ -279,10 +301,22 @@ def report(j, folder):
             if k.startswith(market + "/") and ds:
                 nav, _ = replay(ds, own, market, equal="sakin" in k)
                 row(k.split("/")[1], nav, len(held(ds)))
+        if lists := j.get("ucuz3", {}).get(market):
+            open_days = price.index[price[index].notna()]
+            every = price[cols].ffill().rename(columns=lambda c: c.removesuffix(".IS")).loc[open_days]
+            nav, log = cheap_three(lists, every, market)
+            row("ucuz3 (%5 hedef)", nav, int(log.acik.sum()) if len(log) else 0)
+            if len(log):
+                open_now[f"{market}/ucuz3"] = [f"{x.hisse} ({pct(x.getiri * 100)})"
+                                               for x in log[log.acik].itertuples()]
+                trades += [f"- {x.satis:%d.%m.%Y} **{x.hisse}** ({market}): {pct(x.getiri * 100)}, {x.gun} işlem günü"
+                           for x in log[~log.acik].itertuples()]
         base = price[index].loc[first:].dropna()
         row("endeks (S&P 500 fonu)" if market == "us" else "endeks (BIST 100)",
             base / base.iloc[0] * m.capital, "-")
         lines.append("")
+    if open_now:
+        lines += ["## ucuz3 satışları", ""] + (trades or ["Henüz satış yok."]) + [""]
     lines += ["## Haber freni", ""]
     sold = [x for x in j["kararlar"].values() if x["karar"] == "sat"]
     lines += [f"- {x['tarih']} **{x['hisse']}**: {x['baslik']} - {x['neden']} ([kaynak]({x['baglanti']}))"
@@ -293,6 +327,7 @@ def report(j, folder):
         lines += ["", f"Fiyatı artık alınamayan: {', '.join(gone)} (son bilinen fiyat kullanıldı)."]
     lines += ["", "## Eldeki hisseler", ""]
     lines += [f"- **{k}**: {', '.join(held(ds))}" for k, ds in j["portfoyler"].items() if ds]
+    lines += [f"- **{k}**: {', '.join(v)}" for k, v in open_now.items()]
     return "\n".join(lines) + "\n"
 
 

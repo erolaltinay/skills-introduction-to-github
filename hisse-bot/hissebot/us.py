@@ -217,14 +217,23 @@ def parse_prices(payload):
     return df[~df.index.duplicated(keep="last")], splits
 
 
+MAX_SHARE_AGE = pd.Timedelta(days=400)
+
+
 def share_count(rep, splits, index):
-    """Shares outstanding per day, in today's split units like Yahoo's close."""
+    """Shares outstanding per day, in today's split units like Yahoo's close.
+
+    Unknown (NaN) while the newest count is over a year old: companies that stop reporting a total
+    often leave behind the count of one small share class.
+    """
     rep = rep.dropna(subset=["shares"])
     if rep.empty:
         return pd.Series(index=index, dtype=float)
     factor = [splits[splits.index > f].prod() for f in rep.shares_filed]
-    s = pd.Series(rep.shares.values * factor, index=pd.DatetimeIndex(rep.available))
-    return s.groupby(level=0).last().sort_index().reindex(index, method="ffill")
+    s = pd.Series(rep.shares.values * factor, index=pd.DatetimeIndex(rep.available), dtype=float)
+    s = s.where((rep.available - pd.to_datetime(rep.shares_filed)).values <= MAX_SHARE_AGE)
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    return s.reindex(index, method="ffill")
 
 
 def filings(job):

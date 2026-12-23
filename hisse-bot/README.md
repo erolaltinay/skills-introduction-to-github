@@ -45,3 +45,6 @@ Farkların hiçbiri istatistiksel olarak anlamlı değil. Kurallar bu haliyle ge
 - BIST'te yalnızca yıllık bilançolar kullanılır; yayım tarihi yıl sonundan 90 gün (2023'ten itibaren 150 gün) sonrası varsayılır.
 - BIST'te bir günde %25'i aşan fiyat sıçramaları veri hatası sayılıp getiriden çıkarılır.
 - Haberler geçmiş testine dahil değildir; yalnızca sanal portföyde denenir. Vergi hesaba katılmaz.
+
+`us/ucuz3` ve `bist/ucuz3` portföyleri en ucuz 3 hisseye girer, her birini %5 kazançta satıp sıradakine geçer.
+Geçmiş testte ölçütü geçemedi; yalnızca izlemek için eklendi (ayrıntı: `STRATEJILER.md`).

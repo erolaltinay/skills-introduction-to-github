@@ -416,5 +416,85 @@
   1684214,
   1680222,
   1670986
- ]
+ ],
+ "ucuz3": {
+  "us": [
+   {
+    "tarih": "2026-12-23",
+    "ayni_gun": true,
+    "veri": "2026-12-21",
+    "liste": [
+     "FIS",
+     "EXE",
+     "SMCI",
+     "OXY",
+     "SYF",
+     "EG",
+     "LEN",
+     "CMCSA",
+     "MTB",
+     "COF",
+     "TFC",
+     "KEY",
+     "APTV",
+     "RF",
+     "CFG",
+     "EIX",
+     "HBAN",
+     "CVS",
+     "UHS",
+     "VICI",
+     "ACGL",
+     "PCG",
+     "USB",
+     "BAC",
+     "PRU",
+     "FSLR",
+     "EQT",
+     "PNC",
+     "AIG",
+     "WFC"
+    ]
+   }
+  ],
+  "bist": [
+   {
+    "tarih": "2026-12-23",
+    "ayni_gun": true,
+    "veri": "2026-12-22",
+    "liste": [
+     "LIDER",
+     "RGYAS",
+     "TEHOL",
+     "DAPGM",
+     "INFO",
+     "TSKB",
+     "ULKER",
+     "THYAO",
+     "SISE",
+     "TTKOM",
+     "PGSUS",
+     "ISCTR",
+     "EKGYO",
+     "VAKBN",
+     "TURSG",
+     "PATEK",
+     "SKBNK",
+     "ECILC",
+     "TCELL",
+     "AEFES",
+     "CWENE",
+     "AKBNK",
+     "AYGAZ",
+     "MGROS",
+     "FROTO",
+     "GESAN",
+     "YKBNK",
+     "CIMSA",
+     "PEKGY",
+     "GARAN"
+    ]
+   }
+  ]
+ }
 }

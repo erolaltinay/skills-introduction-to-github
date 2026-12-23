@@ -38,7 +38,7 @@ Altının son yıllarda çok yükseldiği baştan biliniyordu; altın içeren ad
 | trend | %8,5 | 0,73 / 0,37 | -%3,6 | -0,37 / 0,17 |
 | momentum | %8,0 | 0,47 / 0,50 | -%0,5 | -0,22 / 0,21 |
 | yari | %10,3 | 0,73 / 0,72 | %1,5 | -0,15 / 0,33 |
-| sakin | %11,0 | 0,77 / 0,34 | **%6,9** | **0,34 / 0,29** |
+| sakin | %11,0 | 0,77 / 0,35 | **%6,9** | **0,34 / 0,29** |
 | endeks | %13,9 | 0,86 / 0,66 | -%3,3 | -0,09 / 0,09 |
 
 ABD'de ölçütü geçen yok. Türkiye'de yalnızca **sakin** geçti. TL bazında yılda yaklaşık %34 kazandırdı;
@@ -129,9 +129,9 @@ Risk oranı, dolar bazında. Parantez içi sade "sakin".
 | | 2012-2020 | 2021 sonrası | En büyük düşüş | 1 ay kaydırınca | 2 ay kaydırınca |
 |---|---|---|---|---|---|
 | Türkiye | 0,29 (0,34) | 0,28 (0,29) | -%62 (-%53) | 0,28 (0,31) | 0,23 (0,33) |
-| ABD | 0,72 (0,77) | 0,28 (0,34) | -%35 (-%35) | 0,47 (0,44) | 0,54 (0,57) |
+| ABD | 0,72 (0,77) | 0,27 (0,35) | -%35 (-%35) | 0,48 (0,45) | 0,53 (0,56) |
 
-Dolar bazında yıllık getiri: Türkiye %5,9 (%6,9), ABD %9,7 (%11,0). 2026'da Türkiye -%12,9 (-%12,6), ABD %6,9 (%2,6).
+Dolar bazında yıllık getiri: Türkiye %5,9 (%6,9), ABD %9,6 (%11,0). 2026'da Türkiye -%12,9 (-%12,6), ABD %6,6 (%2,9).
 Bilgi için, yarısını eleme: Türkiye %7,9 (alım ayı kaydırılınca %4,7 ve %6,9), ABD %9,2. Alım ayına göre yön değiştirdiği için
 buna da güvenilmez.
 
@@ -154,14 +154,26 @@ Mart 2012 - Aralık 2026, dolar bazında, masraf düşülmüş.
 
 | Deneme | Türkiye yıllık | Türkiye en büyük düşüş | ABD yıllık | ABD en büyük düşüş |
 |---|---|---|---|---|
-| **Hedef %5, beklemeli (ana)** | %1,4 | -%83 | %11,6 | -%63 |
-| Hedef %3 / %10 / %20, beklemeli | -%2,1 / -%1,0 / -%2,0 | -%69 / -%76 / -%70 | %11,4 / %11,7 / %14,6 | -%63 / -%70 / -%66 |
-| Hedef %3 / %5 / %10 / %20, 63 günde sat | -%11,7 / -%2,8 / -%3,0 / -%12,5 | -%94 / -%87 / -%80 / -%90 | %16,5 / %7,9 / %18,5 / %11,9 | -%58 / -%66 / -%57 / -%69 |
-| En ucuz 3, hedefsiz, 63 günde yenile | -%17,7 | -%97 | %21,6 | -%64 |
+| **Hedef %5, beklemeli (ana)** | %1,4 | -%83 | %13,0 | -%63 |
+| Hedef %3 / %10 / %20, beklemeli | -%2,1 / -%1,0 / -%2,0 | -%69 / -%76 / -%70 | %11,4 / %10,8 / %18,5 | -%63 / -%70 / -%66 |
+| Hedef %3 / %5 / %10 / %20, 63 günde sat | -%11,7 / -%2,8 / -%3,0 / -%12,5 | -%94 / -%87 / -%80 / -%90 | %20,0 / %6,5 / %11,2 / %8,8 | -%58 / -%66 / -%63 / -%69 |
+| En ucuz 3, hedefsiz, 63 günde yenile | -%17,7 | -%97 | %20,4 | -%64 |
 | Rastgele 3, hedef %5 (12 denemenin ortancası) | -%7,5 | -%78 | %10,8 | -%55 |
 | Endeks | -%3,3 | -%77 | %13,9 | -%34 |
 
 - Ölçütü geçen: Türkiye'de 2/8 (beklemeli %10 ve %20, küçük farkla; ana deneme düşüş yüzünden kaldı), ABD'de 0/8.
-- Ana denemede satışların Türkiye'de %95'i, ABD'de %99'u kârlı. Ama beklenen günlerin %60'ı ve %75'i bir yıldan
+- Ana denemede satışların Türkiye'de %95'i, ABD'de %98'i kârlı. Ama beklenen günlerin %60'ı ve %75'i bir yıldan
   uzun takılan az sayıda hissede geçti (RIG: 2014'ten beri, -%86).
 - Başlangıç ayı kaydırılınca Türkiye sonucu yılda -%5,2 ile %3,4 arasında değişti.
+
+**Veri düzeltmesi (23 Aralık 2026):** ERIE'nin hisse sayısı 2021'den kalma, başka bir pay sınıfına ait 2,5 milyon olarak
+okunuyordu, bu yüzden şirket çok ucuz görünüyordu. Artık bir yıldan eski hisse sayısı kullanılmıyor (14 ABD şirketinin
+bazı dönemleri etkilendi). Yukarıdaki ABD rakamları düzeltilmiş veriyle yeniden hesaplandı ("rastgele 3" ve
+"yarısını eleme" satırları hariç). Hiçbir yöntemin ölçütü geçip geçmediği değişmedi; portföylerdeki hisseler de aynı kaldı.
+
+### Sanal portföy: us/ucuz3 ve bist/ucuz3
+
+Ölçütü geçmediği halde kullanıcının isteğiyle, yalnızca izlemek için eklendi. Hedef %5, süre sınırı ve haber freni yok.
+Aday listesi (en ucuz 30) her yenilemede baştan yazılır, kâr hedefi her günün kapanışıyla hesaplanır. Geçmiş testte liste her
+gün yenileniyordu. Üç ayda bir yenileyince sonuç: Türkiye yılda -%2,8 ile %0,2, ABD %14,5 ile %16,7, en büyük düşüş -%73 ile -%79.
+Haziran 2027 değerlendirmesinde yukarıdaki ölçüte tabidir.

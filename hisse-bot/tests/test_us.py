@@ -89,3 +89,13 @@ def test_share_counts_in_thousands_are_corrected():
     assert list(reports("T", payload(**tags)).shares) == [10e6, 11e6]
     tags["EarningsPerShareDiluted"].append(dict(q, val=0))
     assert list(reports("T", payload(**tags)).shares) == [10e6, 11e6]
+
+
+def test_share_count_is_unknown_once_the_last_filed_count_is_old():
+    T = pd.Timestamp
+    rep = pd.DataFrame(dict(available=[T("2021-07-30"), T("2022-07-30"), T("2022-10-28"), T("2023-02-01")],
+                            shares=[5.0, 5.0, 5.0, 50.0],
+                            shares_filed=[T("2021-07-29"), T("2021-07-29"), T("2021-07-29"), T("2023-01-31")]))
+    days = pd.DatetimeIndex(["2021-08-02", "2022-08-01", "2022-11-01", "2023-02-02"])
+    got = share_count(rep, pd.Series(dtype=float, index=pd.DatetimeIndex([])), days)
+    assert got.iloc[[0, 1, 3]].tolist() == [5, 5, 50] and pd.isna(got.iloc[2])

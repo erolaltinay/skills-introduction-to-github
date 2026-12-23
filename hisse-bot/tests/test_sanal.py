@@ -134,3 +134,15 @@ def test_full_text_is_read_when_the_title_says_nothing():
     assert not any(x["otomatik"] for x in got) and already == [1, 2, 3]
     haber.read_bodies(rows, {"AAA"}, T("2026-09-01"), already, get)
     assert len(seen) == 3
+
+
+def test_cheap_three_starts_the_same_day_and_uses_only_lists_already_written():
+    days = pd.bdate_range("2026-12-22", periods=6)
+    flat = [10.0] * 6
+    price = pd.DataFrame({"A": [9, 10, 11, 11, 11, 11.0], "B": flat, "C": flat, "D": flat, "E": flat}, days)
+    lists = [dict(tarih="2026-12-23", ayni_gun=True, liste=["A", "B", "C", "D"]),
+             dict(tarih="2026-12-25", liste=["E", "A", "B", "C"])]
+    nav, log = sanal.cheap_three(lists, price, "bist")
+    assert nav.iloc[0] == 400_000 and set(log.alis[log.hisse.isin(["A", "B", "C"])]) == {days[1]}
+    assert log[log.hisse == "A"].iloc[0].satis == days[3]
+    assert set(log[log.acik].hisse) == {"B", "C", "D"}      # 24 December could not know the later list
