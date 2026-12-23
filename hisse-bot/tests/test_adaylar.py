@@ -3,6 +3,7 @@ import pandas as pd
 import pytest
 
 from hissebot import adaylar as a
+from hissebot.config import Rules
 
 DAYS = pd.bdate_range("2019-01-01", "2021-12-31")
 
@@ -44,3 +45,13 @@ def test_judge_needs_both_periods_and_a_smaller_fall():
     got = a.judge(dict(endeks=r(.5, .5, -30), good=r(.6, .7, -20), best=r(.8, .7, -20),
                        lucky=r(.9, .4, -20), risky=r(.9, .9, -40)))
     assert got == ["best", "good"]
+
+
+def test_expensive_unknown_and_negative_book_values_do_not_pass():
+    day = pd.Timestamp("2026-01-30")
+    names = list("ABCDEFGH")
+    equity = [10, 20, 30, 40, 50, 60, -5, 900]       # G negative, H absurd
+    rep = pd.DataFrame(dict(ticker=names, available=day, period_end=pd.Timestamp("2025-12-31"), equity=equity))
+    d = type("D", (), dict(reports=rep, mcap=pd.DataFrame(100.0, [day], names + ["I"]), sector={}))
+    got = a.not_expensive(d, day, names + ["I"], Rules(), 1 / 3)
+    assert got == set("CDEF")

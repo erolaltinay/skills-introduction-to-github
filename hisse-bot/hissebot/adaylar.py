@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 from .config import HOLDOUT, MARKETS, START
-from .engine import eligible, rebalance_dates
+from .engine import eligible, latest_reports, rebalance_dates, sector_rank
 from .http import fetch
 from .us import parse_prices
 
@@ -74,11 +74,30 @@ def half(days, a, b):
     return {d: {a: 0.5, b: 0.5} for n, d in enumerate(days) if n == 0 or d.month == 12}
 
 
-def calm(d, day, rules, market, count=20):
-    """Calmest half by 3-year volatility, then the strongest 12-1 month returns."""
+def not_expensive(d, day, names, rules, drop):
+    """Shares outside the most expensive `drop` part of their sector by price to book value.
+
+    Unknown, negative or clearly wrong book values do not pass.
+    """
+    rep = latest_reports(d, day, names, rules)
+    ratio = rep.equity / d.mcap.loc[day, rep.index]
+    ratio = ratio[(ratio > 0) & (ratio <= rules.max_book_to_market)]
+    sectors = pd.Series({n: d.sector.get(n) or "?" for n in ratio.index}, dtype=object)
+    rank = sector_rank(ratio.astype(float), sectors, rules.min_sector_size)
+    return set(rank.index[rank > drop])
+
+
+def calm(d, day, rules, market, count=20, drop=0):
+    """Calmest half by 3-year volatility, then the strongest 12-1 month returns.
+
+    With `drop`, that most expensive part of each sector is left out before the last step.
+    """
     past = d.price.loc[:day, eligible(d, day, rules, market)]
     vol = past.iloc[-756:].pct_change(fill_method=None).std()
     quiet = vol.nsmallest(len(vol) // 2).index
+    if drop:
+        cheap = not_expensive(d, day, list(past.columns), rules, drop)
+        quiet = [t for t in quiet if t in cheap]
     strength = (past[quiet].iloc[-22] / past[quiet].iloc[-253] - 1).dropna()
     return list(strength.nlargest(count).index)
 

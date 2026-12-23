@@ -97,3 +97,20 @@ Altı ay da kısa bir süredir; iyi sonuç tek başına kanıt sayılmaz.
   yalnızca metinde geçiyor; fren başlığa ve özete bakıyor.
 - Sonradan denenen fikir, "bir yılda X katına çıkanı alma": 2012-2025'te ilk kuralların yıllık ortalaması
   sınırsız %32,2; 3 kat %35,5; 5 kat %31,7; 10 kat %32,2. 2026 yine -%38 ile -%45. Tutarlı değil, kurala eklenmedi.
+
+## Ek test: sakin + defter değeri (sonuç görülmeden önce yazıldı, 23 Aralık 2026)
+
+**Kural (sakin_defter):** "Sakin" ile aynı. Tek fark: piyasa değeri / defter değeri (PD/DD) sektörünün en pahalı
+üçte birinde olan hisse alınmaz. Sektörde 5'ten az hisse varsa bütün adaylarla kıyaslanır. Defter değeri
+bilinmeyen veya eksi olan hisse de alınmaz. Üçte bir seçildi, çünkü yarısını elemek Türkiye'de 20 hisse
+seçecek kadar aday bırakmayabilir.
+
+**Ölçüt:** Türkiye ve ABD ayrı değerlendirilir, hesap dolar cinsindendir. Kural ancak şunların hepsi sağlanırsa işe yaradı sayılır:
+
+1. Risk oranı hem 2012-2020'de hem 2021 sonrasında sade "sakin"den yüksek.
+2. En büyük düşüşü sade "sakin"den büyük değil.
+3. Alım ayları bir ve iki ay kaydırıldığında da tüm dönemin risk oranı sade "sakin"den yüksek.
+4. ABD'de ayrıca yukarıdaki üç maddelik endeks ölçütünü geçmeli.
+
+Geçerse mevcut portföyler değişmez, yanlarına yeni bir sanal portföy eklenir. Geçmezse eklenmez.
+Yarısını eleme (1/2) ve 2026'nın tek başına sonucu yalnızca bilgi için raporlanır, karara etki etmez.
