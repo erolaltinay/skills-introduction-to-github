@@ -51,6 +51,8 @@ Yine de kanıt değil: eşit ağırlığa göre farkın t değeri 2,2 ve sekiz d
 ## Sanal portföy ve haber freni (ilk karardan önce yazıldı)
 
 Başlangıç: 10.000 dolar ve 400.000 TL. Karar gününden sonraki ilk kapanışta işlem yapılmış sayılır.
+Tek istisna ilk alım: 23 Aralık 2026'da öğleden sonra, kapanıştan önce karar verildiği için kullanıcının
+isteğiyle aynı günün kapanışından yapıldı. Bu değişiklik de o günün kapanışından önce yazıldı.
 
 | Portföy | Seçim | Haber freni |
 |---|---|---|

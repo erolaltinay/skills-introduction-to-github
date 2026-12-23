@@ -17,7 +17,8 @@
      "ALL",
      "WDC",
      "EOG"
-    ]
+    ],
+    "ayni_gun": true
    }
   ],
   "us/kurallar_haber": [
@@ -37,7 +38,8 @@
      "ALL",
      "WDC",
      "EOG"
-    ]
+    ],
+    "ayni_gun": true
    }
   ],
   "bist/kurallar": [
@@ -57,7 +59,8 @@
      "ULKER",
      "TCKRC",
      "ENKAI"
-    ]
+    ],
+    "ayni_gun": true
    }
   ],
   "bist/kurallar_haber": [
@@ -77,7 +80,8 @@
      "ULKER",
      "TCKRC",
      "ENKAI"
-    ]
+    ],
+    "ayni_gun": true
    }
   ],
   "bist/sakin": [
@@ -105,7 +109,8 @@
      "AKSEN",
      "GARAN",
      "ALARK"
-    ]
+    ],
+    "ayni_gun": true
    }
   ],
   "bist/sakin_haber": [
@@ -133,7 +138,8 @@
      "AKSEN",
      "GARAN",
      "ALARK"
-    ]
+    ],
+    "ayni_gun": true
    }
   ]
  },

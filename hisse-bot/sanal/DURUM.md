@@ -4,11 +4,11 @@ Başlangıç kararı: 23.12.2026. Gerçek para yok, yatırım tavsiyesi değildi
 
 ## ABD
 
-İlk işlem henüz gerçekleşmedi: karar gününden sonraki ilk kapanış bekleniyor.
+İlk işlem henüz gerçekleşmedi: ilk kapanış bekleniyor.
 
 ## Borsa Istanbul
 
-İlk işlem henüz gerçekleşmedi: karar gününden sonraki ilk kapanış bekleniyor.
+İlk işlem henüz gerçekleşmedi: ilk kapanış bekleniyor.
 
 ## Haber freni
 

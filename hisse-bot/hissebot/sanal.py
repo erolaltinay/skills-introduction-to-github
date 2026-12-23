@@ -41,6 +41,17 @@ def save_journal(j):
     os.replace(tmp, os.path.join(ROOT, "defter.json"))
 
 
+def trades_from(decision):
+    """First day whose close may be used for this decision."""
+    return pd.Timestamp(decision["tarih"]) + pd.Timedelta(days=0 if decision.get("ayni_gun") else 1)
+
+
+def finished(index, name, now):
+    """Days whose session is over (UTC): Istanbul by 16:00, New York by 22:00, currencies at 24:00."""
+    hour = 16 if name.endswith(".IS") else 24 if name == FX else 22
+    return index + pd.Timedelta(hours=hour) <= now
+
+
 def held(decisions):
     """Shares a portfolio is supposed to own after its decisions."""
     now = []
@@ -50,7 +61,8 @@ def held(decisions):
 
 
 def replay(decisions, price, market, equal):
-    """Daily value. A decision is carried out at the first close after its date.
+    """Daily value. A decision is carried out at the first close after its date, or at that
+    day's own close when it is marked `ayni_gun` (it was written down before the close).
 
     `equal`: all positions return to equal weight at each renewal; otherwise only new shares are
     bought with the freed cash, as in each strategy's backtest."""
@@ -63,7 +75,7 @@ def replay(decisions, price, market, equal):
 
     for day in px_all.index:
         px = px_all.loc[day]
-        while queue and pd.Timestamp(queue[0]["tarih"]) < day:
+        while queue and trades_from(queue[0]) <= day:
             d = queue.pop(0)
             goal = d["hedef"] if d["tur"] == "yenile" else [t for t in units if t not in d["sat"]]
             if missing := [t for t in {*goal, *units} if not px[t] > 0]:
@@ -93,14 +105,14 @@ def quotes(symbols, since, folder):
     """Finished daily closes. A share that disappears keeps its last stored prices."""
     path = os.path.join(ROOT, "fiyat.csv")
     old = pd.read_csv(path, index_col=0, parse_dates=True) if os.path.exists(path) else pd.DataFrame()
-    out, gone, today = {}, [], pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
+    out, gone, now = {}, [], pd.Timestamp.now(tz="UTC").tz_localize(None)
     for s in symbols:
         try:
             url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{s.replace('=', '%3D')}?period1="
                    f"{int((since - pd.Timedelta(days=12)).timestamp())}&period2=4102444800"
                    "&interval=1d&events=div%2Csplit")
             p = us.parse_prices(fetch(url, folder, cache=False))[0].adj.dropna()
-            out[s] = p[p.index < today]
+            out[s] = p[finished(p.index, s, now)]
         except (Missing, KeyError, TypeError, IndexError):
             if s not in old:
                 raise RuntimeError(f"{s} fiyati alinamadi") from None
@@ -242,10 +254,12 @@ def report(j, folder):
         fx = price[FX].ffill()
         m = MARKETS[market]
         lines += [f"## {m.name}", ""]
-        if len(days) < 2 or days[-1] <= since:
-            lines += ["İlk işlem henüz gerçekleşmedi: karar gününden sonraki ilk kapanış bekleniyor.", ""]
+        start = min(trades_from(ds[0]) for k, ds in j["portfoyler"].items()
+                    if k.startswith(market + "/") and ds)
+        if not len(days) or days[-1] < start:
+            lines += ["İlk işlem henüz gerçekleşmedi: ilk kapanış bekleniyor.", ""]
             continue
-        first = days[days > since][0]
+        first = days[days >= start][0]
         own = price[cols].ffill().rename(columns=lambda c: c.removesuffix(".IS")).loc[days]
         lines += [f"Son fiyat: {days[-1]:%d.%m.%Y}", "",
                   f"| Portföy | Değer ({m.currency}) | Getiri | Dolar getirisi | En büyük düşüş ($) | Hisse |",

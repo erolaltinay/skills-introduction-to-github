@@ -98,3 +98,17 @@ def test_kap_filter_keeps_company_statements_only():
             n(3, "ODA", "İflas Bildirimi", "x"), n(4, "ODA", "Yeni İş İlişkisi", "sözleşme")]
     got = haber.parse_kap(rows, {"AAA"}, T("2026-10-01"))
     assert [(x["id"], x["otomatik"]) for x in got] == [("kap-2-AAA", False), ("kap-3-AAA", True)]
+
+
+def test_same_day_decision_uses_that_days_close():
+    p = pd.DataFrame({"A": [10, 20, 40, 40, 40, 40.0]}, DAYS)
+    d = dict(tarih="2027-01-04", tur="yenile", hedef=["A"])
+    assert sanal.replay([dict(d, ayni_gun=True)], p, "bist", False)[0].iloc[2] == pytest.approx(1_600_000 / 1.0025)
+    assert sanal.replay([d], p, "bist", False)[0].iloc[2] == pytest.approx(800_000 / 1.0025)
+
+
+def test_only_finished_sessions_are_used():
+    day = pd.DatetimeIndex(["2027-01-04"])
+    assert not sanal.finished(day, "A.IS", T("2027-01-04 14:00"))[0]
+    assert sanal.finished(day, "A.IS", T("2027-01-04 16:00"))[0]
+    assert not sanal.finished(day, "SPY", T("2027-01-04 20:30"))[0]
