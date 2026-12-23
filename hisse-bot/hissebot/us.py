@@ -4,8 +4,9 @@ import json
 import os
 import re
 import urllib.parse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
+import numpy as np
 import pandas as pd
 
 from .engine import Data, rebalance_dates
@@ -13,8 +14,13 @@ from .http import Missing, fetch
 
 API = ("https://en.wikipedia.org/w/api.php?action=query&format=json&prop=revisions"
        "&titles=List_of_S%26P_500_companies&rvlimit=500&rvprop=ids%7Ctimestamp")
-# Weighted-average share count is in A-share units while the traded line is B.
-SKIP = {"BRK-B"}
+FACTS = "https://data.sec.gov/api/xbrl/companyfacts/CIK{:010}.json"
+SKIP = {
+    "BRK-B",    # share count is in A-share units while the traded line is B
+    "PARA",     # Yahoo now returns another security's prices under this ticker
+}
+# Days on which Yahoo's adjusted price jumps although the company did not (spin-off counted twice).
+FALSE_JUMPS = {"DHR": "2016-07-05"}
 FLOW_TAGS = {
     "net_income": ["NetIncomeLoss", "ProfitLoss"],
     "gross_profit": ["GrossProfit"],
@@ -29,6 +35,7 @@ STOCK_TAGS = {
                "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
     "assets": ["Assets"],
 }
+EPS_TAGS = ["EarningsPerShareDiluted", "EarningsPerShareBasic", "EarningsPerShareBasicAndDiluted"]
 SHARE_TAGS = ["WeightedAverageNumberOfDilutedSharesOutstanding",
               "WeightedAverageNumberOfSharesOutstandingBasic", "CommonStockSharesOutstanding"]
 
@@ -77,7 +84,7 @@ def snapshots(folder, dates):
 
 
 def membership(snaps, index):
-    """One ticker per company. Returns (member frame, ticker -> CIK, ticker -> sector, unknown)."""
+    """One ticker per company. Returns (member frame, ticker -> CIKs, ticker -> sector, unknown)."""
     dates = sorted(snaps)
     cik_of, latest = {}, {}
     for d in dates:
@@ -97,7 +104,10 @@ def membership(snaps, index):
                 member.loc[(index >= a) & (index < b), name] = True
             else:
                 unknown.add(t)
-    return member, {t: c for c, t in latest.items()}, sector, unknown
+    ciks = {}
+    for c, t in latest.items():    # a reorganised company has older filings under another CIK
+        ciks.setdefault(t, []).append(c)
+    return member, ciks, sector, unknown
 
 
 def _rows(facts, tags, units=("USD",)):
@@ -138,12 +148,30 @@ def _ttm(df, end):
     return None if last_year is None or last_ytd is None else last_year + ytd.val - last_ytd
 
 
+def fix_share_units(shares, income, eps):
+    """Some filers report share counts in thousands or millions. Net income / EPS reveals it."""
+    def table(df, name):
+        return df.drop_duplicates(["start", "end", "filed"]).set_index(["start", "end", "filed"]).val.rename(name)
+
+    x = shares.join(table(income, "ni"), on=["start", "end", "filed"]).join(
+        table(eps, "eps"), on=["start", "end", "filed"])
+    implied = (x.ni / x.eps).where(x.eps.abs() >= 0.05)
+    x["true"] = implied.where(implied > 0)
+    x = x.sort_values(["filed", "end"])
+    # Where a filing has no EPS for the period, compare with the nearest one that does.
+    x["true"] = x["true"].ffill().bfill()
+    ratio = (x["true"] / x.val).where(x.val > 0)
+    power = (np.log10(ratio.astype(float)) / 3).round().clip(0, 2).fillna(0)
+    return x.assign(val=x.val * 10.0 ** (3 * power))[list(shares.columns)].sort_values(["filed", "priority"])
+
+
 def reports(ticker, payload):
     """One row per filing date with the figures known on the following day."""
     facts = json.loads(payload).get("facts", {}).get("us-gaap", {})
     flows = {k: _rows(facts, tags) for k, tags in FLOW_TAGS.items()}
     stocks = {k: _rows(facts, tags) for k, tags in STOCK_TAGS.items()}
-    shares = _rows(facts, SHARE_TAGS, ("shares",))
+    shares = fix_share_units(_rows(facts, SHARE_TAGS, ("shares",)), flows["net_income"],
+                             _rows(facts, EPS_TAGS, ("USD/shares",)))
     out = []
     for filed in sorted(stocks["assets"].filed.unique()):
         known = stocks["assets"][stocks["assets"].filed <= filed]
@@ -198,54 +226,76 @@ def share_count(rep, splits, index):
     return s.groupby(level=0).last().sort_index().reindex(index, method="ffill")
 
 
+def filings(job):
+    """All reports of one company, from already downloaded replies. Runs in a worker process."""
+    ticker, ciks, folder = job
+    path = os.path.join(folder, "sec", f"{ticker}.pkl")
+    if os.path.exists(path):
+        return pd.read_pickle(path)
+    parts = []
+    for c in ciks:
+        try:
+            parts.append(reports(ticker, fetch(FACTS.format(c), folder)))
+        except Missing:
+            pass
+    parts = [p for p in parts if not p.empty]
+    out = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    out.to_pickle(path)
+    return out
+
+
 def load(folder, log=print):
     spy, _ = prices("SPY", folder)
     index = spy.index
     dates = [d for d in rebalance_dates(index, range(2, 13, 3)) if d.year >= 2011] + [index[-1]]
-    member, cik, sector, unknown = membership(snapshots(folder, dates), index)
+    member, ciks, sector, unknown = membership(snapshots(folder, dates), index)
     names = [t for t in member.columns if t not in SKIP]
 
-    def one(t):
+    def download(t):
         try:
-            px, splits = prices(t, folder)
+            px = prices(t, folder)
         except (Missing, KeyError, TypeError, IndexError):
-            return t, "fiyat yok", None, None
-        cache = os.path.join(folder, "sec", f"{t}.pkl")
-        if os.path.exists(cache):
-            rep = pd.read_pickle(cache)
-        else:
+            return None
+        for c in ciks[t]:
             try:
-                rep = reports(t, fetch(
-                    f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik[t]):010}.json", folder))
+                fetch(FACTS.format(c), folder)
             except Missing:
-                return t, "SEC kaydi yok", None, None
-            os.makedirs(os.path.dirname(cache), exist_ok=True)
-            rep.to_pickle(cache)
-        if rep.empty:
-            return t, "SEC kaydi yok", None, None
-        return t, None, px.reindex(index), rep, share_count(rep, splits, index)
+                pass
+        return px
 
-    price, mcap, turnover, reps, missing = {}, {}, {}, [], {}
     with ThreadPoolExecutor(6) as pool:
-        for n, r in enumerate(pool.map(one, names), 1):
-            if r[1]:
-                missing.setdefault(r[1], []).append(r[0])
-            else:
-                t, _, px, rep, sh = r
-                price[t], mcap[t], turnover[t] = px.adj, px.close * sh, px.close * px.volume
-                reps.append(rep)
+        got = {}
+        for n, (t, px) in enumerate(zip(names, pool.map(download, names)), 1):
+            if px is not None:
+                got[t] = px
             if n % 100 == 0:
-                log(f"  ABD {n}/{len(names)}")
+                log(f"  ABD indirme {n}/{len(names)}")
+    with ProcessPoolExecutor() as pool:
+        reps = dict(zip(got, pool.map(filings, [(t, ciks[t], folder) for t in got], chunksize=8)))
+
+    price, mcap, turnover = {}, {}, {}
+    for t, (px, splits) in got.items():
+        if reps[t].empty:
+            continue
+        px = px.reindex(index)
+        if t in FALSE_JUMPS:
+            day = pd.Timestamp(FALSE_JUMPS[t])
+            before = px.index < day
+            px.loc[before, "adj"] *= px.adj[day] / px.adj[before].iloc[-1]
+        price[t], turnover[t] = px.adj, px.close * px.volume
+        mcap[t] = px.close * share_count(reps[t], splits, index)
     price = pd.DataFrame(price)
-    listed = member.loc["2012":].sum(axis=1)
+    last = price.index[price.notna().mean(axis=1) > 0.5][-1]     # today's bar may be incomplete
+    listed = member.loc["2012":last].sum(axis=1)
     member = member.reindex(columns=price.columns)
-    covered = (member & price.notna()).loc["2012":].sum(axis=1) / listed * 100
+    covered = (member & price.notna()).loc["2012":last].sum(axis=1) / listed * 100
     notes = [f"Verisi bulunan endeks uyeleri: 2012 basi %{covered.iloc[0]:.0f}, "
              f"2016 basi %{covered.loc['2016':].iloc[0]:.0f}, 2021 basi "
              f"%{covered.loc['2021':].iloc[0]:.0f}, bugun %{covered.iloc[-1]:.0f}. "
-             "Eksikler cogunlukla satin alinan veya batan sirketler."]
-    notes += [f"{why}: {len(ts)} hisse" for why, ts in missing.items()]
-    if unknown:
-        notes.append(f"SEC kodu bulunamayan: {len(unknown)} hisse")
-    return Data(price, pd.DataFrame(mcap), pd.DataFrame(turnover), pd.concat(reps),
-                sector, spy.adj, member, notes)
+             "Eksikler cogunlukla satin alinan veya batan sirketler.",
+             f"Fiyati bulunamayan {len(names) - len(got)}, bilancosu bulunamayan "
+             f"{len(got) - len(price.columns)}, SEC kodu bulunamayan {len(unknown)} hisse."]
+    return Data(price.loc[:last], pd.DataFrame(mcap).loc[:last], pd.DataFrame(turnover).loc[:last],
+                pd.concat([r for r in reps.values() if not r.empty], ignore_index=True),
+                sector, spy.adj.loc[:last], member.loc[:last], notes)

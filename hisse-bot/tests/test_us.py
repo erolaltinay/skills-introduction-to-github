@@ -9,9 +9,13 @@ def fact(val, end, filed, start=None, form="10-Q"):
     return dict(val=val, end=end, filed=filed, form=form, **(dict(start=start) if start else {}))
 
 
+UNIT = {"WeightedAverageNumberOfDilutedSharesOutstanding": "shares",
+        "EarningsPerShareDiluted": "USD/shares"}
+
+
 def payload(**tags):
     return json.dumps(dict(facts={"us-gaap": {
-        k: dict(units={"shares" if "Shares" in k else "USD": v}) for k, v in tags.items()}}))
+        k: dict(units={UNIT.get(k, "USD"): v}) for k, v in tags.items()}}))
 
 
 BASE = dict(
@@ -53,7 +57,7 @@ def test_membership_follows_snapshots_and_renames():
         idx[1]: {"META": (1, "Comm"), "NEW": (3, "Energy")}}, idx)
     assert list(m["META"]) == [True, True, True] and "FB" not in m
     assert list(m["OLD"]) == [True, False, False] and list(m["NEW"]) == [False, True, True]
-    assert cik["META"] == 1 and unknown == {"XX"}
+    assert cik["META"] == [1] and unknown == {"XX"}
 
 
 def test_snapshot_reads_cik_from_column_or_link():
@@ -73,3 +77,13 @@ def test_share_that_never_split():
     assert px.index[0] == pd.Timestamp("2021-01-04") and px.adj.iloc[0] == 4
     s = share_count(reports("T", payload(**BASE)), splits, pd.to_datetime(["2021-03-01"]))
     assert list(s) == [10]
+
+
+def test_share_counts_in_thousands_are_corrected():
+    tags = dict(BASE, NetIncomeLoss=[dict(f, val=f["val"] * 1e6) for f in BASE["NetIncomeLoss"]])
+    y, q = BASE["WeightedAverageNumberOfDilutedSharesOutstanding"]
+    tags["WeightedAverageNumberOfDilutedSharesOutstanding"] = [dict(y, val=10e6), dict(q, val=11e3)]
+    tags["EarningsPerShareDiluted"] = [dict(y, val=4.0), dict(q, val=1.09)]
+    assert list(reports("T", payload(**tags)).shares) == [10e6, 11e6]
+    del tags["EarningsPerShareDiluted"][1]      # no EPS that quarter: use the nearest one
+    assert list(reports("T", payload(**tags)).shares) == [10e6, 11e6]
