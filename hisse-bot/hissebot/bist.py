@@ -9,7 +9,7 @@ import pandas as pd
 
 from .config import MARKETS
 from .engine import Data, rebalance_dates
-from .http import fetch
+from .http import Missing, fetch
 
 SITE = "https://www.isyatirim.com.tr"
 DATA = SITE + "/_layouts/15/IsYatirim.Website/Common/Data.aspx"
@@ -32,14 +32,21 @@ def published(year):
 
 
 def fetch_data(url, folder, tries=6):
-    """The busy server sometimes answers with a non-JSON page: wait and ask again."""
+    """The busy server sometimes answers with a non-JSON page: wait and ask again.
+
+    A proper reply that reports an error twice means the source has no usable record.
+    """
+    refused = 0
     for attempt in range(tries):
         body = fetch(url, folder, cache=False)
         try:
             if json.loads(body).get("ok"):
                 return body
+            refused += 1
         except ValueError:
             pass
+        if refused == 2:
+            raise Missing(url)
         time.sleep(min(10 * 2 ** attempt, 120))
     raise RuntimeError(f"gecersiz yanit: {url}")
 
@@ -65,8 +72,11 @@ def prices(ticker, folder, end):
     path = os.path.join(folder, "fiyat", f"{ticker}.pkl")
     if os.path.exists(path):
         return pd.read_pickle(path)
-    out = parse_prices(fetch_data(f"{DATA}/HisseTekil?hisse={ticker}&startdate=01-01-2010"
-                             f"&enddate={end:%d-%m-%Y}", folder))
+    try:
+        out = parse_prices(fetch_data(f"{DATA}/HisseTekil?hisse={ticker}&startdate=01-01-2010"
+                                      f"&enddate={end:%d-%m-%Y}", folder))
+    except Missing:
+        out = pd.DataFrame()       # listed in the report as a share without prices
     os.makedirs(os.path.dirname(path), exist_ok=True)
     out.to_pickle(path)
     return out
@@ -136,7 +146,9 @@ def load(folder, log=print):
             reps.append(r) if len(r) else none.append(t)
             if n % 50 == 0:
                 log(f"  BIST mali {n}/{len(liquid)}")
-    notes = [f"{len(price.columns)} hissenin fiyati, {len(liquid) - len(none)} hissenin mali verisi var; "
+    absent = sorted(set(sectors) - set(got))
+    notes = [f"Kaynakta fiyati olmayan {len(absent)} hisse: {', '.join(absent[:10])}",
+             f"{len(price.columns)} hissenin fiyati, {len(liquid) - len(none)} hissenin mali verisi var; "
              f"{len(none)} hissede mali veri yok.",
              "Liste bugunku sirketlerden olusuyor: borsadan cikan veya batan sirketler eksik.",
              "BIST 100 temettuleri icermez, hisse fiyatlari icerir: bu fark botun lehine."]
