@@ -199,3 +199,22 @@ Boş parça yoksa haber atlanır. Masraf %0,25.
 3. haber10 portföyü dolar bazında yukarıdaki üç maddelik endeks ölçütünü geçiyor.
 
 5 ve 21 günlük sonuçlar yalnızca bilgidir. Listede borsadan çıkan şirketler yok; bu, sonucu olduğundan iyi gösterebilir.
+
+### Sonuç: üç tür de geçmedi, eklenmedi
+
+63 işlem günü sonra, aday ortalamasına göre fark (parantez içi t değeri; gereken 2,4). 2012 - Aralık 2026.
+
+| Haber türü | Haber sayısı | Fark | 2012-2020 | 2021 sonrası | Adayları geçen haber | haber10, dolar, yıllık | En büyük düşüş |
+|---|---|---|---|---|---|---|---|
+| anlasma | 2.314 | %0,1 (0,1) | -%0,3 | %0,7 | %39 | -%7,8 | -%86 |
+| yatirim | 1.228 | -%1,7 (-1,9) | -%2,5 | -%0,4 | %41 | -%11,8 | -%86 |
+| buyuk_anlasma | 426 | %1,6 (1,1) | %2,9 | -%0,1 | %42 | -%9,0 | -%85 |
+| BIST 100 | | | | | | -%3,0 | -%77 |
+
+- Fiyat haberden önce hareket ediyor: anlaşma açıklayan hisse, haberden önceki 63 günde adaylardan %3,0, önceki 5 günde %0,6,
+  haber günü %0,3 fazla yükselmiş. Sonrasında kalıcı fark yok.
+- Bilgi için: futbol kulüplerinin 55 oyuncu sözleşmesi çıkarılınca anlaşma farkı -%0,2; piyasa değerinin %20'sini aşan 139
+  anlaşmada -%0,2.
+- İlk hesaptan sonra düzeltilenler: 2016 öncesi 443 sayfanın metni okunamıyordu; tutarı yanlış yazılmış veya şirketin piyasa
+  değerinin 10 katını aşan anlaşmalar okuma hatası sayıldı. Sonucun yönü değişmedi (önce %1,9, sonra %1,6).
+- Sınırlar: haberin iyi mi kötü mü olduğu yalnızca başlıktan anlaşıldı; tutar, metindeki en büyük rakam.

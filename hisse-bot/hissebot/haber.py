@@ -32,7 +32,9 @@ TR_BODY = re.compile(r"konkordato|iflas|kayyum|manip[uü]lasyon|suç duyurusu|so
 FREE_TEXT = {"özel durum açıklaması", "haber ve söylentilere ilişkin açıklama",
              "olağan dışı fiyat ve miktar hareketleri"}
 TEXT_START = "TextBlock|</div>"
+OLD_START, OLD_END = "basliktablometin", "disclosureIndex"      # pages before June 2016
 KAP = "https://www.kap.org.tr/tr"
+KAP_LIMIT = 2000                   # longer answers are cut off without a warning
 
 
 def lower(text):
@@ -91,7 +93,13 @@ def kap_text(page):
     """Plain text of a disclosure, or None when the page has no text section."""
     at = page.rfind(TEXT_START)
     if at < 0:
-        return None
+        old = page.replace("\\u003c", "<").replace("\\u003e", ">").replace("\\u0026", "&")
+        old = re.sub(r"\\+[rnt]", " ", old).replace("\\", "")
+        at = old.find(OLD_START)
+        if at < 0:
+            return None
+        body = old[old.find(">", at) + 1:old.find(OLD_END, at)]
+        return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", body)).split()) or None
     body = page[at + len(TEXT_START):].split("</table>")[0].split("<script")[0]
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", body)).split())
 
@@ -180,6 +188,8 @@ def tr_news(tickers, since, folder, already=None):
         rows = kap_search(sorted({ids[t] for t in part}), since, today)
         if not rows:
             raise RuntimeError(f"KAP bos yanit verdi: {part}")
+        if len(rows) >= KAP_LIMIT:
+            raise RuntimeError(f"KAP yaniti kesik ({len(rows)} kayit): {part}")
         out += parse_kap(rows, set(part), since)
         out += read_bodies(rows, set(part), since, already, get)
         time.sleep(1.5)

@@ -20,6 +20,8 @@ def test_amounts():
     assert f("toplam 1.250.000,50 TL bedelli") == pytest.approx(1_250_000.5)
     assert f("12,5 milyon ABD Doları ve 3 milyon Avro") == pytest.approx(125e6)
     assert f("2.500.000 USD") == pytest.approx(25e6) and f("3 milyon EURO") == pytest.approx(36e6)
+    assert f("3,265 milyar TL") == pytest.approx(3.265e9) and f("1.250 milyon TL") == pytest.approx(1.25e9)
+    assert f("37.824.363 milyon USD") == pytest.approx(378_243_630)
     assert f("20 adet araç, 2026 yılında") is None
 
 

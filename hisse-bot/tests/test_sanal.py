@@ -146,3 +146,18 @@ def test_cheap_three_starts_the_same_day_and_uses_only_lists_already_written():
     assert nav.iloc[0] == 400_000 and set(log.alis[log.hisse.isin(["A", "B", "C"])]) == {days[1]}
     assert log[log.hisse == "A"].iloc[0].satis == days[3]
     assert set(log[log.acik].hisse) == {"B", "C", "D"}      # 24 December could not know the later list
+
+
+def test_text_of_pages_before_2016():
+    page = (r'\\"basliktablometin\\"\\u003eadres\\u003c/td\\u003e \\"basliktablometin\\"\\u003e\\u003cb\\u003e'
+            r'5 milyon TL\\r\\n\\ts\\u0026ouml;zleşme\\u003c/b\\u003e \\"disclosureIndex\\":1')
+    text = haber.kap_text(page)
+    assert text.startswith("adres") and "5 milyon TL sözleşme" in text
+    assert haber.kap_text("<html>bos</html>") is None
+
+
+def test_cut_off_kap_answer_is_an_error(monkeypatch):
+    monkeypatch.setattr(haber, "fetch", lambda *a, **k: b'"mkkMemberOid":"x1","stockCode":"AAA"')
+    monkeypatch.setattr(haber, "kap_search", lambda *a: [{}] * haber.KAP_LIMIT)
+    with pytest.raises(RuntimeError, match="kesik"):
+        haber.tr_news(["AAA"], T("2026-10-01"), "x")

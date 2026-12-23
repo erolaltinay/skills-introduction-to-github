@@ -34,10 +34,12 @@ def kind(subject, summary):
     return None
 
 
-def number(text):
-    """Turkish or English thousands separators: '1.250.000,50' and '1,250,000.50'."""
+def number(text, unit=False):
+    """Turkish or English thousands separators: '1.250.000,50' and '1,250,000.50'.
+
+    Before a unit such as 'milyon' a single comma is a decimal: '3,265 milyar'."""
     digits = re.split(r"[.,]", text)
-    if len(digits) > 1 and len(digits[-1]) != 3:
+    if len(digits) > 1 and (len(digits[-1]) != 3 or unit and len(digits) == 2 and "," in text):
         return float("".join(digits[:-1]) + "." + digits[-1])
     return float("".join(digits))
 
@@ -48,8 +50,9 @@ def amount(text, usdtry, eurtry):
     for value, unit, money in AMOUNT.findall(lower(text)):
         rate = 1 if money.startswith(("tl", "türk", "try")) else eurtry if money[0] in "ea€" and money != "abd dolar" \
             and not money.startswith("amerikan") else usdtry
-        # '1.5 milyon' is a decimal, '1.500.000' is not; three digits before a unit are read as thousands.
-        total = number(value) * UNITS.get(unit, 1) * rate
+        total = number(value, bool(unit)) * rate
+        if len(re.findall(r"[.,]", value)) < 2:        # '37.824.363 milyon' is a typing mistake
+            total *= UNITS.get(unit, 1)
         best = total if best is None else max(best, total)
     return best
 
