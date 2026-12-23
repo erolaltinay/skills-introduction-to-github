@@ -1,0 +1,287 @@
+{
+ "portfoyler": {
+  "us/kurallar": [
+   {
+    "tarih": "2026-12-23",
+    "tur": "yenile",
+    "hedef": [
+     "SNDK",
+     "MU",
+     "MAS",
+     "APA",
+     "CF",
+     "MO",
+     "OXY",
+     "HST",
+     "EIX",
+     "ALL",
+     "WDC",
+     "EOG"
+    ]
+   }
+  ],
+  "us/kurallar_haber": [
+   {
+    "tarih": "2026-12-23",
+    "tur": "yenile",
+    "hedef": [
+     "SNDK",
+     "MU",
+     "MAS",
+     "APA",
+     "CF",
+     "MO",
+     "OXY",
+     "HST",
+     "EIX",
+     "ALL",
+     "WDC",
+     "EOG"
+    ]
+   }
+  ],
+  "bist/kurallar": [
+   {
+    "tarih": "2026-12-23",
+    "tur": "yenile",
+    "hedef": [
+     "TSKB",
+     "BRSAN",
+     "ARDYZ",
+     "ASTOR",
+     "AKFIS",
+     "THYAO",
+     "YEOTK",
+     "VAKBN",
+     "RGYAS",
+     "ULKER",
+     "TCKRC",
+     "ENKAI"
+    ]
+   }
+  ],
+  "bist/kurallar_haber": [
+   {
+    "tarih": "2026-12-23",
+    "tur": "yenile",
+    "hedef": [
+     "TSKB",
+     "BRSAN",
+     "ARDYZ",
+     "ASTOR",
+     "AKFIS",
+     "THYAO",
+     "YEOTK",
+     "VAKBN",
+     "RGYAS",
+     "ULKER",
+     "TCKRC",
+     "ENKAI"
+    ]
+   }
+  ],
+  "bist/sakin": [
+   {
+    "tarih": "2026-12-23",
+    "tur": "yenile",
+    "hedef": [
+     "TUPRS",
+     "ASELS",
+     "ENERY",
+     "BIMAS",
+     "CCOLA",
+     "KRDMD",
+     "ENJSA",
+     "KRDMA",
+     "EREGL",
+     "AYGAZ",
+     "RGYAS",
+     "THYAO",
+     "MPARK",
+     "KCHOL",
+     "HALKB",
+     "TOASO",
+     "VAKBN",
+     "AKSEN",
+     "GARAN",
+     "ALARK"
+    ]
+   }
+  ],
+  "bist/sakin_haber": [
+   {
+    "tarih": "2026-12-23",
+    "tur": "yenile",
+    "hedef": [
+     "TUPRS",
+     "ASELS",
+     "ENERY",
+     "BIMAS",
+     "CCOLA",
+     "KRDMD",
+     "ENJSA",
+     "KRDMA",
+     "EREGL",
+     "AYGAZ",
+     "RGYAS",
+     "THYAO",
+     "MPARK",
+     "KCHOL",
+     "HALKB",
+     "TOASO",
+     "VAKBN",
+     "AKSEN",
+     "GARAN",
+     "ALARK"
+    ]
+   }
+  ]
+ },
+ "aday": {},
+ "kararlar": {
+  "kap-1679679-AKBNK": {
+   "piyasa": "bist",
+   "hisse": "AKBNK",
+   "tarih": "2026-10-12",
+   "baslik": "Özel Durum Açıklaması: Rekabet Kurumu Soruşturması Hakkında",
+   "baglanti": "https://www.kap.org.tr/tr/Bildirim/1679679",
+   "karar": "tut",
+   "neden": "Rekabet Kurulu sorusturmasi uzlasmayla bitti, idari para cezasi; ceza sorusturmasi degil"
+  },
+  "kap-1715464-FROTO": {
+   "piyasa": "bist",
+   "hisse": "FROTO",
+   "tarih": "2026-12-22",
+   "baslik": "Özel Durum Açıklaması: Rekabet Kurulu Soruşturma Kararı Hakkında",
+   "baglanti": "https://www.kap.org.tr/tr/Bildirim/1715464",
+   "karar": "tut",
+   "neden": "Rekabet Kurulu'nun sektor geneli idari sorusturmasi; ceza sorusturmasi degil"
+  }
+ },
+ "son_kontrol": {
+  "us": "2026-12-23",
+  "bist": "2026-12-23"
+ },
+ "sec_no": {
+  "YUM": [
+   1041061
+  ],
+  "WDC": [
+   106040
+  ],
+  "VRSN": [
+   1014473
+  ],
+  "VLO": [
+   1035002
+  ],
+  "TRV": [
+   86312
+  ],
+  "TGT": [
+   27419
+  ],
+  "SWK": [
+   93556
+  ],
+  "STX": [
+   1137789
+  ],
+  "SPG": [
+   1063761
+  ],
+  "SNDK": [
+   2023554
+  ],
+  "PSX": [
+   1534701
+  ],
+  "OXY": [
+   797468
+  ],
+  "NUE": [
+   73309
+  ],
+  "NTAP": [
+   1002047
+  ],
+  "MU": [
+   723125
+  ],
+  "MPC": [
+   1510295
+  ],
+  "MO": [
+   764180
+  ],
+  "MAS": [
+   62996
+  ],
+  "LYB": [
+   1489393
+  ],
+  "ILMN": [
+   1110803
+  ],
+  "HST": [
+   1070750
+  ],
+  "HPE": [
+   1645590
+  ],
+  "HCA": [
+   860730
+  ],
+  "HAS": [
+   46080
+  ],
+  "GWW": [
+   277135
+  ],
+  "FDX": [
+   1048911
+  ],
+  "ERIE": [
+   922621
+  ],
+  "EOG": [
+   821189
+  ],
+  "EIX": [
+   827052
+  ],
+  "EG": [
+   1095073
+  ],
+  "DVA": [
+   927066
+  ],
+  "DELL": [
+   1571996
+  ],
+  "CVS": [
+   64803
+  ],
+  "CNC": [
+   1071739
+  ],
+  "CF": [
+   1324404
+  ],
+  "BMY": [
+   14272
+  ],
+  "BBY": [
+   764478
+  ],
+  "APA": [
+   1841666
+  ],
+  "AMAT": [
+   6951
+  ],
+  "ALL": [
+   899051
+  ]
+ }
+}

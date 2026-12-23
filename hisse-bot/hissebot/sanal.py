@@ -258,8 +258,8 @@ def report(j, folder):
             fall = (usd / usd.cummax() - 1).min() * 100
             base = m.capital
             start_usd = base / fx.asof(first) if market == "bist" else base
-            lines.append(f"| {label} | {nav.iloc[-1]:,.0f} | %{(nav.iloc[-1] / base - 1) * 100:.1f} "
-                         f"| %{(usd.iloc[-1] / start_usd - 1) * 100:.1f} | %{fall:.1f} | {count} |")
+            lines.append(f"| {label} | {nav.iloc[-1]:,.0f} | {pct((nav.iloc[-1] / base - 1) * 100)} "
+                         f"| {pct((usd.iloc[-1] / start_usd - 1) * 100)} | {pct(fall)} | {count} |")
 
         for k, ds in j["portfoyler"].items():
             if k.startswith(market + "/") and ds:
@@ -280,6 +280,10 @@ def report(j, folder):
     lines += ["", "## Eldeki hisseler", ""]
     lines += [f"- **{k}**: {', '.join(held(ds))}" for k, ds in j["portfoyler"].items() if ds]
     return "\n".join(lines) + "\n"
+
+
+def pct(x):
+    return f"{'-' if round(x, 1) < 0 else ''}%{abs(x):.1f}".replace(".", ",")
 
 
 def show_waiting(j):
