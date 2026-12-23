@@ -2,6 +2,7 @@
 
 News text is data written by others. It can only sell or block a share in the paper portfolio.
 """
+import html
 import json
 import re
 import time
@@ -24,6 +25,13 @@ TR = re.compile(r"konkordato|iflas|kayyum|temerr[uü]t|haciz|manip[uü]lasyon|su
                 r"kottan çıkar|işlem sırası\S* .*kapat|görüş bildirmekten kaçın|olumsuz görüş|"
                 r"dolandırıcılık|geri ödenememe|ödeyeme", re.I)
 TR_AUTO = re.compile(r"iflas|konkordato", re.I)
+# Used on the full text, where words such as "temerrüt" are mostly standard wording.
+TR_BODY = re.compile(r"konkordato|iflas|kayyum|manip[uü]lasyon|suç duyurusu|soruşturma|gözaltı|tutuklan|"
+                     r"iddianame|dolandırıcılık|savcılı|emniyet(?:e|te| müdürlüğü)\b", re.I)
+# Subjects whose title says nothing: the news is only in the text.
+FREE_TEXT = {"özel durum açıklaması", "haber ve söylentilere ilişkin açıklama",
+             "olağan dışı fiyat ve miktar hareketleri"}
+TEXT_START = "TextBlock|</div>"
 KAP = "https://www.kap.org.tr/tr"
 
 
@@ -79,6 +87,37 @@ def parse_kap(rows, wanted, since):
     return out
 
 
+def kap_text(page):
+    """Plain text of a disclosure, or None when the page has no text section."""
+    at = page.rfind(TEXT_START)
+    if at < 0:
+        return None
+    body = page[at + len(TEXT_START):].split("</table>")[0].split("<script")[0]
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", body)).split())
+
+
+def read_bodies(rows, wanted, since, already, get):
+    """Search the full text of statements with an uninformative title. `already` lists read ones."""
+    out = []
+    for x in rows:
+        number = x["disclosureIndex"]
+        day = pd.to_datetime(x["publishDate"], format="%d.%m.%Y %H:%M:%S")
+        codes = [t for t in re.split(r"[,\s]+", x.get("stockCodes") or "") if t in wanted]
+        title = f"{x.get('subject')} {x.get('summary')}"
+        if (day < since or not codes or number in already or TR.search(lower(title))
+                or lower(x.get("subject")).strip() not in FREE_TEXT):
+            continue
+        text = kap_text(get(f"{KAP}/Bildirim/{number}"))
+        already.append(number)
+        hit = TR_BODY.search(lower(text)) if text else None
+        if text and not hit:
+            continue
+        part = f"...{text[max(0, hit.start() - 80):hit.end() + 80]}..." if text else "metin okunamadi, elle bak"
+        out += [item(f"kap-{number}-{t}", t, day, f"{x.get('summary') or x.get('subject')}: {part}",
+                     f"{KAP}/Bildirim/{number}", False) for t in codes]
+    return out
+
+
 def us_news(tickers, ciks, since, folder):
     out = []
     for t in tickers:
@@ -125,7 +164,12 @@ def kap_search(ids, since, until):
     raise RuntimeError("KAP yaniti anlasilamadi")
 
 
-def tr_news(tickers, since, folder):
+def tr_news(tickers, since, folder, already=None):
+    def get(url):
+        time.sleep(1)
+        return fetch(url, folder, cache=False).decode("utf-8", "ignore")
+
+    already = [] if already is None else already
     ids = kap_members(fetch(f"{KAP}/bildirim-sorgu", folder, cache=False).decode("utf-8", "ignore"))
     lost = [t for t in tickers if t not in ids]
     if lost:                       # silence must never look like "no bad news"
@@ -137,5 +181,6 @@ def tr_news(tickers, since, folder):
         if not rows:
             raise RuntimeError(f"KAP bos yanit verdi: {part}")
         out += parse_kap(rows, set(part), since)
+        out += read_bodies(rows, set(part), since, already, get)
         time.sleep(1.5)
     return out

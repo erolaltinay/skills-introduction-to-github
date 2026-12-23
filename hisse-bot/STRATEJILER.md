@@ -74,7 +74,14 @@ Kasım sonunda yapılır. Haberler haftada bir kontrol edilir.
   veya iddianame; borsadan çıkarılma; ana faaliyetin süresiz durması; borcunu ödeyememe.
   Satılmaz: olağan davalar, idari para cezaları, analist yorumları, hukuk bürosu ilanları, fiyat düşüşü,
   birleşme nedeniyle borsadan ayrılma, borsa değiştirme, geçici duruş. Şüphede kalınırsa tutulur.
+- KAP'ta başlığı bir şey söylemeyen açıklamaların (özel durum, haber ve söylenti, olağan dışı fiyat hareketi)
+  tam metni de okunur. 23 Aralık 2026'da eklendi; satış ölçütü değişmedi.
 - Satılan hisse, olaydan sonraki 90 gün boyunca frenli portföylere alınmaz. Para yenilemeye kadar nakitte bekler.
+
+**İlk engellenen alım, 23 Aralık 2026:** Tam metin okununca ASTOR'un 28 Eylül ve 23 Ekim açıklamaları çıktı.
+Savcılık soruşturması kapsamında şirkete ve ana hissedarlarına tedbir uygulanmış, sonra kaldırılmış; soruşturmanın
+kapandığına dair açıklama yok. İlk alım henüz gerçekleşmeden (kapanıştan önce) bist/kurallar_haber'de ASTOR
+yerine sıradaki aday CCOLA yazıldı. Frensiz ikizinde ASTOR duruyor.
 
 **Değerlendirme:** en erken 6 ay sonra, **Haziran 2027 sonunda**. Gerçek para ancak
 frenli portföy endeksi dolar bazında geçerse ve en büyük düşüşü endeksinkinden küçük kalırsa konuşulur.
@@ -114,3 +121,16 @@ seçecek kadar aday bırakmayabilir.
 
 Geçerse mevcut portföyler değişmez, yanlarına yeni bir sanal portföy eklenir. Geçmezse eklenmez.
 Yarısını eleme (1/2) ve 2026'nın tek başına sonucu yalnızca bilgi için raporlanır, karara etki etmez.
+
+### Sonuç: geçmedi, eklenmedi
+
+Risk oranı, dolar bazında. Parantez içi sade "sakin".
+
+| | 2012-2020 | 2021 sonrası | En büyük düşüş | 1 ay kaydırınca | 2 ay kaydırınca |
+|---|---|---|---|---|---|
+| Türkiye | 0,29 (0,34) | 0,28 (0,29) | -%62 (-%53) | 0,28 (0,31) | 0,23 (0,33) |
+| ABD | 0,72 (0,77) | 0,28 (0,34) | -%35 (-%35) | 0,47 (0,44) | 0,54 (0,57) |
+
+Dolar bazında yıllık getiri: Türkiye %5,9 (%6,9), ABD %9,7 (%11,0). 2026'da Türkiye -%12,9 (-%12,6), ABD %6,9 (%2,6).
+Bilgi için, yarısını eleme: Türkiye %7,9 (alım ayı kaydırılınca %4,7 ve %6,9), ABD %9,2. Alım ayına göre yön değiştirdiği için
+buna da güvenilmez.

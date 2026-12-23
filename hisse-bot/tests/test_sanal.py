@@ -112,3 +112,25 @@ def test_only_finished_sessions_are_used():
     assert not sanal.finished(day, "A.IS", T("2027-01-04 14:00"))[0]
     assert sanal.finished(day, "A.IS", T("2027-01-04 16:00"))[0]
     assert not sanal.finished(day, "SPY", T("2027-01-04 20:30"))[0]
+
+
+def test_full_text_is_read_when_the_title_says_nothing():
+    def n(i, subject, summary):
+        return dict(publishDate="16.09.2026 23:10:30", disclosureClass="ODA", disclosureIndex=i, subject=subject,
+                    summary=summary, stockCodes="AAA")
+    def page(text):
+        return ("<a>Haciz soruşturma menüsü</a><div>oda_ExplanationTextBlock|</div></td><td><p>" + text
+                + "</p></td></table>iflas<script>soruşturma</script>")
+    pages = {1: page("Yürütülen&nbsp;bir SORUŞTURMA kapsamında başkanımız emniyete davet edildi."),
+             2: page("Yeni fabrika açıldı."), 3: "<html>bos</html>"}
+    seen = []
+    rows = [n(1, "Özel Durum Açıklaması", "Kamuoyuna Açıklama"), n(2, "Özel Durum Açıklaması", "Yatırım"),
+            n(3, "Haber ve Söylentilere İlişkin Açıklama", "x"), n(4, "Yeni İş İlişkisi", "sözleşme")]
+    get = lambda url: seen.append(url) or pages[int(url.split("/")[-1])]
+    already = []
+    got = haber.read_bodies(rows, {"AAA"}, T("2026-09-01"), already, get)
+    assert [x["id"] for x in got] == ["kap-1-AAA", "kap-3-AAA"]
+    assert "emniyete davet" in got[0]["baslik"] and "okunamadi" in got[1]["baslik"]
+    assert not any(x["otomatik"] for x in got) and already == [1, 2, 3]
+    haber.read_bodies(rows, {"AAA"}, T("2026-09-01"), already, get)
+    assert len(seen) == 3

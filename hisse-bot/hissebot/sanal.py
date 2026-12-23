@@ -194,7 +194,7 @@ def check_news(j, market, today, folder):
     """Collect new suspicious items. Clear cases are decided at once, the rest wait for review."""
     names, since = to_check(j, market), today - pd.Timedelta(days=LOOKBACK)
     found = (haber.us_news(names, j["sec_no"], since, folder) if market == "us"
-             else haber.tr_news(names, since, folder))
+             else haber.tr_news(names, since, folder, j.setdefault("kap_okunan", [])))
     for x in found:
         if x["id"] not in j["kararlar"]:
             j["kararlar"][x["id"]] = dict(
