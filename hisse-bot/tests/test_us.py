@@ -87,3 +87,5 @@ def test_share_counts_in_thousands_are_corrected():
     assert list(reports("T", payload(**tags)).shares) == [10e6, 11e6]
     del tags["EarningsPerShareDiluted"][1]      # no EPS that quarter: use the nearest one
     assert list(reports("T", payload(**tags)).shares) == [10e6, 11e6]
+    tags["EarningsPerShareDiluted"].append(dict(q, val=0))
+    assert list(reports("T", payload(**tags)).shares) == [10e6, 11e6]

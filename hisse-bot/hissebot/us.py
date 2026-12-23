@@ -155,7 +155,8 @@ def fix_share_units(shares, income, eps):
 
     x = shares.join(table(income, "ni"), on=["start", "end", "filed"]).join(
         table(eps, "eps"), on=["start", "end", "filed"])
-    implied = (x.ni / x.eps).where(x.eps.abs() >= 0.05)
+    ni, per_share = x.ni.astype(float), x.eps.astype(float)
+    implied = ni / per_share.where(per_share.abs() >= 0.05)
     x["true"] = implied.where(implied > 0)
     x = x.sort_values(["filed", "end"])
     # Where a filing has no EPS for the period, compare with the nearest one that does.
