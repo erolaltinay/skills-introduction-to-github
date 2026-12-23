@@ -33,3 +33,31 @@ def test_bad_replies_are_retried_but_reported_errors_are_final(monkeypatch):
     replies[:] = [b'{"ok":false}'] * 2
     with pytest.raises(Missing):
         bist.fetch_data("u", "")
+
+
+def test_long_history_is_fetched_in_pieces_when_whole_fails(monkeypatch, tmp_path):
+    row = dict(PD=5, HGDG_HACIM=9, END_DEGER=1, DD_DEGER=2, HGDG_KAPANIS=3)
+
+    def reply(url, folder, tries):
+        if "startdate=01-01-2010&enddate=23-12-2026" in url:
+            raise bist.Unreliable(url)
+        year = url.split("startdate=01-01-")[1][:4]
+        return json.dumps(dict(value=[dict(row, HGDG_TARIH=f"05-01-{year}")]))
+
+    monkeypatch.setattr(bist, "fetch_data", reply)
+    p = bist.prices("X", str(tmp_path), pd.Timestamp("2026-12-23"))
+    assert p.index.year.tolist() == [2010, 2013, 2016, 2019, 2022, 2025]
+
+
+def test_one_failure_is_reported_many_stop_the_run():
+    def job(t):
+        if t in bad:
+            raise bist.Unreliable(t)
+        return t
+
+    names, bad = list(range(100)), {5}
+    out, failed = bist.gather(job, names, "x", print)
+    assert failed == [5] and len(out) == 99
+    bad = {1, 2, 3}
+    with pytest.raises(RuntimeError):
+        bist.gather(job, names, "x", lambda m: None)

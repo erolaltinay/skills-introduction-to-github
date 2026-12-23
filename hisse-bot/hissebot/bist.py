@@ -31,6 +31,10 @@ def published(year):
     return pd.Timestamp(year, 12, 31) + pd.Timedelta(days=150 if year >= 2023 else 90)
 
 
+class Unreliable(Exception):
+    """The source kept failing for this request."""
+
+
 def fetch_data(url, folder, tries=6):
     """The busy server sometimes answers with a non-JSON page: wait and ask again.
 
@@ -48,7 +52,7 @@ def fetch_data(url, folder, tries=6):
         if refused == 2:
             raise Missing(url)
         time.sleep(min(10 * 2 ** attempt, 120))
-    raise RuntimeError(f"gecersiz yanit: {url}")
+    raise Unreliable(url)
 
 
 def company_list(folder):
@@ -72,11 +76,22 @@ def prices(ticker, folder, end):
     path = os.path.join(folder, "fiyat", f"{ticker}.pkl")
     if os.path.exists(path):
         return pd.read_pickle(path)
+    def ask(a, b, tries):
+        return parse_prices(fetch_data(f"{DATA}/HisseTekil?hisse={ticker}&startdate={a:%d-%m-%Y}"
+                                       f"&enddate={b:%d-%m-%Y}", folder, tries))
+
     try:
-        out = parse_prices(fetch_data(f"{DATA}/HisseTekil?hisse={ticker}&startdate=01-01-2010"
-                                      f"&enddate={end:%d-%m-%Y}", folder))
-    except Missing:
-        out = pd.DataFrame()       # listed in the report as a share without prices
+        out = ask(pd.Timestamp(2010, 1, 1), end, 2)
+    except (Missing, Unreliable, OSError):
+        # Some long histories always fail in one piece: ask for a few years at a time.
+        parts = []
+        for y in range(2010, end.year + 1, 3):
+            try:
+                parts.append(ask(pd.Timestamp(y, 1, 1), min(end, pd.Timestamp(y + 2, 12, 31)), 4))
+            except Missing:
+                pass
+        parts = [x for x in parts if not x.empty]
+        out = pd.concat(parts) if parts else pd.DataFrame()   # empty = listed in the report
     os.makedirs(os.path.dirname(path), exist_ok=True)
     out.to_pickle(path)
     return out
@@ -118,17 +133,33 @@ def reports(ticker, folder, last_year):
     return out
 
 
+def gather(job, names, label, log):
+    """Run `job` for every share. One stubborn share is reported, many stop the run."""
+    def safe(t):
+        try:
+            return job(t)
+        except (Unreliable, OSError):
+            return None
+
+    out, failed = {}, []
+    with ThreadPoolExecutor(4) as pool:
+        for n, (t, r) in enumerate(zip(names, pool.map(safe, names)), 1):
+            if r is None:
+                failed.append(t)
+            else:
+                out[t] = r
+            if n % 50 == 0:
+                log(f"  BIST {label} {n}/{len(names)}")
+    if len(failed) > 0.02 * len(names):
+        raise RuntimeError(f"{label}: {len(failed)} hisse indirilemedi, tekrar calistirin: {failed}")
+    return out, failed
+
+
 def load(folder, log=print):
     sectors = company_list(folder)
     today = pd.Timestamp.now(tz="Europe/Istanbul").tz_localize(None).normalize()
-    got = {}
-    with ThreadPoolExecutor(4) as pool:
-        for n, (t, p) in enumerate(zip(sectors, pool.map(
-                lambda t: prices(t, folder, today), sectors)), 1):
-            if not p.empty:
-                got[t] = p
-            if n % 50 == 0:
-                log(f"  BIST fiyat {n}/{len(sectors)}")
+    got, failed = gather(lambda t: prices(t, folder, today), list(sectors), "fiyat", log)
+    got = {t: p for t, p in got.items() if not p.empty}
     price, mcap, turnover = (pd.DataFrame({t: p[c] for t, p in got.items()}).sort_index()
                              for c in ("price", "mcap", "turnover"))
     market = pd.concat([p[["xu100", "usdtry"]] for p in got.values()]).groupby(level=0).median()
@@ -139,17 +170,13 @@ def load(folder, log=print):
         m = turnover.loc[:d].iloc[-126:].fillna(0).median()
         liquid |= set(m[m > 0].nlargest(top + 20).index)
     liquid = sorted(liquid)
-    reps, none = [], []
-    with ThreadPoolExecutor(4) as pool:
-        for n, (t, r) in enumerate(zip(liquid, pool.map(
-                lambda t: reports(t, folder, today.year - 1), liquid)), 1):
-            reps.append(r) if len(r) else none.append(t)
-            if n % 50 == 0:
-                log(f"  BIST mali {n}/{len(liquid)}")
+    found, failed_reports = gather(lambda t: reports(t, folder, today.year - 1), liquid, "mali", log)
+    reps = [r for r in found.values() if len(r)]
     absent = sorted(set(sectors) - set(got))
     notes = [f"Kaynakta fiyati olmayan {len(absent)} hisse: {', '.join(absent[:10])}",
-             f"{len(price.columns)} hissenin fiyati, {len(liquid) - len(none)} hissenin mali verisi var; "
-             f"{len(none)} hissede mali veri yok.",
+             f"{len(price.columns)} hissenin fiyati, {len(reps)} hissenin mali verisi var; "
+             f"{len(liquid) - len(reps)} hissede mali veri yok.",
+             f"Indirilemeyen: {', '.join(failed + failed_reports) or 'yok'}",
              "Liste bugunku sirketlerden olusuyor: borsadan cikan veya batan sirketler eksik.",
              "BIST 100 temettuleri icermez, hisse fiyatlari icerir: bu fark botun lehine."]
     d = Data(price, mcap, turnover, pd.concat(reps, ignore_index=True), sectors,
