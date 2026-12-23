@@ -19,6 +19,7 @@ class Data:
     benchmark: pd.Series
     member: pd.DataFrame | None = None   # True where the share was in the index that day
     notes: list = field(default_factory=list)
+    usdtry: pd.Series | None = None
 
 
 def eligible(d, date, rules, market):

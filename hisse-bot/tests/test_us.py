@@ -1,9 +1,8 @@
 import json
 
 import pandas as pd
-import pytest
 
-from hissebot.us import membership, reports, share_count
+from hissebot.us import membership, reports, share_count, snapshot
 
 
 def fact(val, end, filed, start=None, form="10-Q"):
@@ -47,14 +46,20 @@ def test_splits_apply_only_to_counts_filed_before_them():
     assert list(s) == [40, 11]
 
 
-def test_membership_is_rebuilt_backwards():
-    html = b"""<table><tr><th>Symbol</th><th>CIK</th></tr><tr><td>AAA</td><td>1</td></tr>
-    <tr><td>B.B</td><td>2</td></tr></table>
-    <table><tr><th>Effective Date</th><th colspan=2>Added</th><th colspan=2>Removed</th><th>Reason</th></tr>
-    <tr><th>Effective Date</th><th>Ticker</th><th>Security</th><th>Ticker</th><th>Security</th><th>Reason</th></tr>
-    <tr><td>June 10, 2020</td><td>B.B</td><td>b</td><td>OLD</td><td>o</td><td>x</td></tr></table>"""
-    idx = pd.to_datetime(["2020-06-09", "2020-06-10", "2020-07-01"])
-    m, _ = membership(html, idx)
-    assert list(m["OLD"]) == [True, False, False]
-    assert list(m["B-B"]) == [False, True, True]
-    assert m["AAA"].all()
+def test_membership_follows_snapshots_and_renames():
+    idx = pd.to_datetime(["2020-01-01", "2020-06-01", "2020-07-01"])
+    m, cik, sector, unknown = membership({
+        idx[0]: {"FB": (1, "Tech"), "OLD": (2, "Energy"), "XX": (None, "Energy")},
+        idx[1]: {"META": (1, "Comm"), "NEW": (3, "Energy")}}, idx)
+    assert list(m["META"]) == [True, True, True] and "FB" not in m
+    assert list(m["OLD"]) == [True, False, False] and list(m["NEW"]) == [False, True, True]
+    assert cik["META"] == 1 and unknown == {"XX"}
+
+
+def test_snapshot_reads_cik_from_column_or_link():
+    row = '<tr><td>T{0}.B</td><td>Energy</td><td><a href="http://sec.gov/x?action=y&amp;CIK=000{0}">reports</a></td></tr>'
+    html = ("<table><tr><th>Ticker symbol</th><th>GICS Sector</th><th>SEC filings</th></tr>"
+            + "".join(row.format(1000 + i) for i in range(500)) + "</table>").encode()
+    s = snapshot(html)
+    assert len(s) == 500 and s["T1000-B"] == (1000, "Energy")
+    assert snapshot(b"<table><tr><th>Symbol</th></tr><tr><td>A</td></tr></table>") is None

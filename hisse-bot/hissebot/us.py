@@ -2,14 +2,17 @@
 import io
 import json
 import os
+import re
+import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 
-from .engine import Data
+from .engine import Data, rebalance_dates
 from .http import Missing, fetch
 
-WIKI = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
+API = ("https://en.wikipedia.org/w/api.php?action=query&format=json&prop=revisions"
+       "&titles=List_of_S%26P_500_companies&rvlimit=500&rvprop=ids%7Ctimestamp")
 # Weighted-average share count is in A-share units while the traded line is B.
 SKIP = {"BRK-B"}
 FLOW_TAGS = {
@@ -30,30 +33,71 @@ SHARE_TAGS = ["WeightedAverageNumberOfDilutedSharesOutstanding",
               "WeightedAverageNumberOfSharesOutstandingBasic", "CommonStockSharesOutstanding"]
 
 
-def membership(html, index):
-    """(member frame, current table). Rebuilt by undoing index changes one by one."""
-    tables = pd.read_html(io.BytesIO(html))
-    now = next(t for t in tables if "Symbol" in t.columns)
-    log = next(t for t in tables if t.columns.nlevels == 2 and "Added" in t.columns.get_level_values(0))
-    dates = pd.to_datetime(log.iloc[:, 0], errors="coerce", format="mixed")
-    changes = pd.DataFrame(dict(date=dates, add=log[("Added", "Ticker")],
-                                drop=log[("Removed", "Ticker")])).dropna(subset="date")
+def snapshot(html):
+    """ticker -> (CIK or None, sector) from one version of the Wikipedia page."""
+    for t in pd.read_html(io.BytesIO(html), extract_links="body"):
+        cols = {str(c).lower(): c for c in t.columns}
+        symbol = next((c for k, c in cols.items() if k in ("symbol", "ticker symbol", "ticker")), None)
+        sector = next((c for k, c in cols.items() if k.startswith("gics") and "sub" not in k), None)
+        if symbol is None or sector is None or not 480 <= len(t) <= 520:
+            continue
+        out = {}
+        for _, row in t.iterrows():
+            cik = None
+            for k, c in cols.items():
+                text, link = row[c] if isinstance(row[c], tuple) else (row[c], None)
+                m = re.search(r"cik=0*(\d{3,10})(?!\w)", link or "", re.I)
+                if k == "cik" and str(text).isdigit():
+                    cik = int(text)
+                elif m and cik is None:
+                    cik = int(m[1])
+            out[str(row[symbol][0]).strip().replace(".", "-")] = (cik, row[sector][0])
+        return out
+    return None
 
-    def norm(t):
-        return str(t).strip().replace(".", "-")
 
-    current = {norm(t) for t in now.Symbol}
-    member = pd.DataFrame(False, index, sorted(
-        current | {norm(t) for c in ("add", "drop") for t in changes[c].dropna()}))
-    upper = index[-1] + pd.Timedelta(days=1)
-    for date, group in changes.sort_values("date", ascending=False).groupby("date", sort=False):
-        member.loc[(index >= date) & (index < upper), sorted(current)] = True
-        upper = min(upper, date)
-        current -= {norm(t) for t in group["add"].dropna()}
-        current |= {norm(t) for t in group["drop"].dropna()}
-    member.loc[index < upper, sorted(current)] = True
-    now = now.assign(ticker=now.Symbol.map(norm))
-    return member, now
+def snapshots(folder, dates):
+    """Index members as listed on Wikipedia at each date."""
+    revs, more = [], ""
+    while True:
+        r = json.loads(fetch(f"{API}&rvend=2009-01-01T00:00:00Z{more}", folder))
+        revs += next(iter(r["query"]["pages"].values()))["revisions"]
+        if "continue" not in r:
+            break
+        more = "&rvcontinue=" + urllib.parse.quote(r["continue"]["rvcontinue"])
+    out = {}
+    for date in dates:
+        older = [v["revid"] for v in revs if v["timestamp"][:10] < f"{date:%Y-%m-%d}"]
+        for rev in older[:6]:      # step back past a vandalised or broken version
+            snap = snapshot(fetch(f"https://en.wikipedia.org/w/index.php?oldid={rev}", folder, 3650))
+            if snap:
+                out[date] = snap
+                break
+    return out
+
+
+def membership(snaps, index):
+    """One ticker per company. Returns (member frame, ticker -> CIK, ticker -> sector, unknown)."""
+    dates = sorted(snaps)
+    cik_of, latest = {}, {}
+    for d in dates:
+        for t, (cik, _) in snaps[d].items():
+            if cik:
+                cik_of[t] = cik
+    for d in dates:                # the last ticker used by a company is the one Yahoo keeps
+        for t in sorted(snaps[d], reverse=True):
+            if t in cik_of:
+                latest[cik_of[t]] = t
+    sector, unknown, member = {}, set(), pd.DataFrame(False, index, sorted(latest.values()))
+    for a, b in zip(dates, dates[1:] + [index[-1] + pd.Timedelta(days=1)]):
+        for t, (_, s) in snaps[a].items():
+            if t in cik_of:
+                name = latest[cik_of[t]]
+                sector[name] = s
+                member.loc[(index >= a) & (index < b), name] = True
+            else:
+                unknown.add(t)
+    return member, {t: c for c, t in latest.items()}, sector, unknown
 
 
 def _rows(facts, tags, units=("USD",)):
@@ -152,20 +196,15 @@ def share_count(rep, splits, index):
 def load(folder, log=print):
     spy, _ = prices("SPY", folder)
     index = spy.index
-    member, now = membership(fetch(WIKI, folder), index)
-    active = member.loc["2010-06-01":].any()
-    names = [t for t in member.columns[active] if t not in SKIP]
-    cik = {v["ticker"]: v["cik_str"] for v in json.loads(
-        fetch("https://www.sec.gov/files/company_tickers.json", folder)).values()}
-    cik.update(zip(now.ticker, now.CIK))
+    dates = [d for d in rebalance_dates(index, range(2, 13, 3)) if d.year >= 2011] + [index[-1]]
+    member, cik, sector, unknown = membership(snapshots(folder, dates), index)
+    names = [t for t in member.columns if t not in SKIP]
 
     def one(t):
         try:
             px, splits = prices(t, folder)
         except (Missing, KeyError, TypeError, IndexError):
             return t, "fiyat yok", None, None
-        if t not in cik:
-            return t, "SEC kaydi yok", None, None
         cache = os.path.join(folder, "sec", f"{t}.pkl")
         if os.path.exists(cache):
             rep = pd.read_pickle(cache)
@@ -193,12 +232,15 @@ def load(folder, log=print):
             if n % 100 == 0:
                 log(f"  ABD {n}/{len(names)}")
     price = pd.DataFrame(price)
+    listed = member.loc["2012":].sum(axis=1)
     member = member.reindex(columns=price.columns)
-    everyone = active.index[active]
-    full, _ = membership(fetch(WIKI, folder), index)
-    covered = member.loc["2012":].sum(axis=1) / full.loc["2012":, everyone].sum(axis=1)
-    notes = [f"Endeks uyelerinin verisi bulunanlari: 2012'de %{covered.iloc[0] * 100:.0f}, "
-             f"bugun %{covered.iloc[-1] * 100:.0f}. Eksikler cogunlukla satilan veya batan sirketler."]
+    covered = (member & price.notna()).loc["2012":].sum(axis=1) / listed * 100
+    notes = [f"Verisi bulunan endeks uyeleri: 2012 basi %{covered.iloc[0]:.0f}, "
+             f"2016 basi %{covered.loc['2016':].iloc[0]:.0f}, 2021 basi "
+             f"%{covered.loc['2021':].iloc[0]:.0f}, bugun %{covered.iloc[-1]:.0f}. "
+             "Eksikler cogunlukla satin alinan veya batan sirketler."]
     notes += [f"{why}: {len(ts)} hisse" for why, ts in missing.items()]
+    if unknown:
+        notes.append(f"SEC kodu bulunamayan: {len(unknown)} hisse")
     return Data(price, pd.DataFrame(mcap), pd.DataFrame(turnover), pd.concat(reps),
-                dict(zip(now.ticker, now["GICS Sector"])), spy.adj, member, notes)
+                sector, spy.adj, member, notes)
