@@ -12,7 +12,20 @@ python3 -m pytest -q
 
 İlk çalıştırma veriyi indirir; Borsa İstanbul için birkaç saat sürebilir. Veri `data/` klasöründe kalır.
 
-## Sonuç (Şubat 2012 - 22 Aralık 2026, masraf düşülmüş, yıllık getiri)
+## Sanal portföy
+
+`sanal/` klasöründe tutulur: `DURUM.md` güncel tablo, `defter.json` tüm kararlar ve incelenen haberler.
+Kurallar ve değerlendirme ölçütü: [STRATEJILER.md](STRATEJILER.md). Haftada bir şu adımlar çalışır:
+
+```bash
+python3 -m hissebot sanal kontrol                     # gerekiyorsa yeni seçim, sonra haber kontrolü
+python3 -m hissebot sanal karar ID tut "nedeni"       # karar bekleyen her haber için: tut veya sat
+python3 -m hissebot sanal bitir                       # kararları deftere yazar, DURUM.md'yi yeniler
+```
+
+`python3 -m hissebot adaylar --market us` (veya `bist`) yeni strateji adaylarının geçmiş testini çalıştırır.
+
+## İlk botun sonucu (Şubat 2012 - 22 Aralık 2026, masraf düşülmüş, yıllık getiri)
 
 | | Bot | Endeks | Tüm adaylara eşit para |
 |---|---|---|---|
@@ -31,4 +44,4 @@ Farkların hiçbiri istatistiksel olarak anlamlı değil. Kurallar bu haliyle ge
 - BIST 100 temettüleri içermez, hisse fiyatları içerir: karşılaştırma botun lehinedir.
 - BIST'te yalnızca yıllık bilançolar kullanılır; yayım tarihi yıl sonundan 90 gün (2023'ten itibaren 150 gün) sonrası varsayılır.
 - BIST'te bir günde %25'i aşan fiyat sıçramaları veri hatası sayılıp getiriden çıkarılır.
-- Haberler teste dahil değildir. Vergi hesaba katılmaz.
+- Haberler geçmiş testine dahil değildir; yalnızca sanal portföyde denenir. Vergi hesaba katılmaz.

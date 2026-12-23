@@ -63,11 +63,11 @@ def snapshot(html):
     return None
 
 
-def snapshots(folder, dates):
+def snapshots(folder, dates, since="2009-01-01"):
     """Index members as listed on Wikipedia at each date."""
     revs, more = [], ""
     while True:
-        r = json.loads(fetch(f"{API}&rvend=2009-01-01T00:00:00Z{more}", folder))
+        r = json.loads(fetch(f"{API}&rvend={since}T00:00:00Z{more}", folder))
         revs += next(iter(r["query"]["pages"].values()))["revisions"]
         if "continue" not in r:
             break
@@ -253,7 +253,8 @@ def load(folder, log=print, light=False):
     dates = [d for d in rebalance_dates(index, range(2, 13, 3)) if d.year >= 2011] + [index[-1]]
     if light:
         dates = [index[-6]]            # a few days back: the newest bars may be incomplete
-    member, ciks, sector, unknown = membership(snapshots(folder, dates), index)
+    member, ciks, sector, unknown = membership(
+        snapshots(folder, dates, f"{index[-60]:%Y-%m-%d}" if light else "2009-01-01"), index)
     names = [t for t in member.columns if t not in SKIP]
 
     def download(t):

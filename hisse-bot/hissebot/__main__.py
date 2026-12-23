@@ -5,7 +5,7 @@ import time
 
 import pandas as pd
 
-from . import bist, us
+from . import adaylar, bist, sanal, us
 from .config import HOLDOUT, MARKETS, START, Rules
 from .engine import backtest, choose, equal_weight, scores, stats
 
@@ -84,13 +84,21 @@ def run_picks(name, d):
 
 def main():
     ap = argparse.ArgumentParser(prog="hissebot")
-    ap.add_argument("command", choices=["backtest", "picks"],
-                    help="backtest: gecmis testi, picks: bugunku secim")
+    ap.add_argument("command", choices=["backtest", "picks", "adaylar", "sanal"],
+                    help="backtest: gecmis testi, picks: bugunku secim, "
+                         "adaylar: yeni stratejilerin testi, sanal: sanal portfoy")
+    ap.add_argument("step", nargs="*", help="sanal icin: kontrol | karar ID sat|tut NEDEN | bitir")
     ap.add_argument("--market", choices=[*MARKETS, "all"], default="all")
     ap.add_argument("--data", default="data")
     a = ap.parse_args()
+    if a.command == "sanal":
+        return sanal.run(a.step[0] if a.step else "", a.step[1:], a.data)
     for name in MARKETS if a.market == "all" else [a.market]:
-        {"backtest": run_backtest, "picks": run_picks}[a.command](name, data(name, a.data))
+        d = data(name, a.data)
+        if a.command == "adaylar":
+            adaylar.run(name, d, Rules(), os.path.join(a.data, "fon"))
+        else:
+            {"backtest": run_backtest, "picks": run_picks}[a.command](name, d)
 
 
 if __name__ == "__main__":
