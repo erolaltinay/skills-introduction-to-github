@@ -99,6 +99,17 @@ def prices(ticker, folder, end, first=2010):
     return out
 
 
+def recent(ticker, since, until, folder):
+    """Daily closes of the last weeks, with some days before `since` to compare with other sources."""
+    since = since - pd.Timedelta(days=12)
+    time.sleep(1)
+    p = parse_prices(fetch_data(f"{DATA}/HisseTekil?hisse={ticker}&startdate={since:%d-%m-%Y}"
+                                f"&enddate={until:%d-%m-%Y}", folder, 4))
+    if p.empty:
+        raise Missing(ticker)
+    return p.price
+
+
 def parse_reports(ticker, group, years, payload):
     items = {r["itemCode"]: r for r in json.loads(payload).get("value") or []}
     out = []

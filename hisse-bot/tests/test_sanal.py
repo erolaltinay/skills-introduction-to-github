@@ -168,3 +168,13 @@ def test_day_without_share_prices_is_not_used():
     price = pd.DataFrame({"XU100.IS": [1.0, 2, 3], **{f"S{i}.IS": [1.0, None, 3] for i in range(20)}}, days)
     price.loc["2026-12-24", "S0.IS"] = None              # one halted share does not stop the report
     assert list(sanal.open_days(price, "XU100.IS", [c for c in price if c != "XU100.IS"])) == [days[0], days[2]]
+
+
+def test_lost_closes_come_back_from_other_records(monkeypatch):
+    days = pd.to_datetime(["2026-12-21", "2026-12-22", "2026-12-23"])
+    new = pd.DataFrame({"XU100.IS": [1.0, 2, 3], "A.IS": [5.0, 5, None], "B.IS": [4.0, 4, None],
+                        "C": [7.0, 7, None]}, days)
+    old = pd.DataFrame({"A.IS": [10.0, 10, 12]}, days)       # stored before a 2-for-1 adjustment
+    monkeypatch.setattr(sanal.bist, "recent", lambda t, *a: pd.Series([4.0, 4, 4.4], days))
+    got = sanal.fill_gaps(new, old, days[2], "x").loc[days[2]]
+    assert got["A.IS"] == 6 and got["B.IS"] == pytest.approx(4.4) and pd.isna(got["C"])

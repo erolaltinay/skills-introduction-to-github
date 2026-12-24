@@ -109,6 +109,36 @@ def replay(decisions, price, market, equal):
     return pd.Series(nav), costs
 
 
+def fill(new, known):
+    """Put closes from another record into the gaps of `new`.
+
+    `new` is adjusted for dividends and splits, so the other record is scaled at the last shared day
+    before each gap."""
+    out, known = new.copy(), known.dropna()
+    for day in new.index[new.isna()].intersection(known.index):
+        shared = new.loc[:day].dropna().index.intersection(known.index)
+        if len(shared):
+            out[day] = known[day] * new[shared[-1]] / known[shared[-1]]
+    return out
+
+
+def fill_gaps(frame, old, since, folder):
+    """Yahoo can lose a finished day for a while: use our stored closes, then Is Yatirim for BIST."""
+    for s in frame:
+        if s in old:
+            frame[s] = fill(frame[s], old[s])
+    index = INDEX["bist"]
+    for s in frame:
+        if s.endswith(".IS") and s != index and index in frame:
+            gaps = frame.index[(frame.index >= since) & frame[index].notna() & frame[s].isna()]
+            if len(gaps):
+                try:
+                    frame[s] = fill(frame[s], bist.recent(s.removesuffix(".IS"), since, gaps[-1], folder))
+                except (Missing, bist.Unreliable):
+                    pass                               # the report names shares without a close
+    return frame
+
+
 def quotes(symbols, since, folder):
     """Finished daily closes. A share that disappears keeps its last stored prices."""
     path = os.path.join(ROOT, "fiyat.csv")
@@ -126,7 +156,7 @@ def quotes(symbols, since, folder):
                 raise RuntimeError(f"{s} fiyati alinamadi") from None
             out[s] = old[s].dropna()
             gone.append(s)
-    frame = pd.DataFrame(out).sort_index()
+    frame = fill_gaps(pd.DataFrame(out).sort_index(), old, since, folder)
     os.makedirs(ROOT, exist_ok=True)
     frame.round(6).to_csv(path)
     return frame, gone
