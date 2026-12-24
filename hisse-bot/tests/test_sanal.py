@@ -161,3 +161,10 @@ def test_cut_off_kap_answer_is_an_error(monkeypatch):
     monkeypatch.setattr(haber, "kap_search", lambda *a: [{}] * haber.KAP_LIMIT)
     with pytest.raises(RuntimeError, match="kesik"):
         haber.tr_news(["AAA"], T("2026-10-01"), "x")
+
+
+def test_day_without_share_prices_is_not_used():
+    days = pd.to_datetime(["2026-12-22", "2026-12-23", "2026-12-24"])
+    price = pd.DataFrame({"XU100.IS": [1.0, 2, 3], **{f"S{i}.IS": [1.0, None, 3] for i in range(20)}}, days)
+    price.loc["2026-12-24", "S0.IS"] = None              # one halted share does not stop the report
+    assert list(sanal.open_days(price, "XU100.IS", [c for c in price if c != "XU100.IS"])) == [days[0], days[2]]

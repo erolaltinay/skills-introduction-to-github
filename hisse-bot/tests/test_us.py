@@ -99,3 +99,16 @@ def test_share_count_is_unknown_once_the_last_filed_count_is_old():
     days = pd.DatetimeIndex(["2021-08-02", "2022-08-01", "2022-11-01", "2023-02-02"])
     got = share_count(rep, pd.Series(dtype=float, index=pd.DatetimeIndex([])), days)
     assert got.iloc[[0, 1, 3]].tolist() == [5, 5, 50] and pd.isna(got.iloc[2])
+
+
+def test_empty_newest_day_takes_the_price_from_the_header():
+    def reply(when):
+        days = [int(pd.Timestamp(f"2026-12-{d} 06:30").timestamp()) for d in (22, 23)]
+        values = dict(close=[26.1, None], volume=[5, None])
+        return json.dumps(dict(chart=dict(result=[dict(
+            timestamp=days, indicators=dict(quote=[values], adjclose=[dict(adjclose=[26.1, None])]),
+            meta=dict(exchangeTimezoneName="Europe/Istanbul", regularMarketPrice=26.14,
+                      regularMarketTime=int(pd.Timestamp(when).timestamp())))])))
+    p = parse_prices(reply("2026-12-23 15:09:57"))[0]
+    assert p.close.tolist() == [26.1, 26.14] == p.adj.tolist()
+    assert parse_prices(reply("2026-12-22 15:09:57"))[0].close.isna().tolist() == [False, True]

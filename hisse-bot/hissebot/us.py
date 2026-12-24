@@ -210,6 +210,12 @@ def parse_prices(payload):
     q = r["indicators"]["quote"][0]
     df = pd.DataFrame(dict(adj=r["indicators"]["adjclose"][0]["adjclose"], close=q["close"],
                            volume=q["volume"]), index=idx, dtype=float)
+    # Yahoo sometimes leaves the newest day empty for hours and gives its price only in the header.
+    price, when = r["meta"].get("regularMarketPrice"), r["meta"].get("regularMarketTime")
+    if price and when and pd.isna(df.close.iloc[-1]):
+        day = pd.to_datetime(when, unit="s", utc=True).tz_convert(r["meta"]["exchangeTimezoneName"])
+        if day.tz_localize(None).normalize() == df.index[-1]:
+            df.iloc[-1, df.columns.get_indexer(["adj", "close"])] = price
     events = ((r.get("events") or {}).get("splits") or {}).values()
     splits = pd.Series([e["numerator"] / e["denominator"] for e in events], dtype=float,
                        index=pd.DatetimeIndex([pd.to_datetime(e["date"], unit="s").normalize()

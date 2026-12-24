@@ -19,6 +19,7 @@ FX = "TRY=X"
 PLANS = {"us": ["kurallar"], "bist": ["kurallar", "sakin"]}
 BAN_DAYS, LOOKBACK = 90, 90
 CALM_COUNT = 20
+ENOUGH_QUOTES = 0.9                    # a day with fewer prices is not used
 CHEAP_LIST, CHEAP_TARGET = 30, 0.05     # ucuz3: written list of candidates, profit target
 
 
@@ -52,6 +53,11 @@ def finished(index, name, now):
     """Days whose session is over (UTC): Istanbul by 16:00, New York by 22:00, currencies at 24:00."""
     hour = 16 if name.endswith(".IS") else 24 if name == FX else 22
     return index + pd.Timedelta(hours=hour) <= now
+
+
+def open_days(price, index, cols):
+    """Days the market was open and nearly every share has its own close; old prices do not count."""
+    return price.index[price[index].notna() & (price[cols].notna().mean(axis=1) >= ENOUGH_QUOTES)]
 
 
 def held(decisions):
@@ -272,7 +278,8 @@ def report(j, folder):
     for market, index in INDEX.items():
         cols = [c for c in price if c != FX and c not in INDEX.values()
                 and c.endswith(".IS") == (market == "bist")]
-        days = price.index[price[index].notna() & (price.index >= since)]
+        whole = open_days(price, index, cols)
+        days = whole[whole >= since]
         fx = price[FX].ffill()
         m = MARKETS[market]
         lines += [f"## {m.name}", ""]
@@ -302,8 +309,7 @@ def report(j, folder):
                 nav, _ = replay(ds, own, market, equal="sakin" in k)
                 row(k.split("/")[1], nav, len(held(ds)))
         if lists := j.get("ucuz3", {}).get(market):
-            open_days = price.index[price[index].notna()]
-            every = price[cols].ffill().rename(columns=lambda c: c.removesuffix(".IS")).loc[open_days]
+            every = price[cols].ffill().rename(columns=lambda c: c.removesuffix(".IS")).loc[whole]
             nav, log = cheap_three(lists, every, market)
             row("ucuz3 (%5 hedef)", nav, int(log.acik.sum()) if len(log) else 0)
             if len(log):
@@ -311,10 +317,13 @@ def report(j, folder):
                                                for x in log[log.acik].itertuples()]
                 trades += [f"- {x.satis:%d.%m.%Y} **{x.hisse}** ({market}): {pct(x.getiri * 100)}, {x.gun} işlem günü"
                            for x in log[~log.acik].itertuples()]
-        base = price[index].loc[first:].dropna()
+        base = price.loc[days[days >= first], index]
         row("endeks (S&P 500 fonu)" if market == "us" else "endeks (BIST 100)",
             base / base.iloc[0] * m.capital, "-")
         lines.append("")
+        for day in dict.fromkeys((first, days[-1])):
+            if lost := [c.removesuffix(".IS") for c in cols if pd.isna(price.at[day, c])]:
+                lines += [f"{day:%d.%m.%Y} kapanışı olmayan: {', '.join(lost)} (önceki fiyat kullanıldı).", ""]
     if open_now:
         lines += ["## ucuz3 satışları", ""] + (trades or ["Henüz satış yok."]) + [""]
     lines += ["## Haber freni", ""]
