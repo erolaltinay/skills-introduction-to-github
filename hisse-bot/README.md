@@ -21,6 +21,7 @@ Kurallar ve değerlendirme ölçütü: [STRATEJILER.md](STRATEJILER.md). Haftada
 python3 -m hissebot sanal kontrol                     # gerekiyorsa yeni seçim, sonra haber kontrolü
 python3 -m hissebot sanal karar ID tut "nedeni"       # karar bekleyen her haber için: tut veya sat
 python3 -m hissebot sanal bitir                       # kararları deftere yazar, DURUM.md'yi yeniler
+python3 -m hissebot sanal durum                       # karar almadan yalnızca fiyatları ve DURUM.md'yi yeniler
 ```
 
 `python3 -m hissebot adaylar --market us` (veya `bist`) yeni strateji adaylarının geçmiş testini çalıştırır.

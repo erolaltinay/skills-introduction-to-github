@@ -397,12 +397,13 @@ def run(step, args, folder):
         decide(j, *args)
         save_journal(j)
         show_waiting(j)
-    elif step == "bitir":
-        finish(j, today)
+    elif step in ("bitir", "durum"):               # durum: only new prices, no decisions
+        if step == "bitir":
+            finish(j, today)
         text = report(j, folder)
         save_journal(j)
         with open(os.path.join(ROOT, "DURUM.md"), "w", encoding="utf-8") as f:
             f.write(text)
         print(text)
     else:
-        raise SystemExit("Adimlar: kontrol, karar <id> <sat|tut> <neden>, bitir")
+        raise SystemExit("Adimlar: kontrol, karar <id> <sat|tut> <neden>, bitir, durum")

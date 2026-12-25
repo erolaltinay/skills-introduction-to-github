@@ -111,4 +111,8 @@ def test_empty_newest_day_takes_the_price_from_the_header():
                       regularMarketTime=int(pd.Timestamp(when).timestamp())))])))
     p = parse_prices(reply("2026-12-23 15:09:57"))[0]
     assert p.close.tolist() == [26.1, 26.14] == p.adj.tolist()
-    assert parse_prices(reply("2026-12-22 15:09:57"))[0].close.isna().tolist() == [False, True]
+    assert parse_prices(reply("2026-12-22 15:09:57"))[0].close.tolist()[0] == 26.1     # never overwritten
+    both = json.loads(reply("2026-12-22 15:09:57"))
+    both["chart"]["result"][0]["indicators"]["quote"][0]["close"][0] = None
+    p = parse_prices(json.dumps(both))[0]                 # next day's empty row is already there
+    assert p.close.iloc[0] == 26.14 and pd.isna(p.close.iloc[1])

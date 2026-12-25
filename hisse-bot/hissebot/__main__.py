@@ -87,7 +87,7 @@ def main():
     ap.add_argument("command", choices=["backtest", "picks", "adaylar", "sanal"],
                     help="backtest: gecmis testi, picks: bugunku secim, "
                          "adaylar: yeni stratejilerin testi, sanal: sanal portfoy")
-    ap.add_argument("step", nargs="*", help="sanal icin: kontrol | karar ID sat|tut NEDEN | bitir")
+    ap.add_argument("step", nargs="*", help="sanal icin: kontrol | karar ID sat|tut NEDEN | bitir | durum")
     ap.add_argument("--market", choices=[*MARKETS, "all"], default="all")
     ap.add_argument("--data", default="data")
     a = ap.parse_args()
