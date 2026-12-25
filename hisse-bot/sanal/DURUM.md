@@ -15,16 +15,16 @@ Son fiyat: 24.12.2026
 
 ## Borsa Istanbul
 
-Son fiyat: 24.12.2026
+Son fiyat: 25.12.2026
 
 | Portföy | Değer (TRY) | Getiri | Dolar getirisi | En büyük düşüş ($) | Hisse |
 |---|---|---|---|---|---|
-| kurallar | 407,157 | %1,8 | %1,5 | %0,0 | 12 |
-| kurallar_haber | 406,131 | %1,5 | %1,3 | %0,0 | 12 |
-| sakin | 402,251 | %0,6 | %0,3 | %0,0 | 20 |
-| sakin_haber | 402,251 | %0,6 | %0,3 | %0,0 | 20 |
-| ucuz3 (%5 hedef) | 399,830 | %0,0 | -%0,3 | %0,0 | 3 |
-| endeks (BIST 100) | 405,297 | %1,3 | %1,1 | %0,0 | - |
+| kurallar | 409,254 | %2,3 | %2,1 | %0,0 | 12 |
+| kurallar_haber | 408,762 | %2,2 | %1,9 | %0,0 | 12 |
+| sakin | 401,369 | %0,3 | %0,1 | -%0,2 | 20 |
+| sakin_haber | 401,369 | %0,3 | %0,1 | -%0,2 | 20 |
+| ucuz3 (%5 hedef) | 387,030 | -%3,2 | -%3,5 | -%3,2 | 3 |
+| endeks (BIST 100) | 404,534 | %1,1 | %0,9 | -%0,2 | - |
 
 ## ucuz3 satışları
 
@@ -46,4 +46,4 @@ Henüz satış yok.
 - **bist/sakin**: TUPRS, ASELS, ENERY, BIMAS, CCOLA, KRDMD, ENJSA, KRDMA, EREGL, AYGAZ, RGYAS, THYAO, MPARK, KCHOL, HALKB, TOASO, VAKBN, AKSEN, GARAN, ALARK
 - **bist/sakin_haber**: TUPRS, ASELS, ENERY, BIMAS, CCOLA, KRDMD, ENJSA, KRDMA, EREGL, AYGAZ, RGYAS, THYAO, MPARK, KCHOL, HALKB, TOASO, VAKBN, AKSEN, GARAN, ALARK
 - **us/ucuz3**: FIS (%1,7), EXE (%1,1), SMCI (%1,0)
-- **bist/ucuz3**: LIDER (%0,9), RGYAS (%0,2), TEHOL (-%0,5)
+- **bist/ucuz3**: LIDER (-%2,2), RGYAS (%1,2), TEHOL (-%8,0)
