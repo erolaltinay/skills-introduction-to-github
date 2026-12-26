@@ -35,7 +35,7 @@ Henüz satış yok.
 - 2026-09-28 **ASTOR**: Basında Yer Alan Haberler Hakkında Açıklama: ...İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen bir soruşturma kapsamında şirketimiz Astor Enerji A.Ş.'n... - Savcilik sorusturmasinda sirkete ve ana hissedarlara tedbir uygulandigini sirket KAP'ta dogruladi; tedbirler kalkti ama sorusturmanin kapandigina dair aciklama yok ([kaynak](https://www.kap.org.tr/tr/Bildirim/1668403))
 - 2026-10-23 **ASTOR**: Şirketimiz Ana Hissedarları Hakkındaki Tedbir Kararlarının Kaldırılması: ...İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen 2026/149004 sayılı soruşturma dosyası kapsamında, Şirket... - Savcilik sorusturmasinda sirkete ve ana hissedarlara tedbir uygulandigini sirket KAP'ta dogruladi; tedbirler kalkti ama sorusturmanin kapandigina dair aciklama yok ([kaynak](https://www.kap.org.tr/tr/Bildirim/1687032))
 
-İncelenip tutulan haber: 2. Son kontrol: us 2026-12-24, bist 2026-12-24.
+İncelenip tutulan haber: 2. Son kontrol: us 2026-12-26, bist 2026-12-26.
 
 ## Eldeki hisseler
 
