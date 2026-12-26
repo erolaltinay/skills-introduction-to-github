@@ -1,0 +1,5 @@
+project_id = "patiye-isim-bul"
+
+# Uygulamada kullanıcı girişi yok. Kötüye kullanımı fonksiyonun kendi günlük sınırları engeller.
+[functions.isim]
+verify_jwt = false

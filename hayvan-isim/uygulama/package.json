@@ -1,0 +1,19 @@
+{
+  "name": "patiye-isim-bul",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fotoğraftan evcil hayvana isim öneren Android uygulaması",
+  "scripts": {
+    "sync": "cap sync android",
+    "aab": "cap sync android && cd android && ./gradlew bundleRelease",
+    "apk": "cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}

@@ -1,0 +1,86 @@
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(yazi/baloo-2-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(yazi/baloo-2-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Nunito Sans";font-weight:400;font-display:swap;src:url(yazi/nunito-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Nunito Sans";font-weight:400;font-display:swap;src:url(yazi/nunito-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Nunito Sans";font-weight:700;font-display:swap;src:url(yazi/nunito-sans-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Nunito Sans";font-weight:700;font-display:swap;src:url(yazi/nunito-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffd23f,#2d1433);--ink:light-dark(#2a1230,#fff3d6);--card:light-dark(#fff,#432249);
+--soft:light-dark(#5a3f52,#dcc3d6);--red:light-dark(#c81d3a,#e23a55);--line:light-dark(#2a1230,#8d6793);
+--on:light-dark(#2a1230,#ffd23f);--onink:light-dark(#fff,#2a1230)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.plate{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.8vw,52px);text-wrap:balance}
+h2{font-size:28px}
+p{margin:0}
+.collar{--ust:var(--safe-area-inset-top,env(safe-area-inset-top,0px));height:calc(46px + var(--ust));background:var(--red);position:relative;box-shadow:inset 0 -9px #0003,inset 0 5px #fff3}
+.collar::after{content:"";position:absolute;inset:calc(var(--ust) + 21px) 0 auto;border-top:2px dashed #fff9}
+main{max-width:1120px;margin:auto;padding:0 max(20px,4vw) calc(56px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+/* künye */
+.tag{position:relative;width:min(100%,400px);margin:-14px auto 0;padding-top:46px}
+.ring{position:absolute;top:0;left:50%;width:58px;height:66px;margin-left:-29px;border:9px solid #b9bcc6;border-radius:50%;box-shadow:inset 0 0 0 2px #7d8190,0 0 0 2px #7d8190}
+.disc{display:block;position:relative;aspect-ratio:1;border-radius:50%;padding:16px;cursor:pointer;
+background:linear-gradient(145deg,#fafbff,#b4b8c6 55%,#e6e8f0);box-shadow:0 0 0 2px #7d8190,10px 14px 0 #0002}
+.disc.over{box-shadow:0 0 0 6px var(--red)}
+.disc:focus-within{outline:4px solid var(--red);outline-offset:4px}
+.hole{display:block;height:100%;border-radius:50%;overflow:hidden;background:#7fd0e8;box-shadow:0 0 0 2px #7d8190}
+.hole img,.hole svg{display:block;width:100%;height:100%;object-fit:cover}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+.plate{position:relative;width:max-content;max-width:94%;min-height:58px;margin:-52px auto 0;padding:12px 28px 8px;border-radius:30px;text-align:center;
+font-size:28px;color:#2a1230;background:linear-gradient(#fff,#d3d6e0);box-shadow:0 0 0 2px #7d8190,4px 6px 0 #0002;overflow-wrap:anywhere;pointer-events:none}
+.plate.big{font-size:min(40px,calc(300px/var(--n,8)))}
+/* form */
+form{display:grid;gap:18px;padding-block:32px}
+fieldset{border:0;margin:0;padding:0}
+legend,.lab{font-weight:700;padding:0;margin-bottom:6px;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.opts span{display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)}
+.opts :checked+span{background:var(--on);color:var(--onink);font-weight:700}
+.opts :focus-visible+span,button:focus-visible,#note:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#note{width:100%;min-height:48px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+#note::placeholder{color:var(--soft);opacity:1}
+button{font:700 16px "Nunito Sans",system-ui,sans-serif;min-height:44px;border:0;border-radius:24px;padding:0 20px;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.go{background:light-dark(#c81d3a,#cf2845);color:#fff;font-size:19px;min-height:56px;border-radius:28px;padding:0 32px;box-shadow:0 5px 0 light-dark(#8d0f25,#7c1226)}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #7c1226}
+.go:disabled{opacity:.6;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.small{font-size:14px;color:light-dark(#4a3010,#dcc3d6)}
+#msg:not(:empty){background:var(--card);border-radius:14px;padding:12px 16px;font-weight:700}
+/* sonuç */
+section{padding-top:36px}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:16px}
+#seen{max-width:62ch;margin-top:6px}
+.names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.names li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--card);border-radius:20px;padding-right:10px}
+.names li.on{box-shadow:0 0 0 4px var(--red)}
+.pick{all:unset;box-sizing:border-box;cursor:pointer;padding:16px 8px 16px 20px;border-radius:20px;height:100%}
+.pick b{display:block;font:800 27px/1.1 "Baloo 2","Trebuchet MS",sans-serif}
+.pick span{font-size:15px;color:var(--soft)}
+.fav{width:48px;height:48px;padding:0;display:grid;place-items:center;box-shadow:none;background:none}
+.fav svg{width:28px;fill:none;stroke:var(--red);stroke-width:2.2}
+.fav[aria-pressed=true] svg{fill:var(--red)}
+#favs{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+#favs button{font:800 20px "Baloo 2","Trebuchet MS",sans-serif;background:var(--card)}
+#favs i{font:700 15px "Nunito Sans",sans-serif;margin-left:10px;color:var(--soft)}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr);gap:0}.tag{width:min(78%,310px)}.plate{padding-inline:20px}.plate.big{font-size:min(36px,calc(290px/var(--n,8)))}form{padding-top:24px}}
+@media(prefers-reduced-motion:no-preference){.busy .disc{animation:sw 1.6s ease-in-out infinite;transform-origin:50% -30px}@keyframes sw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}}
+/* uygulamaya özel */
+body{-webkit-tap-highlight-color:transparent}
+.kaynak{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.pick,h1,h2,button{user-select:none}
+#hak:not(:empty){font-weight:700}
+.alt{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:32px}
+.alt a,.metin a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+.duz{background:none;box-shadow:none;text-decoration:underline;padding:0 4px;border-radius:8px}
+dialog{width:min(92vw,460px);border:0;border-radius:26px;padding:26px 24px;background:var(--card);color:var(--ink);max-height:86vh;overflow:auto}
+dialog::backdrop{background:#1a0820b3}
+dialog h2{margin-bottom:12px}dialog p{margin-bottom:12px}
+dialog .row{margin-top:18px}
+dialog label{font-weight:700;display:block;margin-bottom:6px}
+dialog select,dialog textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:14px;min-height:48px}
+.metin{max-width:720px;padding-top:28px}.metin h1{margin-bottom:16px}.metin h2{font-size:22px;margin:28px 0 8px}.metin p,.metin ul{margin:0 0 12px}.metin a{display:inline;overflow-wrap:anywhere}

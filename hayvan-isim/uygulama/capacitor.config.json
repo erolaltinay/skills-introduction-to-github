@@ -1,0 +1,7 @@
+{
+  "appId": "com.patiyeisimbul.app",
+  "appName": "Patiye İsim Bul",
+  "webDir": "www",
+  "backgroundColor": "#ffd23f",
+  "plugins": { "SystemBars": { "style": "DARK" } }
+}

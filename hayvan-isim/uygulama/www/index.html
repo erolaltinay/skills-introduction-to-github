@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Patiye İsim Bul</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div class="collar" aria-hidden="true"></div>
+<main>
+<div class="top">
+  <div>
+  <div class="tag" id="tag">
+    <div class="ring" aria-hidden="true"></div>
+    <label class="disc" id="disc">
+      <input type="file" id="file" accept="image/*" aria-label="Galeriden hayvanın fotoğrafını seç">
+      <span class="hole">
+        <img id="photo" alt="Yüklediğiniz fotoğraf" hidden>
+        <svg id="cat" viewBox="0 0 300 300" aria-hidden="true">
+          <rect width="300" height="300" fill="#7fd0e8"/><circle cx="232" cy="66" r="30" fill="#fff6c9"/>
+          <path d="M0 232Q80 196 160 226T300 214V300H0Z" fill="#4aa9c9"/>
+          <path d="M70 300Q66 214 150 214T230 300Z" fill="#e8792b"/><path d="M150 214Q230 214 230 300H176Q190 246 150 214Z" fill="#c75d17"/>
+          <path d="M76 150L70 60Q104 72 124 98H176Q196 72 230 60L224 150Q226 226 150 226T76 150Z" fill="#f08c3a"/>
+          <path d="M176 98Q196 72 230 60L224 150Q226 226 150 226Q206 200 192 128Z" fill="#d96d1f"/>
+          <path d="M84 80L88 112 108 98ZM216 80L212 112 192 98Z" fill="#ffc2b0"/>
+          <path d="M150 98V126M132 100L136 120M168 100L164 120" stroke="#a94c10" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="150" cy="190" rx="36" ry="25" fill="#fff1df"/>
+          <circle cx="116" cy="152" r="13" fill="#2a1230"/><circle cx="184" cy="152" r="13" fill="#2a1230"/><circle cx="112" cy="147" r="4" fill="#fff"/><circle cx="180" cy="147" r="4" fill="#fff"/>
+          <path d="M141 174H159L150 184Z" fill="#c81d3a"/><path d="M150 184Q149 198 136 197M150 184Q151 198 164 197" fill="none" stroke="#2a1230" stroke-width="4" stroke-linecap="round"/>
+          <path d="M106 184L62 176M106 194L64 200M194 184L238 176M194 194L236 200" stroke="#fff1df" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
+    </label>
+    <div class="plate" id="plate" aria-live="polite">Fotoğraf ekle</div>
+  </div>
+  <div class="kaynak"><button type="button" id="galeri">Galeriden seç</button><button type="button" id="cek">Fotoğraf çek</button></div>
+  <input type="file" id="kamera" accept="image/*" capture="environment" aria-label="Fotoğraf çek" hidden>
+  </div>
+  <form id="form">
+    <h1>Fotoğrafını yükle, ismini bulalım</h1>
+    <fieldset><legend>Cinsiyeti</legend><div class="opts" id="sex"></div></fieldset>
+    <fieldset><legend>İsim tarzı</legend><div class="opts" id="style"></div></fieldset>
+    <div><label class="lab" for="note">Huyu nasıl? (isteğe bağlı)</label>
+    <input id="note" maxlength="200" autocomplete="off" placeholder="Örneğin çok uykucu, biraz da inatçı"></div>
+    <div class="row"><button class="go" id="go">İsim öner</button><button type="button" id="stop" hidden>Durdur</button></div>
+    <p id="msg" role="status"></p>
+    <p class="small" id="hak"></p>
+  </form>
+</div>
+<section id="out" hidden>
+  <div class="head"><div><h2>Önerilen isimler</h2><p id="seen"></p></div><button type="button" id="more">Başka isimler öner</button></div>
+  <ul class="names" id="names"></ul>
+  <p class="small" style="margin-top:14px">İsimleri yapay zekâ üretir. <button type="button" class="duz" id="bildirAc">Uygunsuz bir isim bildir</button></p>
+</section>
+<section id="favbox" hidden>
+  <div class="head"><h2>Beğendiklerim</h2><button type="button" id="copy">Listeyi kopyala</button></div>
+  <ul id="favs"></ul>
+</section>
+<div class="alt small"><a href="gizlilik.html">Gizlilik politikası</a></div>
+</main>
+<dialog id="onay" aria-labelledby="onayB">
+  <h2 id="onayB">Fotoğrafınız nereye gidiyor?</h2>
+  <p>İsim önerebilmek için seçtiğiniz fotoğrafı, cinsiyet ve tarz seçiminizi ve yazdığınız notu internet üzerinden sunucumuza, oradan da yapay zekâ hizmeti Claude'a (Anthropic, ABD) göndeririz.</p>
+  <p>Fotoğrafı kendi sunucumuzda saklamayız. Fotoğrafta insan yüzü ya da adres gibi kişisel bilgiler olmamasına dikkat edin.</p>
+  <p><a href="gizlilik.html">Gizlilik politikasını oku</a></p>
+  <div class="row"><button class="go" id="onayla" type="button">Kabul et ve öner</button><button id="vazgec" type="button">Vazgeç</button></div>
+</dialog>
+<dialog id="bildir" aria-labelledby="bildirB">
+  <h2 id="bildirB">Uygunsuz isim bildir</h2>
+  <label for="bIsim">Hangi isim?</label><select id="bIsim"></select>
+  <label for="bNeden">Sorun ne? (isteğe bağlı)</label><textarea id="bNeden" rows="3" maxlength="300"></textarea>
+  <p id="bMsg" role="status"></p>
+  <div class="row"><button class="go" id="bGonder" type="button">Gönder</button><button id="bKapat" type="button">Kapat</button></div>
+</dialog>
+<script src="ayar.js"></script>
+<script src="uygulama.js"></script>
+</body>
+</html>
