@@ -35,7 +35,7 @@
     </label>
     <div class="plate" id="plate" aria-live="polite">Fotoğraf ekle</div>
   </div>
-  <div class="kaynak"><button type="button" id="galeri">Galeriden seç</button><button type="button" id="cek">Fotoğraf çek</button></div>
+  <div class="kaynak"><button type="button" id="galeri">Galeriden seç</button><button type="button" id="cek">Fotoğraf çek</button><button type="button" id="yeniKirp" hidden>Yeniden kırp</button></div>
   <input type="file" id="kamera" accept="image/*" capture="environment" aria-label="Fotoğraf çek" hidden>
   </div>
   <form id="form">
@@ -60,9 +60,18 @@
 </section>
 <div class="alt small"><a href="gizlilik.html">Gizlilik politikası</a></div>
 </main>
+<dialog id="kirp" aria-labelledby="kirpB">
+  <h2 id="kirpB">Hayvanınızı seçin</h2>
+  <p>Köşelerden çekip yalnızca hayvanı içeride bırakın. Dışarıda kalan kısım gönderilmez.</p>
+  <div class="sahne" id="sahne"><div class="kutu" id="kutu" tabindex="0" role="group" aria-label="Kırpma alanı. Ok tuşlarıyla taşıyın.">
+    <button type="button" data-k="0,0" aria-label="Sol üst köşe"></button><button type="button" data-k="1,0" aria-label="Sağ üst köşe"></button>
+    <button type="button" data-k="0,1" aria-label="Sol alt köşe"></button><button type="button" data-k="1,1" aria-label="Sağ alt köşe"></button>
+  </div></div>
+  <div class="row"><button class="go" id="kirpTamam" type="button">Bu alanı kullan</button><button id="kirpVazgec" type="button">Vazgeç</button></div>
+</dialog>
 <dialog id="onay" aria-labelledby="onayB">
   <h2 id="onayB">Fotoğrafınız nereye gidiyor?</h2>
-  <p>İsim önerebilmek için seçtiğiniz fotoğrafı, cinsiyet ve tarz seçiminizi ve yazdığınız notu internet üzerinden sunucumuza, oradan da yapay zekâ hizmeti Claude'a (Anthropic, ABD) göndeririz.</p>
+  <p>İsim önerebilmek için fotoğrafın kırptığınız kısmını, cinsiyet ve tarz seçiminizi ve yazdığınız notu internet üzerinden sunucumuza, oradan da yapay zekâ hizmeti Claude'a (Anthropic, ABD) göndeririz.</p>
   <p>Fotoğrafı kendi sunucumuzda saklamayız. Fotoğrafta insan yüzü ya da adres gibi kişisel bilgiler olmamasına dikkat edin.</p>
   <p><a href="gizlilik.html">Gizlilik politikasını oku</a></p>
   <div class="row"><button class="go" id="onayla" type="button">Kabul et ve öner</button><button id="vazgec" type="button">Vazgeç</button></div>

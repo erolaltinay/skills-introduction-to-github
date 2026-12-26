@@ -84,3 +84,15 @@ dialog .row{margin-top:18px}
 dialog label{font-weight:700;display:block;margin-bottom:6px}
 dialog select,dialog textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:14px;min-height:48px}
 .metin{max-width:720px;padding-top:28px}.metin h1{margin-bottom:16px}.metin h2{font-size:22px;margin:28px 0 8px}.metin p,.metin ul{margin:0 0 12px}.metin a{display:inline;overflow-wrap:anywhere}
+/* kırpma */
+.sahne{position:relative;width:fit-content;max-width:100%;margin:auto;overflow:hidden;border-radius:10px;background:#1a0820}
+.sahne canvas{display:block;max-width:100%;max-height:min(60vh,92vh - 254px)}
+#kirp{max-height:92vh;padding:20px 24px}
+#kirp .row{flex-wrap:nowrap;margin-top:16px}#kirp .go{padding:0 22px;font-size:17px}#kirp .row button{white-space:nowrap}
+@media(max-height:500px) and (orientation:landscape){#kirp{width:min(94vw,720px)}#kirp[open]{display:grid;grid-template:auto 1fr auto/auto minmax(0,1fr);column-gap:24px}.sahne{grid-area:1/1/4/2}.sahne canvas{max-width:52vw;max-height:calc(92vh - 40px)}#kirp h2,#kirp p,#kirp .row{grid-column:2}}
+.kutu{position:absolute;box-shadow:0 0 0 9999px #1a0820b8,inset 0 0 0 2px #fff;cursor:move;touch-action:none;outline-offset:-6px}
+.kutu button{position:absolute;width:44px;min-height:44px;height:44px;padding:0;border-radius:0;background:none;box-shadow:none;touch-action:none}
+.kutu [data-k="0,0"]{left:0;top:0;border-left:6px solid #ffd23f;border-top:6px solid #ffd23f;cursor:nwse-resize}
+.kutu [data-k="1,0"]{right:0;top:0;border-right:6px solid #ffd23f;border-top:6px solid #ffd23f;cursor:nesw-resize}
+.kutu [data-k="0,1"]{left:0;bottom:0;border-left:6px solid #ffd23f;border-bottom:6px solid #ffd23f;cursor:nesw-resize}
+.kutu [data-k="1,1"]{right:0;bottom:0;border-right:6px solid #ffd23f;border-bottom:6px solid #ffd23f;cursor:nwse-resize}

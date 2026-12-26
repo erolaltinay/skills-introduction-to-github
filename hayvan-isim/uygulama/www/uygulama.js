@@ -21,7 +21,7 @@ async function api(yol,veri,signal){
   if(!y.ok||!v)throw{code:v?.hata||'gecici',kalan:v?.kalan};
   return v;
 }
-let s={photo:'',sex:SEX[2],style:STYLE[0],note:'',seen:'',names:[],old:[],pick:''},favs=[],ctl=null,turn=0;
+let s={photo:'',sex:SEX[2],style:STYLE[0],note:'',seen:'',names:[],old:[],pick:''},favs=[],ctl=null,turn=0,aday=null,kaynak=null,kutu=null;
 {const f=oku(KEY,[]);if(Array.isArray(f))favs=f.filter(x=>typeof x==='string')}
 
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
@@ -37,7 +37,7 @@ function heart(on){const n='http://www.w3.org/2000/svg',v=document.createElement
 function toggle(n){favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];
   yaz(KEY,favs);draw()}
 function draw(){
-  $('photo').hidden=!s.photo;$('cat').style.display=s.photo?'none':'';if(s.photo&&$('photo').src!==s.photo)$('photo').src=s.photo;
+  $('photo').hidden=$('yeniKirp').hidden=!s.photo;$('cat').style.display=s.photo?'none':'';if(s.photo&&$('photo').src!==s.photo)$('photo').src=s.photo;
   $('plate').textContent=ctl?'Bakıyorum…':s.pick||(s.photo?'Adım ne olsun?':'Fotoğraf ekle');
   $('plate').classList.toggle('big',!ctl&&!!s.pick);
   $('plate').style.setProperty('--n',Math.max(6,s.pick.length));
@@ -54,14 +54,44 @@ function draw(){
   $('favs').replaceChildren(...favs.map(n=>{const b=el('button',{type:'button',ariaLabel:n+' ismini listeden çıkar'},n,el('i',{textContent:'Çıkar'}));b.onclick=()=>toggle(n);return el('li',{},b)}));
 }
 
+// Görselin bir bölümünü, uzun kenarı en çok "sinir" piksel olan yeni bir tuvale çizer.
+function ciz(g,x,y,w,h,sinir){
+  const k=Math.min(1,sinir/Math.max(w,h)),c=el('canvas',{width:Math.max(1,Math.round(w*k)),height:Math.max(1,Math.round(h*k))}),t=c.getContext('2d');
+  t.fillStyle='#fff';t.fillRect(0,0,c.width,c.height);t.drawImage(g,x,y,w,h,0,0,c.width,c.height);return c}
+
+// Kırpma penceresi. Kutu 0-1 arası oranlarla tutulur; "aday" onaylanana kadar eski fotoğraf yerinde kalır.
+let b=null;
+const kutuCiz=()=>{for(const[a,v]of[['left',b.x],['top',b.y],['width',b.w],['height',b.h]])$('kutu').style[a]=v*100+'%'};
+function kirpAc(tuval,alan){
+  aday=tuval;b={...alan};$('sahne').querySelector('canvas')?.remove();$('sahne').prepend(tuval);
+  if(!$('kirp').open)$('kirp').showModal();$('kirp').scrollTop=0;kutuCiz()}
+// kose: null ise kutu taşınır, [sağ mı, alt mı] ise o köşe çekilir.
+function oynat(ilk,kose,dx,dy){
+  const r=$('sahne').getBoundingClientRect(),ara=(v,a,z)=>Math.min(Math.max(v,a),z);
+  const eksen=(bas,boy,d,uc,px)=>{const en=Math.min(96/px,1);
+    if(uc===null)return[ara(bas+d,0,1-boy),boy];
+    if(uc)return[bas,ara(boy+d,Math.min(en,1-bas),1-bas)];
+    const son=bas+boy,y=ara(bas+d,0,Math.max(0,son-en));return[y,son-y]};
+  const[x,w]=eksen(ilk.x,ilk.w,dx/r.width,kose&&kose[0],r.width),[y,h]=eksen(ilk.y,ilk.h,dy/r.height,kose&&kose[1],r.height);
+  b={x,y,w,h};kutuCiz()}
+function kirpKur(){
+  const k=$('kutu'),kose=e=>e.target.dataset.k?.split(',').map(Number)??null;let t=null;
+  k.onpointerdown=e=>{if(t||e.button)return;t={id:e.pointerId,x:e.clientX,y:e.clientY,ilk:b,kose:kose(e)};k.setPointerCapture(e.pointerId)};
+  k.onpointermove=e=>{if(t?.id===e.pointerId)oynat(t.ilk,t.kose,e.clientX-t.x,e.clientY-t.y)};
+  k.onpointerup=k.onpointercancel=e=>{if(t?.id===e.pointerId)t=null};
+  k.onkeydown=e=>{const y={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(y){e.preventDefault();oynat(b,kose(e),...y)}};
+  $('kirpTamam').onclick=()=>{const w=aday.width,h=aday.height,c=ciz(aday,b.x*w,b.y*h,b.w*w,b.h*h,1024);
+    ctl?.abort();ctl=null;kaynak=aday;kutu=b;
+    Object.assign(s,{photo:c.toDataURL('image/jpeg',.82),names:[],old:[],seen:'',pick:''});$('kirp').close();say('');draw()};
+  $('kirpVazgec').onclick=()=>$('kirp').close();
+  $('kirp').onclose=()=>{aday=null;t=null;$('sahne').querySelector('canvas')?.remove()};
+  $('yeniKirp').onclick=()=>kirpAc(kaynak,kutu)}
+
 function load(file){
   if(!file)return;
   const mine=++turn,url=URL.createObjectURL(file),im=new Image();
   im.onload=()=>{URL.revokeObjectURL(url);if(mine!==turn)return;
-    const k=Math.min(1,1024/Math.max(im.naturalWidth,im.naturalHeight)),c=el('canvas',{width:Math.max(1,Math.round(im.naturalWidth*k)),height:Math.max(1,Math.round(im.naturalHeight*k))}),x=c.getContext('2d');
-    x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
-    ctl?.abort();ctl=null;
-    Object.assign(s,{photo:c.toDataURL('image/jpeg',.82),names:[],old:[],seen:'',pick:''});say('');draw()};
+    say('');kirpAc(ciz(im,0,0,im.naturalWidth,im.naturalHeight,2048),{x:.08,y:.08,w:.84,h:.84})};
   im.onerror=()=>{URL.revokeObjectURL(url);if(mine===turn)say('Bu dosya açılamadı. Başka bir fotoğraf deneyin.')};
   im.src=url}
 const hak=n=>{if(Number.isInteger(n))$('hak').textContent=n?`Bugün ${n} öneri hakkınız kaldı.`:'Bugünkü öneri haklarınızı kullandınız.'};
@@ -85,7 +115,7 @@ async function ask(){
 }
 
 function start(){
-  radios('sex',SEX);radios('style',STYLE);$('note').value=s.note;
+  kirpKur();radios('sex',SEX);radios('style',STYLE);$('note').value=s.note;
   $('note').oninput=e=>{s.note=e.target.value};
   $('file').onchange=e=>{load(e.target.files[0]);e.target.value=''};
   $('form').onsubmit=e=>{e.preventDefault();ask()};
