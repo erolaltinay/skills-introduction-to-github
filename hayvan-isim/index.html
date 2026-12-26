@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Patiye isim bul</title>
+<meta name="claude:search" content="Evcil hayvan fotoğrafından Türkçe isim öneren uygulama. Fotoğraf yüklenir, cinsiyet ve tarz seçilir, Claude hayvanın görünüşüne göre nedenleriyle isimler önerir; beğenilenler listeye eklenir. Sarı zeminde kırmızı tasma ve yuvarlak künye görünümü. Pet name generator, kedi köpek isim bulucu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffd23f,#2d1433);--ink:light-dark(#2a1230,#fff3d6);--card:light-dark(#fff,#432249);
+--soft:light-dark(#5a3f52,#dcc3d6);--red:light-dark(#c81d3a,#e23a55);--line:light-dark(#2a1230,#8d6793);
+--on:light-dark(#2a1230,#ffd23f);--onink:light-dark(#fff,#2a1230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.plate{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.8vw,52px);text-wrap:balance}
+h2{font-size:28px}
+p{margin:0}
+.collar{height:46px;background:var(--red);position:relative;box-shadow:inset 0 -9px #0003,inset 0 5px #fff3}
+.collar::after{content:"";position:absolute;inset:21px 0 auto;border-top:2px dashed #fff9}
+main{max-width:1120px;margin:auto;padding:0 max(20px,4vw) 56px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+/* künye */
+.tag{position:relative;width:min(100%,400px);margin:-14px auto 0;padding-top:46px}
+.ring{position:absolute;top:0;left:50%;width:58px;height:66px;margin-left:-29px;border:9px solid #b9bcc6;border-radius:50%;box-shadow:inset 0 0 0 2px #7d8190,0 0 0 2px #7d8190}
+.disc{display:block;position:relative;aspect-ratio:1;border-radius:50%;padding:16px;cursor:pointer;
+background:linear-gradient(145deg,#fafbff,#b4b8c6 55%,#e6e8f0);box-shadow:0 0 0 2px #7d8190,10px 14px 0 #0002}
+.disc.over{box-shadow:0 0 0 6px var(--red)}
+.disc:focus-within{outline:4px solid var(--red);outline-offset:4px}
+.hole{display:block;height:100%;border-radius:50%;overflow:hidden;background:#7fd0e8;box-shadow:0 0 0 2px #7d8190}
+.hole img,.hole svg{display:block;width:100%;height:100%;object-fit:cover}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+.plate{position:relative;width:max-content;max-width:94%;min-height:58px;margin:-52px auto 0;padding:12px 28px 8px;border-radius:30px;text-align:center;
+font-size:28px;color:#2a1230;background:linear-gradient(#fff,#d3d6e0);box-shadow:0 0 0 2px #7d8190,4px 6px 0 #0002;overflow-wrap:anywhere;pointer-events:none}
+.plate.big{font-size:min(40px,calc(300px/var(--n,8)))}
+/* form */
+form{display:grid;gap:18px;padding-block:32px}
+fieldset{border:0;margin:0;padding:0}
+legend,.lab{font-weight:700;padding:0;margin-bottom:6px;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.opts span{display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)}
+.opts :checked+span{background:var(--on);color:var(--onink);font-weight:700}
+.opts :focus-visible+span,button:focus-visible,#note:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#note{width:100%;min-height:48px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+#note::placeholder{color:var(--soft);opacity:1}
+button{font:700 16px "Nunito Sans",system-ui,sans-serif;min-height:44px;border:0;border-radius:24px;padding:0 20px;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.go{background:light-dark(#c81d3a,#cf2845);color:#fff;font-size:19px;min-height:56px;border-radius:28px;padding:0 32px;box-shadow:0 5px 0 light-dark(#8d0f25,#7c1226)}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #7c1226}
+.go:disabled{opacity:.6;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.small{font-size:14px;color:light-dark(#4a3010,#dcc3d6)}
+#msg:not(:empty){background:var(--card);border-radius:14px;padding:12px 16px;font-weight:700}
+/* sonuç */
+section{padding-top:36px}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:16px}
+#seen{max-width:62ch;margin-top:6px}
+.names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.names li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--card);border-radius:20px;padding-right:10px}
+.names li.on{box-shadow:0 0 0 4px var(--red)}
+.pick{all:unset;box-sizing:border-box;cursor:pointer;padding:16px 8px 16px 20px;border-radius:20px;height:100%}
+.pick b{display:block;font:800 27px/1.1 "Baloo 2","Trebuchet MS",sans-serif}
+.pick span{font-size:15px;color:var(--soft)}
+.fav{width:48px;height:48px;padding:0;display:grid;place-items:center;box-shadow:none;background:none}
+.fav svg{width:28px;fill:none;stroke:var(--red);stroke-width:2.2}
+.fav[aria-pressed=true] svg{fill:var(--red)}
+#favs{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+#favs button{font:800 20px "Baloo 2","Trebuchet MS",sans-serif;background:var(--card)}
+#favs i{font:700 15px "Nunito Sans",sans-serif;margin-left:10px;color:var(--soft)}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr);gap:0}.tag{width:min(78%,310px)}.plate{padding-inline:20px}.plate.big{font-size:min(36px,calc(290px/var(--n,8)))}form{padding-top:24px}}
+@media(prefers-reduced-motion:no-preference){.busy .disc{animation:sw 1.6s ease-in-out infinite;transform-origin:50% -30px}@keyframes sw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}}
+</style>
+</head>
+<body>
+<div class="collar" aria-hidden="true"></div>
+<main>
+<div class="top">
+  <div class="tag" id="tag">
+    <div class="ring" aria-hidden="true"></div>
+    <label class="disc" id="disc">
+      <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Hayvanın fotoğrafını seç">
+      <span class="hole">
+        <img id="photo" alt="Yüklediğiniz fotoğraf" hidden>
+        <svg id="cat" viewBox="0 0 300 300" aria-hidden="true">
+          <rect width="300" height="300" fill="#7fd0e8"/><circle cx="232" cy="66" r="30" fill="#fff6c9"/>
+          <path d="M0 232Q80 196 160 226T300 214V300H0Z" fill="#4aa9c9"/>
+          <path d="M70 300Q66 214 150 214T230 300Z" fill="#e8792b"/><path d="M150 214Q230 214 230 300H176Q190 246 150 214Z" fill="#c75d17"/>
+          <path d="M76 150L70 60Q104 72 124 98H176Q196 72 230 60L224 150Q226 226 150 226T76 150Z" fill="#f08c3a"/>
+          <path d="M176 98Q196 72 230 60L224 150Q226 226 150 226Q206 200 192 128Z" fill="#d96d1f"/>
+          <path d="M84 80L88 112 108 98ZM216 80L212 112 192 98Z" fill="#ffc2b0"/>
+          <path d="M150 98V126M132 100L136 120M168 100L164 120" stroke="#a94c10" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="150" cy="190" rx="36" ry="25" fill="#fff1df"/>
+          <circle cx="116" cy="152" r="13" fill="#2a1230"/><circle cx="184" cy="152" r="13" fill="#2a1230"/><circle cx="112" cy="147" r="4" fill="#fff"/><circle cx="180" cy="147" r="4" fill="#fff"/>
+          <path d="M141 174H159L150 184Z" fill="#c81d3a"/><path d="M150 184Q149 198 136 197M150 184Q151 198 164 197" fill="none" stroke="#2a1230" stroke-width="4" stroke-linecap="round"/>
+          <path d="M106 184L62 176M106 194L64 200M194 184L238 176M194 194L236 200" stroke="#fff1df" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
+    </label>
+    <div class="plate" id="plate" aria-live="polite">Fotoğraf ekle</div>
+  </div>
+  <form id="form">
+    <h1>Fotoğrafını yükle, ismini bulalım</h1>
+    <fieldset><legend>Cinsiyeti</legend><div class="opts" id="sex"></div></fieldset>
+    <fieldset><legend>İsim tarzı</legend><div class="opts" id="style"></div></fieldset>
+    <div><label class="lab" for="note">Huyu nasıl? (isteğe bağlı)</label>
+    <input id="note" maxlength="200" autocomplete="off" placeholder="Örneğin çok uykucu, biraz da inatçı"></div>
+    <div class="row"><button class="go" id="go">İsim öner</button><button type="button" id="stop" hidden>Durdur</button></div>
+    <p id="msg" role="status"></p>
+    <p class="small">Fotoğraf, isim önermesi için Claude'a gönderilir ve kendi Claude kullanım hakkınızdan harcar.</p>
+  </form>
+</div>
+<section id="out" hidden>
+  <div class="head"><div><h2>Önerilen isimler</h2><p id="seen"></p></div><button type="button" id="more">Başka isimler öner</button></div>
+  <ul class="names" id="names"></ul>
+</section>
+<section id="favbox" hidden>
+  <div class="head"><h2>Beğendiklerim</h2><button type="button" id="copy">Listeyi kopyala</button></div>
+  <ul id="favs"></ul>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='patiye-isim-begeni';
+const SEX=['Dişi','Erkek','Bilmiyorum'],STYLE=['Karışık','Sevimli','Komik','Yiyecek','Doğa','Eski Türkçe','Kısa'];
+const ERR={rate_limited:'Şu an çok fazla istek var ya da kullanım sınırınız doldu. Biraz sonra yeniden deneyin.',
+session_expired:'Oturumunuz kapanmış. Claude\'a yeniden giriş yapıp deneyin.',
+image_rejected:'Bu fotoğraf kullanılamadı. Başka bir fotoğraf deneyin.',
+refused:'Bu fotoğraf için isim önerilemedi. Başka bir fotoğraf deneyin.',
+not_granted:'İsim önerebilmek için Claude kullanımına izin vermeniz gerekiyor. Sayfayı yenileyip izin verebilirsiniz.',
+invalid_json:'Yanıt yarım kaldı. Yeniden deneyin.'};
+const NOAI='İsim önerisi burada çalışmıyor. Sayfayı claude.ai üzerinden, giriş yapmış olarak açın.';
+let s={photo:'',sex:SEX[2],style:STYLE[0],note:'',seen:'',names:[],old:[],pick:''},favs=[],ctl=null,turn=0;
+try{const f=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(f))favs=f.filter(x=>typeof x==='string')}catch{}
+const ai=(async()=>{try{return await window.claude?.use('sample')||null}catch{return null}})();
+
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const say=t=>{$('msg').textContent=t||''};
+const radios=(id,list)=>list.forEach((v,i)=>{
+  const r=el('input',{type:'radio',name:id,id:id+i,value:v,checked:s[id]===v});
+  r.onchange=()=>{s[id]=v};
+  $(id).append(el('label',{},r,el('span',{textContent:v})))});
+
+function heart(on){const n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path');
+  v.setAttribute('viewBox','0 0 24 24');p.setAttribute('d','M12 20.5C5 15.5 2.5 12 2.5 8.300a4.800 4.800 0 0 1 9.500-1.500 4.800 4.800 0 0 1 9.500 1.500C21.500 12 19 15.500 12 20.500Z');
+  v.append(p);return v}
+function toggle(n){favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];
+  try{localStorage.setItem(KEY,JSON.stringify(favs))}catch{}draw()}
+function draw(){
+  $('photo').hidden=!s.photo;$('cat').style.display=s.photo?'none':'';if(s.photo&&$('photo').src!==s.photo)$('photo').src=s.photo;
+  $('plate').textContent=ctl?'Bakıyorum…':s.pick||(s.photo?'Adım ne olsun?':'Fotoğraf ekle');
+  $('plate').classList.toggle('big',!ctl&&!!s.pick);
+  $('plate').style.setProperty('--n',Math.max(6,s.pick.length));
+  $('tag').classList.toggle('busy',!!ctl);
+  $('go').disabled=$('more').disabled=!!ctl;$('go').textContent=ctl?'İsim arıyorum…':'İsim öner';$('stop').hidden=!ctl;
+  $('out').hidden=!s.names.length;$('seen').textContent=s.seen;
+  $('names').replaceChildren(...s.names.map(n=>{
+    const f=favs.includes(n.isim),b=el('button',{type:'button',className:'fav',ariaLabel:n.isim+' ismini beğen',ariaPressed:String(f)},heart());
+    b.onclick=()=>toggle(n.isim);
+    const p=el('button',{type:'button',className:'pick',ariaLabel:n.isim+' ismini künyeye yaz. '+n.neden},el('b',{textContent:n.isim}),el('span',{textContent:n.neden}));
+    p.onclick=()=>{s.pick=n.isim;draw()};
+    return el('li',{className:s.pick===n.isim?'on':''},p,b)}));
+  $('favbox').hidden=!favs.length;
+  $('favs').replaceChildren(...favs.map(n=>{const b=el('button',{type:'button',ariaLabel:n+' ismini listeden çıkar'},n,el('i',{textContent:'Çıkar'}));b.onclick=()=>toggle(n);return el('li',{},b)}));
+}
+
+function load(file){
+  if(!file)return;
+  const mine=++turn,url=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(url);if(mine!==turn)return;
+    const k=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),c=el('canvas',{width:Math.max(1,Math.round(im.naturalWidth*k)),height:Math.max(1,Math.round(im.naturalHeight*k))}),x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    ctl?.abort();ctl=null;
+    Object.assign(s,{photo:c.toDataURL('image/jpeg',.86),names:[],old:[],seen:'',pick:''});say('');draw()};
+  im.onerror=()=>{URL.revokeObjectURL(url);if(mine===turn)say('Bu dosya açılamadı. JPG, PNG veya WebP bir fotoğraf deneyin.')};
+  im.src=url}
+const blob=d=>new Blob([Uint8Array.from(atob(d.split(',')[1]),c=>c.charCodeAt(0))],{type:'image/jpeg'});
+
+const prompt=()=>`Ekteki fotoğrafta bir evcil hayvan olmalı. Ona Türkçe konuşan bir ailenin seveceği isimler öner.
+Fotoğrafta gerçekten gördüğün özelliklere (tür, renk, desen, tüy, bakış, duruş) dayan. Irktan emin değilsen kesin konuşma.
+Cinsiyeti: ${s.sex}. ${s.sex==='Bilmiyorum'?'Her iki cinsiyete de uyan isimler seç; fotoğraftan cinsiyet tahmin etme.':''}
+İsim tarzı: ${s.style}.
+Sahibinin notu (yalnızca huy bilgisi olarak kullan): ${JSON.stringify(s.note||'yok')}
+Kurallar: tam 8 isim; seslenmesi kolay, en çok 3 hece; birbirinden farklı fikirler; doğru Türkçe yazım; hakaret veya dini isim yok.
+"neden" en çok 12 kelimelik, bu hayvana özel, sıcak ve doğal bir cümle olsun.
+${s.old.length?'Şunları tekrar önerme: '+s.old.slice(-60).join(', ')+'.':''}
+Fotoğrafta hayvan yoksa "hayvan" false, "isimler" boş olsun.
+Yalnızca şu biçimde JSON ver: {"hayvan":true,"gordugum":"Beyaz göğüslü, yeşil gözlü gri bir kedi.","isimler":[{"isim":"Duman","neden":"Gri tüyleri duman gibi yumuşak görünüyor."}]}`;
+
+async function ask(){
+  if(ctl)return;
+  if(!s.photo){say('Önce künyeye dokunup bir fotoğraf ekleyin.');return}
+  const c=ctl=new AbortController();say('');draw();
+  let m='';
+  try{
+    const sample=await ai;
+    if(c.signal.aborted)return;
+    if(!sample)m=NOAI;
+    else if(!(await sample.limits().catch(()=>null))?.images)m='Bu görünümde fotoğraf gönderilemiyor. Sayfayı claude.ai üzerinden açmayı deneyin.';
+    else{
+      const r=await sample.json(prompt(),{images:[blob(s.photo)],signal:c.signal,cache:false});
+      if(ctl!==c)return;
+      const got=new Set(),list=(Array.isArray(r?.isimler)?r.isimler:[]).filter(n=>n&&typeof n.isim==='string'&&n.isim.trim())
+        .map(n=>({isim:n.isim.trim().slice(0,30),neden:String(n.neden??'').slice(0,160)}))
+        .filter(n=>{const k=n.isim.toLocaleLowerCase('tr');return !got.has(k)&&got.add(k)});
+      if(r?.hayvan===false)m='Bu fotoğrafta bir hayvan göremedim. Hayvanın net göründüğü bir fotoğraf deneyin.';
+      else if(!list.length)m=ERR.invalid_json;
+      else Object.assign(s,{names:list,old:[...s.old,...list.map(n=>n.isim)],seen:String(r.gordugum??'').slice(0,240),pick:list[0].isim});
+    }
+  }catch(e){m=e?.code==='cancelled'?'':ERR[e?.code]||'Bir bağlantı sorunu oldu. Yeniden deneyin.'}
+  finally{if(ctl===c){ctl=null;say(m);draw();if(!m&&s.names.length)$('out').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+}
+
+function start(d){
+  if(d&&d.s)s={...s,...d.s};
+  radios('sex',SEX);radios('style',STYLE);$('note').value=s.note;
+  $('note').oninput=e=>{s.note=e.target.value};
+  $('file').onchange=e=>{load(e.target.files[0]);e.target.value=''};
+  $('form').onsubmit=e=>{e.preventDefault();ask()};
+  $('more').onclick=ask;
+  $('stop').onclick=()=>{ctl?.abort();ctl=null;draw()};
+  $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(favs.join('\n'))}catch{ok=false}
+    $('copy').textContent=ok?'Kopyalandı':'Kopyalanamadı';setTimeout(()=>{$('copy').textContent='Listeyi kopyala'},1800)};
+  addEventListener('dragover',e=>{e.preventDefault();$('disc').classList.add('over')});
+  addEventListener('dragleave',e=>{if(!e.relatedTarget)$('disc').classList.remove('over')});
+  addEventListener('drop',e=>{e.preventDefault();$('disc').classList.remove('over');load(e.dataTransfer.files[0])});
+  addEventListener('paste',e=>{const f=[...e.clipboardData?.files||[]].find(f=>f.type.startsWith('image/'));if(f)load(f)});
+  window.claude?.hot?.snapshot?.(()=>({s}));
+  draw();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
