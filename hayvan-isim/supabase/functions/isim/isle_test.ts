@@ -16,13 +16,13 @@ await pg.exec("create role anon; create role authenticated; create role service_
 await pg.exec(await Deno.readTextFile(new URL("../../migrations/20261226210000_isim.sql", import.meta.url)));
 
 async function kur(iste: (i: Istek) => Promise<Sonuc>, sinir: [number, number, number] = [3, 30, 50]) {
-  await pg.exec("delete from public.kullanim; delete from public.bildirimler; set role service_role");
+  await pg.exec("delete from public.isim_kullanim; delete from public.isim_bildirimler; set role service_role");
   const o: Ortam = {
     tuz: "t", sinir, iste,
     depo: {
-      hakAl: async (t, c, i, s) => (await pg.query<{ r: Hak }>("select public.hak_al($1,$2,$3,$4,$5,$6) r", [t, c, i, ...s])).rows[0].r,
-      hakIade: async (t, c, i) => void await pg.query("select public.hak_iade($1,$2,$3)", [t, c, i]),
-      bildir: async (b) => void await pg.query("insert into public.bildirimler(isim,neden,aciklama) values($1,$2,$3)", [b.isim, b.neden, b.aciklama]),
+      hakAl: async (t, c, i, s) => (await pg.query<{ r: Hak }>("select public.isim_hak_al($1,$2,$3,$4,$5,$6) r", [t, c, i, ...s])).rows[0].r,
+      hakIade: async (t, c, i) => void await pg.query("select public.isim_hak_iade($1,$2,$3)", [t, c, i]),
+      bildir: async (b) => void await pg.query("insert into public.isim_bildirimler(isim,neden,aciklama) values($1,$2,$3)", [b.isim, b.neden, b.aciklama]),
     },
   };
   return async (yol: string, govde: unknown, h: Record<string, string> = {}) => {
@@ -81,9 +81,9 @@ Deno.test("bozuk istekler Claude'a gitmez ve hak harcamaz", async () => {
 Deno.test("bildirim kaydedilir; anon tablolara ve fonksiyonlara erişemez", async () => {
   const cagir = await kur(tamam);
   esit((await cagir("bildir", { cihaz: CIHAZ, isim: "Kötü", neden: "n", aciklama: "a" })).d, 200);
-  esit((await pg.query("select isim,neden,aciklama from public.bildirimler")).rows, [{ isim: "Kötü", neden: "n", aciklama: "a" }]);
+  esit((await pg.query("select isim,neden,aciklama from public.isim_bildirimler")).rows, [{ isim: "Kötü", neden: "n", aciklama: "a" }]);
   await pg.exec("reset role; set role anon");
-  for (const q of ["select * from public.kullanim", "select * from public.bildirimler", "select public.hak_al('a','b','c',1,1,1)"]) {
+  for (const q of ["select * from public.isim_kullanim", "select * from public.isim_bildirimler", "select public.isim_hak_al('a','b','c',1,1,1)"]) {
     let engellendi = false;
     try { await pg.query(q); } catch { engellendi = true; }
     esit(engellendi, true, q);

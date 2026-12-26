@@ -10,9 +10,13 @@ Evcil hayvanın fotoğrafına bakıp Türkçe isim öneren uygulama.
 
 Akış: uygulama → Supabase fonksiyonu (günlük sınırlar) → Claude. API anahtarı yalnızca sunucudadır.
 
-## 1. Sunucuyu kurma
+## 1. Sunucu
 
-Supabase projesi ve [Claude Console](https://platform.claude.com) API anahtarı gerekir. Claude kullanımı ücretlidir; Console'da aylık harcama sınırı da koyun.
+Test döneminde sunucu, Supabase'deki **invenis** projesinin içinde çalışır (ücretsiz planda 2 etkin proje sınırı var). İsim uygulamasına ait her şey `isim` adını taşır: `isim` fonksiyonu, `isim_kullanim` ve `isim_bildirimler` tabloları, `isim_hak_al` ve `isim_hak_iade` fonksiyonları. **Play'de yayına çıkmadan önce ayrı projeye taşıyın:** fonksiyonun gizli anahtarı invenis verilerine de erişebilir ve iki uygulama aynı kotayı paylaşır.
+
+Tek zorunlu gizli değer `ANTHROPIC_API_KEY`'dir. Supabase panelinde Edge Functions > Secrets bölümüne girilir. Claude kullanımı ücretlidir; [Claude Console](https://platform.claude.com)'da aylık harcama sınırı koyun.
+
+Yeni bir projeye kurmak için:
 
 ```bash
 cd hayvan-isim
@@ -24,11 +28,11 @@ npx supabase secrets set --env-file supabase/functions/.env
 npx supabase functions deploy isim
 ```
 
-Sonra `uygulama/www/ayar.js` içine `https://PROJE.supabase.co/functions/v1/isim` yazın.
+Sonra `uygulama/www/ayar.js` içindeki adresi değiştirip uygulamayı yeniden derleyin.
 
-Günlük sınırlar `.env` ile değişir: cihaz başına 3, IP başına 30, toplam 50 öneri. Cihaz numarasını uygulama ürettiği için kötü niyetli biri değiştirebilir; asıl harcama koruması toplam sınırdır.
+Günlük sınırlar gizli değerlerle (`GUNLUK_CIHAZ`, `GUNLUK_IP`, `GUNLUK_TOPLAM`) değişir: cihaz başına 3, IP başına 30, toplam 50 öneri. Cihaz numarasını uygulama ürettiği için kötü niyetli biri değiştirebilir; asıl harcama koruması toplam sınırdır.
 
-Bildirilen isimler Supabase'de `bildirimler` tablosunda görünür.
+Bildirilen isimler Supabase'de `isim_bildirimler` tablosunda görünür.
 
 ## 2. Modelleri karşılaştırma (ücretli)
 

@@ -14,31 +14,37 @@ const sayi = (ad: string, yoksa: number) => {
   return n;
 };
 
-const db = createClient(gerekli("SUPABASE_URL"), JSON.parse(gerekli("SUPABASE_SECRET_KEYS")).default, {
+const gizli = JSON.parse(gerekli("SUPABASE_SECRET_KEYS")).default;
+const db = createClient(gerekli("SUPABASE_URL"), gizli, {
   auth: { persistSession: false },
 });
 // Ücretsiz planda fonksiyon 150 saniyede kesilir; iki deneme bunun altında kalmalı.
-const claude = new Anthropic({ apiKey: gerekli("ANTHROPIC_API_KEY"), timeout: 60_000, maxRetries: 1 });
+const anahtar = Deno.env.get("ANTHROPIC_API_KEY");
+const claude = new Anthropic({ apiKey: anahtar ?? "yok", timeout: 60_000, maxRetries: 1 });
 const model = Deno.env.get("CLAUDE_MODEL") || "claude-opus-5-6";
 
 const ortam: Ortam = {
-  tuz: gerekli("OZET_TUZU"),
+  // Ayrı tuz verilmezse sunucunun gizli anahtarı kullanılır; anahtar değişirse yalnızca o günün sayaçları sıfırlanır.
+  tuz: Deno.env.get("ISIM_OZET_TUZU") || gizli,
   sinir: [sayi("GUNLUK_CIHAZ", 3), sayi("GUNLUK_IP", 30), sayi("GUNLUK_TOPLAM", 50)],
-  iste: (istek) => isimIste(claude, model, istek),
+  iste: async (istek) => {
+    if (!anahtar) throw Object.assign(new Error(), { name: "ANTHROPIC_API_KEY tanımlı değil" });
+    return await isimIste(claude, model, istek);
+  },
   depo: {
     async hakAl(tur, cihaz, ip, [c, i, t]) {
-      const { data, error } = await db.rpc("hak_al", {
+      const { data, error } = await db.rpc("isim_hak_al", {
         p_tur: tur, p_cihaz: cihaz, p_ip: ip, p_cihaz_siniri: c, p_ip_siniri: i, p_toplam_siniri: t,
       });
       if (error) throw new Error(error.message);
       return data as Hak;
     },
     async hakIade(tur, cihaz, ip) {
-      const { error } = await db.rpc("hak_iade", { p_tur: tur, p_cihaz: cihaz, p_ip: ip });
+      const { error } = await db.rpc("isim_hak_iade", { p_tur: tur, p_cihaz: cihaz, p_ip: ip });
       if (error) throw new Error(error.message);
     },
     async bildir(b) {
-      const { error } = await db.from("bildirimler").insert(b);
+      const { error } = await db.from("isim_bildirimler").insert(b);
       if (error) throw new Error(error.message);
     },
   },

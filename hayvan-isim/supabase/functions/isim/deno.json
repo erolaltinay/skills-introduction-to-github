@@ -2,7 +2,7 @@
   "imports": {
     "@anthropic-ai/sdk": "npm:@anthropic-ai/sdk@1.25.0",
     "@anthropic-ai/sdk/": "npm:/@anthropic-ai/sdk@1.25.0/",
-    "@supabase/supabase-js": "npm:@supabase/supabase-js@2",
-    "zod": "npm:zod@4"
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2.121.0",
+    "zod": "npm:zod@4.6.7"
   }
 }
