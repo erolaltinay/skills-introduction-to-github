@@ -59,6 +59,18 @@ const banner = `<html><body style="margin:0"><div style="position:relative;width
   </div>
 </div></body></html>`;
 
+// Video filigranı (YouTube: 150x150, kare, şeffaf PNG)
+const filigran = `<html><body style="margin:0;background:transparent"><div style="position:relative;width:150px;height:150px">
+  <div style="position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 35%, ${C.fieltro}, ${C.verde2});
+    box-shadow:0 0 0 5px ${C.oro}, 0 4px 10px rgba(0,0,0,.35)"></div>
+  <div style="position:absolute;left:43px;top:22px;width:64px;height:92px;border-radius:7px;rotate:-10deg;
+    background:linear-gradient(160deg,#fffdf6,#f2e7cc);box-shadow:0 3px 6px rgba(0,0,0,.4)">
+    <div style="position:absolute;left:12px;top:24px">${palo("oros", 40)}</div></div>
+  <div style="position:absolute;left:50%;bottom:10px;translate:-50% 0;width:62px;height:62px;border-radius:50%;background:${C.oro};
+    box-shadow:0 3px 8px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;
+    font:900 34px 'Inter Display',Inter,sans-serif;letter-spacing:-1.5px;color:${C.verde2}">15</div>
+</div></body></html>`;
+
 const browser = await chromium.launch();
 const page = await browser.newPage({ deviceScaleFactor: 1 });
 await page.setViewportSize({ width: 800, height: 800 });
@@ -67,5 +79,8 @@ await page.screenshot({ path: path.join(dir, "logo.png") });
 await page.setViewportSize({ width: 2560, height: 1440 });
 await page.setContent(banner);
 await page.screenshot({ path: path.join(dir, "banner.png") });
+await page.setViewportSize({ width: 150, height: 150 });
+await page.setContent(filigran);
+await page.screenshot({ path: path.join(dir, "filigran.png"), omitBackground: true });
 await browser.close();
 console.log("ok");
