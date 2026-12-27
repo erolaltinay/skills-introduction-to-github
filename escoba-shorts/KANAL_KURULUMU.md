@@ -51,15 +51,19 @@ Un reto nuevo cada día. ¡Suscríbete y entrena tu cabeza!
 
 **Kanal anahtar kelimeleri:** escoba, escoba del 15, baraja española, cartas españolas, juegos de cartas, reto, acertijo, juego de mesa
 
-## 4. YouTube Studio ayarları (kontrol listesi)
+## 4. Kanalı açma ve ayarlar (adım adım)
 
-- [ ] Kanalı aç: @RetoDeCartas, logo ve banner'ı yükle
-- [ ] Ayarlar > Kanal > Temel bilgiler: Ülke **İspanya**, anahtar kelimeler (yukarıda)
-- [ ] Ayarlar > Yükleme varsayılanları: Dil **İspanyolca**, başlık ve açıklama dili İspanyolca, kategori **Oyun** ya da **Eğitim**
-- [ ] Kitle: **Çocuklar için yapılmamıştır**
-- [ ] Hesapta iki adımlı doğrulamayı aç
-- [ ] İlk 2 hafta günde **1 video**, elle zamanla. Toplu yükleme yapma
-- [ ] Her videoda açıklamanın ilk satırındaki soruyu **sabit yorum** olarak da yaz
+1. youtube.com → sağ üstte profil resmi → **Kanal oluştur**. Hesabındaki başka kanallardan ayrı tutmak için: **Ayarlar → Yeni kanal oluştur** (marka hesabı).
+2. Ad: **Reto de Cartas** · adres: **@RetoDeCartas** (doluysa @RetoEscoba ya da @QuinceJusto).
+3. **YouTube Studio → Özelleştirme → Marka:** profil resmi `logo.png`, banner `banner.png`.
+4. **Özelleştirme → Temel bilgiler:** kanal açıklamasını (madde 3) yapıştır.
+5. **Ayarlar → Kanal → Temel bilgiler:** ülke **İspanya**, anahtar kelimeler (madde 3).
+6. **Ayarlar → Yükleme varsayılanları:** dil **İspanyolca**, başlık ve açıklama dili İspanyolca, kategori **Oyun** ya da **Eğitim**, kitle **Çocuklar için yapılmamıştır**.
+7. Google hesabında **iki adımlı doğrulamayı** aç.
+8. **Oynatma listeleri:** "Retos de Escoba" ve "Lecciones" adlı iki liste aç; her videoyu kendi listesine ekle.
+9. Her videoda açıklamanın ilk satırındaki soruyu **sabit yorum** olarak da yaz.
+
+**Her video için yükleme:** Studio → Oluştur → Video yükle → `Reto_XXX.mp4` → `aciklama.txt`'deki BAŞLIK ve AÇIKLAMA'yı yapıştır → Kitle: çocuklar için değil → Görünürlük: **Zamanla** → takvimdeki tarih ve saat.
 
 ## 5. Başlık, açıklama ve yorum kuralları
 
@@ -68,20 +72,25 @@ Un reto nuevo cada día. ¡Suscríbete y entrena tu cabeza!
 - **Çözüm açıklamada 2. paragrafta.** Videoyu izlemeden okuyan olmasın diye en üste koyma
 - **Etiketler:** 3–5 hashtag (#escoba #escobadel15 #barajaespañola …)
 
-## 6. Yayın saatleri (başlangıç tahmini)
+## 6. Yükleme sıklığı ve saatleri
 
-| Hedef | Yerel saat | Türkiye saati |
-|---|---|---|
-| İspanya akşamı | 19:00–20:00 | **21:00–22:00** |
-| Arjantin akşamı | 20:00 | 02:00 |
+| Dönem | Günde | Saat (Türkiye) | İspanya | Arjantin |
+|---|---|---|---|---|
+| 1. hafta (28.12 – 03.01) | 1 Reto | **21:00** | 19:00 | 15:00 |
+| 04.01'den itibaren | 2 Reto | **21:00** ve **01:00** | 19:00 ve 23:00 | 15:00 ve 19:00 |
+| Salı ve Cuma | +1 Lección | **16:00** | 14:00 | 10:00 |
 
-İlk 30 gün İspanya'ya göre her gün **21:00 TR** saatinde yayınla. 3 hafta sonra YouTube Analytics'teki ülke ve saat verisine göre değiştir.
+- İlk hafta yavaş: yeni kanalın ilk günden çok video yüklemesi spam şüphesi doğurabilir; ilk 7 günün Analytics verisine bakıp günde 2'ye geç.
+- 01:00 videoları Studio'da **sonraki günün tarihiyle** zamanlanır (4 Ocak gecesi = 05.01 01:00).
+- Video başına tarih ve saat: ekteki **yükleme takvimi** (bu belgenin son sayfaları).
+- 3 hafta sonra Analytics → Kitle → "İzleyicilerinizin YouTube'da olduğu zamanlar" grafiğine göre saatleri kaydır.
+- İspanya 28 Mart 2027'de yaz saatine geçer; fark 1 saate iner (Türkiye saatiyle 1 saat erken yükle).
 
 ## 7. İlk 90 gün planı
 
 | Dönem | Yapılacak | Bak ve karar ver |
 |---|---|---|
-| 1–30. gün | Hazır 30 videoyu günde 1 yayınla | Akışta izlemeyi seçenlerin oranı, ortalama izlenme yüzdesi, ülke dağılımı |
+| 1–19. gün | 30 Reto + 6 Lección'u takvime göre yayınla | Akışta izlemeyi seçenlerin oranı, ortalama izlenme yüzdesi, ülke dağılımı |
 | 2. ay | En iyi bulmaca türünü artır (escoba / 7 de oros / en çok kart). İkinci format ekle (aşağıda madde 2) | Hangi tür daha çok yorum alıyor? |
 | 3. ay | Chinchón ya da Tute bulmacası dene. Bir uzun video dene | 90 günde 1 milyon izlenme yoksa açıyı ya da oyunu değiştir |
 
