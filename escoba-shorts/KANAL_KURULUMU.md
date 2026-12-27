@@ -20,7 +20,7 @@
 | | |
 |---|---|
 | **Kanal adı** | **Reto de Cartas** |
-| **Adres** | **@RetoDeCartas** (27.12.2026'da YouTube'da boştu) |
+| **Adres** | **@RetoDeCartas**, açıldı: https://www.youtube.com/@RetoDeCartas |
 | **Neden bu ad** | Escoba'ya kilitlemiyor. Chinchón, Tute ve Mus da aynı kanala girebilir |
 | **Slogan** | Un reto de escoba cada día |
 | **Renkler** | çuha yeşili `#0D3B2E` · masa `#14684F` · altın `#F2C14E` · krem `#FFF8E7` |
