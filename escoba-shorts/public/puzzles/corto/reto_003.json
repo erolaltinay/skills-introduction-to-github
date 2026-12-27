@@ -1,0 +1,114 @@
+{
+  "tipo": "maximo",
+  "mesa": [
+    {
+      "rango": 1,
+      "palo": "copas"
+    },
+    {
+      "rango": 3,
+      "palo": "oros"
+    },
+    {
+      "rango": 12,
+      "palo": "oros"
+    },
+    {
+      "rango": 1,
+      "palo": "oros"
+    },
+    {
+      "rango": 1,
+      "palo": "espadas"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 3,
+      "palo": "bastos"
+    },
+    {
+      "rango": 11,
+      "palo": "espadas"
+    },
+    {
+      "rango": 10,
+      "palo": "copas"
+    }
+  ],
+  "respuesta": 1,
+  "captura": [
+    0,
+    1,
+    3,
+    4
+  ],
+  "ecuacion": "9 + 1 + 3 + 1 + 1 = 15",
+  "trampas": [
+    "Con el 3 de bastos solo te llevas 3 cartas."
+  ],
+  "pregunta": [
+    "¿Qué jugada se lleva",
+    "MÁS CARTAS?"
+  ],
+  "logro": "¡5 CARTAS!",
+  "solucion": "Juega el caballo de espadas",
+  "numero": 3,
+  "tema": {
+    "id": "noche",
+    "fondo1": "#122042",
+    "fondo2": "#070d1f",
+    "fieltro": "#1f3a73",
+    "acento": "#7ee0c3",
+    "texto": "#f2f6ff"
+  },
+  "semilla": 993768,
+  "meta": {
+    "titulo": "¿Qué jugada se lleva más cartas? Reto de Escoba #3",
+    "descripcion": "En la escoba, llevarse más cartas también cuenta. ¿Qué carta de tu mano se lleva más?\n\nSolución: el caballo de espadas (9 + 1 + 3 + 1 + 1 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#juegosdecartas",
+      "#acertijo"
+    ]
+  },
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_003c_hook.wav",
+      "frames": 57,
+      "texto": "¿Qué jugada se lleva más cartas?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_003c_cuenta.wav",
+      "frames": 28,
+      "texto": "Tres segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_003c_solucion.wav",
+      "frames": 46,
+      "texto": "Juega el caballo de espadas."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_003c_ecuacion.wav",
+      "frames": 77,
+      "texto": "nueve más uno más tres más uno más uno: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_003c_logro.wav",
+      "frames": 31,
+      "texto": "¡Cinco cartas!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_003c_trampa.wav",
+      "frames": 89,
+      "texto": "Ojo: con el tres de bastos solo te llevas tres cartas."
+    },
+    "cta": {
+      "archivo": "voz/reto_003c_cta.wav",
+      "frames": 49,
+      "texto": "¿Cuántos segundos tardaste?"
+    }
+  },
+  "corto": true
+}

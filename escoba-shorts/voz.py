@@ -33,7 +33,7 @@ def nombre_hablado(c):
     return f"el {'as' if r == 1 else NUM[r]} de {p}"
 
 
-def guion(p):
+def guion(p, corto=False):
     mano, mesa, h, cap = p["mano"], p["mesa"], p["respuesta"], p["captura"]
     partes = [valor(mano[h])] + [valor(mesa[i]) for i in cap]
     pregunta = {
@@ -70,6 +70,26 @@ def guion(p):
         for i in range(7, 0, -1):
             s = s.replace(f"el {i} de", f"el {NUM[i]} de")
         return s
+    if corto:
+        # tek tuzak: en çok kart alan yanlış hamle (yoksa "nada" cümlesi)
+        if pares:
+            k_, n_ = max(pares, key=lambda x: x[1])
+            fin = ", pero no el siete de oros." if p["tipo"] == "siete" else "."
+            t_voz = f"Ojo: con {k_} solo te llevas {cuantas(n_)}{fin}".replace("solo te llevas", "te llevas" if fin != "." else "solo te llevas")
+            t_pant = f"Con {k_} solo te llevas {n_} carta{'s' if n_ > 1 else ''}{fin}".replace("solo te llevas", "te llevas" if fin != "." else "solo te llevas")
+        else:
+            t_pant = p["trampas"][0]
+            t_voz = "Ojo: " + t_pant[0].lower() + t_pant[1:]
+        p["trampas"] = [t_pant]
+        return {
+            "hook": pregunta,
+            "cuenta": "Tres segundos.",
+            "solucion": f"Juega {nombre_hablado(mano[h])}.",
+            "ecuacion": " más ".join(NUM[x] for x in partes) + ": ¡quince!",
+            "logro": logro,
+            "trampa": hablar(t_voz),
+            "cta": "¿Cuántos segundos tardaste?",
+        }
     return {
         "hook": pregunta,
         "cuenta": "Tienes cinco segundos.",
@@ -87,6 +107,8 @@ def main():
     ap.add_argument("--voz", default="ef_dora")
     ap.add_argument("--velocidad", type=float, default=1.08)
     ap.add_argument("--modelos", default="models")
+    ap.add_argument("--corto", action="store_true", help="16-18 sn kısa versiyon (3 sn geri sayım, tek tuzak)")
+    ap.add_argument("--salida", help="kısa versiyon JSON'larının yazılacağı klasör (varsayılan: public/puzzles/corto)")
     a = ap.parse_args()
     try:
         from kokoro_onnx import Kokoro
@@ -101,9 +123,14 @@ def main():
     for f in a.puzzles:
         f = pathlib.Path(f)
         p = json.loads(f.read_text())
-        num = f"{p['numero']:03d}"
+        num = f"{p['numero']:03d}" + ("c" if a.corto else "")
         voz = {}
-        for seg, texto in guion(p).items():
+        if a.corto:
+            p["corto"] = True
+            dst = pathlib.Path(a.salida or "public/puzzles/corto")
+            dst.mkdir(parents=True, exist_ok=True)
+            f = dst / f.name
+        for seg, texto in guion(p, a.corto).items():
             audio, sr = k.create(texto, voice=a.voz, speed=a.velocidad, lang="es")
             # baş/son sessizliği kırp, hafif normalize et
             idx = np.where(np.abs(audio) > 0.01)[0]

@@ -28,30 +28,36 @@ export type Puzzle = {
   solucion: string;
   tema: Tema;
   voz?: Voz;
+  corto?: boolean;
 };
 
 type Seg = { archivo: string; frames: number; texto: string };
 export type Voz = Partial<Record<"hook" | "cuenta" | "solucion" | "ecuacion" | "logro" | "trampa" | "cta", Seg>>;
 
 // Zaman çizelgesi (kare, 30 fps). Seslendirme varsa süreler ona göre uzar.
-export const timeline = (p: Pick<Puzzle, "captura" | "voz">) => {
+export const timeline = (p: Pick<Puzzle, "captura" | "voz" | "corto">) => {
+  const c = !!p.corto;
   const v = p.voz ?? {};
   const len = (k: keyof Voz) => v[k]?.frames ?? 0;
   const dealStart = 14;
+  const dealStep = c ? 5 : 7;
+  const hl0 = c ? 26 : 34;
+  const hlStep = c ? 5 : 7;
   const hookAt = 6;
-  const countdown = Math.max(100, hookAt + len("hook") + 10);
-  const countdownLen = 150;
+  const countdown = Math.max(c ? 66 : 100, hookAt + len("hook") + (c ? 4 : 10));
+  const secs = c ? 3 : 5;
+  const countdownLen = secs * 30;
   const reveal = countdown + countdownLen;
   const solucionAt = reveal + 2;
-  const eqStart = Math.max(reveal + 40 + p.captura.length * 7, solucionAt + len("solucion") + 2);
-  const capture = Math.max(reveal + 108, eqStart + len("ecuacion") + 8);
+  const eqStart = Math.max(reveal + hl0 + 6 + p.captura.length * hlStep, solucionAt + len("solucion") + 2);
+  const capture = Math.max(reveal + (c ? 70 : 108), eqStart + len("ecuacion") + 8);
   const logroAt = capture + 10;
-  const trampa = Math.max(capture + 72, logroAt + len("logro") + 12);
+  const trampa = Math.max(capture + (c ? 40 : 72), logroAt + len("logro") + (c ? 6 : 12));
   const trampaVozAt = trampa + 8;
-  const cta = Math.max(trampa + 130, trampaVozAt + len("trampa") + 15);
+  const cta = Math.max(trampa + (c ? 60 : 130), trampaVozAt + len("trampa") + (c ? 8 : 15));
   const ctaVozAt = cta + 6;
-  const total = cta + Math.max(95, len("cta") + 40);
-  return { dealStart, hookAt, countdown, countdownLen, reveal, solucionAt, eqStart, capture, logroAt, trampa, trampaVozAt, cta, ctaVozAt, total };
+  const total = cta + Math.max(c ? 55 : 95, len("cta") + (c ? 28 : 40));
+  return { dealStart, dealStep, hl0, hlStep, secs, hookAt, countdown, countdownLen, reveal, solucionAt, eqStart, capture, logroAt, trampa, trampaVozAt, cta, ctaVozAt, total };
 };
 
 const FONT = "Inter Display, Inter, sans-serif";
@@ -79,7 +85,7 @@ export const Reto: React.FC<Puzzle> = (p) => {
   const tableX0 = (FELT.w - rowW) / 2;
   const tableY = (FELT.h - cw * 1.5) / 2 + 10;
   const handX0 = (1080 - (3 * HAND.w + 2 * HAND.gap)) / 2;
-  const handStart = T.dealStart + n * 7 + 8;
+  const handStart = T.dealStart + n * T.dealStep + 8;
   const R = T.reveal;
   const C = T.capture;
   const capSet = new Set(p.captura);
@@ -87,7 +93,7 @@ export const Reto: React.FC<Puzzle> = (p) => {
     spring({ frame: frame - start, fps, config: { damping, stiffness: 170, mass: 0.7 } });
 
   // geri sayım
-  const secsLeft = Math.ceil(interpolate(frame, [T.countdown, R], [5, 0], clamp));
+  const secsLeft = Math.ceil(interpolate(frame, [T.countdown, R], [T.secs, 0], clamp));
   const ringProg = interpolate(frame, [T.countdown, R], [1, 0], clamp);
   const timerIn = pop(T.countdown - 10, 14);
   const timerOut = interpolate(frame, [R + 4, R + 16], [1, 0], clamp);
@@ -185,14 +191,14 @@ export const Reto: React.FC<Puzzle> = (p) => {
             }}
           />
           {p.mesa.map((c, i) => {
-            const st = T.dealStart + i * 7;
+            const st = T.dealStart + i * T.dealStep;
             const d = spring({ frame: frame - st, fps, config: { damping: 16, stiffness: 120, mass: 0.8 } });
             const flip = interpolate(frame, [st + 8, st + 22], [180, 0], { ...clamp, easing: easeOut });
             const x = tableX0 + i * (cw + gap);
             const fromX = FELT.w + 120;
             const fromY = -260;
             const inCap = capSet.has(i);
-            const hl = inCap ? pop(R + 34 + p.captura.indexOf(i) * 7, 12) : 0;
+            const hl = inCap ? pop(R + T.hl0 + p.captura.indexOf(i) * T.hlStep, 12) : 0;
             const fly = inCap
               ? interpolate(frame, [C + p.captura.indexOf(i) * 3, C + 22 + p.captura.indexOf(i) * 3], [0, 1], {
                   ...clamp,
@@ -341,7 +347,7 @@ export const Reto: React.FC<Puzzle> = (p) => {
 
       {/* El kartları */}
       {p.mano.map((c, j) => {
-        const st = handStart + j * 7;
+        const st = handStart + j * T.dealStep;
         const d = spring({ frame: frame - st, fps, config: { damping: 15, stiffness: 120, mass: 0.8 } });
         const ok = j === p.respuesta;
         const lift = ok ? pop(R + 12, 13) : 0;
@@ -544,14 +550,14 @@ export const Reto: React.FC<Puzzle> = (p) => {
       )}
 
       {/* Ses */}
-      <Audio src={staticFile(`musica/reto_${String(p.numero).padStart(3, "0")}.wav`)} volume={p.voz ? 0.18 : 0.32} />
+      <Audio src={staticFile(`musica/reto_${String(p.numero).padStart(3, "0")}.wav`)} volume={(f) => (p.voz ? 0.18 : 0.32) * interpolate(f, [T.total - 25, T.total - 2], [1, 0], clamp)} />
       {sfx("whoosh", 0, 0.7)}
-      {p.mesa.map((_, i) => sfx("reparto", T.dealStart + i * 7, 0.8, `r${i}`))}
-      {p.mesa.map((_, i) => sfx("giro", T.dealStart + i * 7 + 12, 0.6, `g${i}`))}
-      {p.mano.map((_, j) => sfx("reparto", handStart + j * 7, 0.8, `h${j}`))}
-      {[0, 1, 2, 3, 4].map((k) => sfx(k >= 3 ? "tac" : "tic", T.countdown + k * 30, k >= 3 ? 0.9 : 0.7, `t${k}`))}
+      {p.mesa.map((_, i) => sfx("reparto", T.dealStart + i * T.dealStep, 0.8, `r${i}`))}
+      {p.mesa.map((_, i) => sfx("giro", T.dealStart + i * T.dealStep + 12, 0.6, `g${i}`))}
+      {p.mano.map((_, j) => sfx("reparto", handStart + j * T.dealStep, 0.8, `h${j}`))}
+      {Array.from({ length: T.secs }, (_, k) => k).map((k) => sfx(k >= T.secs - 2 ? "tac" : "tic", T.countdown + k * 30, k >= T.secs - 2 ? 0.9 : 0.7, `t${k}`))}
       {sfx("error", R + 8, 0.7)}
-      {p.captura.map((_, k) => sfx("pop", R + 34 + k * 7, 0.6, `p${k}`))}
+      {p.captura.map((_, k) => sfx("pop", R + T.hl0 + k * T.hlStep, 0.6, `p${k}`))}
       {sfx("pop", eqStart, 0.8, "eq")}
       {sfx("barrido", C, 0.9)}
       {sfx("acierto", C + 8, 0.9)}

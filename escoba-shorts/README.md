@@ -30,3 +30,10 @@ Kurulum: `pip install kokoro-onnx soundfile`, ardından
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 adresinden
 `kokoro-v1.0.onnx` ve `voices-v1.0.bin` dosyalarını `models/` klasörüne indir.
 Sesler: `--voz ef_dora` (kadın, varsayılan), `em_alex`, `em_santa`. Video süresi seslendirmeye göre kendini ayarlar.
+
+## Kısa versiyon (16–18 sn)
+```
+python voz.py public/puzzles/reto_004.json --corto          # public/puzzles/corto/ altına yazar
+npx remotion render Reto out/corto_004.mp4 --props=public/puzzles/corto/reto_004.json
+```
+3 sn geri sayım, tek tuzak cümlesi, kısa kapanış.
