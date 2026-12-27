@@ -10,3 +10,4 @@ models/
 # Müzik ve seslendirme komutla yeniden üretilir (sonido.py --musica, voz.py)
 public/musica/
 public/voz/
+__pycache__/
