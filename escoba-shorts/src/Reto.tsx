@@ -27,28 +27,31 @@ export type Puzzle = {
   logro: string;
   solucion: string;
   tema: Tema;
+  voz?: Voz;
 };
 
-// Zaman çizelgesi (kare, 30 fps)
-export const T = {
-  dealStart: 14,
-  countdown: 100,
-  countdownLen: 150, // 5 sn
-  get reveal() {
-    return this.countdown + this.countdownLen;
-  },
-  get capture() {
-    return this.reveal + 108;
-  },
-  get trampa() {
-    return this.capture + 72;
-  },
-  get cta() {
-    return this.trampa + 130;
-  },
-  get total() {
-    return this.cta + 95;
-  },
+type Seg = { archivo: string; frames: number; texto: string };
+export type Voz = Partial<Record<"hook" | "cuenta" | "solucion" | "ecuacion" | "logro" | "trampa" | "cta", Seg>>;
+
+// Zaman çizelgesi (kare, 30 fps). Seslendirme varsa süreler ona göre uzar.
+export const timeline = (p: Pick<Puzzle, "captura" | "voz">) => {
+  const v = p.voz ?? {};
+  const len = (k: keyof Voz) => v[k]?.frames ?? 0;
+  const dealStart = 14;
+  const hookAt = 6;
+  const countdown = Math.max(100, hookAt + len("hook") + 10);
+  const countdownLen = 150;
+  const reveal = countdown + countdownLen;
+  const solucionAt = reveal + 2;
+  const eqStart = Math.max(reveal + 40 + p.captura.length * 7, solucionAt + len("solucion") + 2);
+  const capture = Math.max(reveal + 108, eqStart + len("ecuacion") + 8);
+  const logroAt = capture + 10;
+  const trampa = Math.max(capture + 72, logroAt + len("logro") + 12);
+  const trampaVozAt = trampa + 8;
+  const cta = Math.max(trampa + 130, trampaVozAt + len("trampa") + 15);
+  const ctaVozAt = cta + 6;
+  const total = cta + Math.max(95, len("cta") + 40);
+  return { dealStart, hookAt, countdown, countdownLen, reveal, solucionAt, eqStart, capture, logroAt, trampa, trampaVozAt, cta, ctaVozAt, total };
 };
 
 const FONT = "Inter Display, Inter, sans-serif";
@@ -67,6 +70,7 @@ const sfx = (name: string, from: number, volume = 1, key?: string) => (
 export const Reto: React.FC<Puzzle> = (p) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const T = timeline(p);
   const th = p.tema;
   const n = p.mesa.length;
   const cw = n >= 5 ? 160 : 180;
@@ -88,7 +92,7 @@ export const Reto: React.FC<Puzzle> = (p) => {
   const timerIn = pop(T.countdown - 10, 14);
   const timerOut = interpolate(frame, [R + 4, R + 16], [1, 0], clamp);
 
-  const eqStart = R + 34 + p.captura.length * 7 + 6;
+  const eqStart = T.eqStart;
   const eqPop = pop(eqStart, 11);
   const eqOut = interpolate(frame, [T.trampa - 6, T.trampa + 6], [1, 0], clamp);
   const logroPop = pop(C + 10, 9);
@@ -96,6 +100,8 @@ export const Reto: React.FC<Puzzle> = (p) => {
   const trampaIn = interpolate(frame, [T.trampa, T.trampa + 14], [0, 1], { ...clamp, easing: easeOut });
   const ctaIn = interpolate(frame, [T.cta, T.cta + 14], [0, 1], { ...clamp, easing: easeOut });
 
+  const trampaGap = p.voz?.trampa ? Math.round(p.voz.trampa.frames / (p.trampas.length + 0.6)) : 22;
+  const lineAt = (i: number) => T.trampaVozAt + 10 + i * trampaGap;
   const bgShift = interpolate(frame, [0, T.total], [0, 1]);
 
   return (
@@ -467,7 +473,7 @@ export const Reto: React.FC<Puzzle> = (p) => {
                 fontWeight: 600,
                 lineHeight: 1.25,
                 marginTop: 14,
-                opacity: interpolate(frame, [T.trampa + 18 + i * 22, T.trampa + 30 + i * 22], [0, 1], clamp),
+                opacity: interpolate(frame, [lineAt(i), lineAt(i) + 12], [0, 1], clamp),
               }}
             >
               {t}
@@ -538,7 +544,7 @@ export const Reto: React.FC<Puzzle> = (p) => {
       )}
 
       {/* Ses */}
-      <Audio src={staticFile(`musica/reto_${String(p.numero).padStart(3, "0")}.wav`)} volume={0.32} />
+      <Audio src={staticFile(`musica/reto_${String(p.numero).padStart(3, "0")}.wav`)} volume={p.voz ? 0.18 : 0.32} />
       {sfx("whoosh", 0, 0.7)}
       {p.mesa.map((_, i) => sfx("reparto", T.dealStart + i * 7, 0.8, `r${i}`))}
       {p.mesa.map((_, i) => sfx("giro", T.dealStart + i * 7 + 12, 0.6, `g${i}`))}
@@ -550,6 +556,23 @@ export const Reto: React.FC<Puzzle> = (p) => {
       {sfx("barrido", C, 0.9)}
       {sfx("acierto", C + 8, 0.9)}
       {sfx("whoosh", T.cta, 0.5, "cta")}
+      {(
+        [
+          ["hook", T.hookAt],
+          ["cuenta", T.countdown + 2],
+          ["solucion", T.solucionAt],
+          ["ecuacion", T.eqStart],
+          ["logro", T.logroAt],
+          ["trampa", T.trampaVozAt],
+          ["cta", T.ctaVozAt],
+        ] as const
+      ).map(([k, at]) =>
+        p.voz?.[k] ? (
+          <Sequence key={`voz-${k}`} from={at} durationInFrames={p.voz[k]!.frames + 10} layout="none">
+            <Audio src={staticFile(p.voz[k]!.archivo)} volume={1} />
+          </Sequence>
+        ) : null,
+      )}
     </AbsoluteFill>
   );
 };

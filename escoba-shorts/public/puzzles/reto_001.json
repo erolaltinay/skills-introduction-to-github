@@ -69,5 +69,42 @@
       "#cartasespañolas",
       "#reto"
     ]
+  },
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_001_hook.wav",
+      "frames": 49,
+      "texto": "¿Con qué carta haces escoba?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_001_cuenta.wav",
+      "frames": 41,
+      "texto": "Tienes cinco segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_001_solucion.wav",
+      "frames": 58,
+      "texto": "¡Tiempo! Juega el cuatro de espadas."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_001_ecuacion.wav",
+      "frames": 82,
+      "texto": "cuatro más cuatro más uno más uno más cinco: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_001_logro.wav",
+      "frames": 21,
+      "texto": "¡Escoba!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_001_trampa.wav",
+      "frames": 178,
+      "texto": "Cuidado con la trampa. Con el caballo de oros solo te llevas tres cartas. Con el dos de oros no te llevas nada."
+    },
+    "cta": {
+      "archivo": "voz/reto_001_cta.wav",
+      "frames": 91,
+      "texto": "¿Cuántos segundos tardaste? Escríbelo en los comentarios."
+    }
   }
 }

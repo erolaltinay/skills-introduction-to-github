@@ -70,5 +70,42 @@
       "#barajaespañola",
       "#juegosdecartas"
     ]
+  },
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_002_hook.wav",
+      "frames": 55,
+      "texto": "¿Cómo te llevas el siete de oros?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_002_cuenta.wav",
+      "frames": 41,
+      "texto": "Tienes cinco segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_002_solucion.wav",
+      "frames": 55,
+      "texto": "¡Tiempo! Juega la sota de espadas."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_002_ecuacion.wav",
+      "frames": 45,
+      "texto": "ocho más siete: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_002_logro.wav",
+      "frames": 49,
+      "texto": "¡El siete de oros es tuyo!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_002_trampa.wav",
+      "frames": 207,
+      "texto": "Cuidado con la trampa. Con el cinco de oros te llevas una carta, y con el seis de espadas, dos, pero ninguna es el siete de oros."
+    },
+    "cta": {
+      "archivo": "voz/reto_002_cta.wav",
+      "frames": 91,
+      "texto": "¿Cuántos segundos tardaste? Escríbelo en los comentarios."
+    }
   }
 }

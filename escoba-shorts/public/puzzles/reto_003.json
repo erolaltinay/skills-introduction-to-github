@@ -73,5 +73,42 @@
       "#juegosdecartas",
       "#acertijo"
     ]
+  },
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_003_hook.wav",
+      "frames": 57,
+      "texto": "¿Qué jugada se lleva más cartas?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_003_cuenta.wav",
+      "frames": 41,
+      "texto": "Tienes cinco segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_003_solucion.wav",
+      "frames": 59,
+      "texto": "¡Tiempo! Juega el caballo de espadas."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_003_ecuacion.wav",
+      "frames": 77,
+      "texto": "nueve más uno más tres más uno más uno: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_003_logro.wav",
+      "frames": 31,
+      "texto": "¡Cinco cartas!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_003_trampa.wav",
+      "frames": 184,
+      "texto": "Cuidado con la trampa. Con el tres de bastos solo te llevas tres cartas. Con la sota de copas no te llevas nada."
+    },
+    "cta": {
+      "archivo": "voz/reto_003_cta.wav",
+      "frames": 91,
+      "texto": "¿Cuántos segundos tardaste? Escríbelo en los comentarios."
+    }
   }
 }
