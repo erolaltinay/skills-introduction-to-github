@@ -1,0 +1,74 @@
+{
+  "tipo": "siete",
+  "mesa": [
+    {
+      "rango": 7,
+      "palo": "espadas"
+    },
+    {
+      "rango": 12,
+      "palo": "bastos"
+    },
+    {
+      "rango": 7,
+      "palo": "oros"
+    },
+    {
+      "rango": 10,
+      "palo": "copas"
+    },
+    {
+      "rango": 1,
+      "palo": "oros"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 5,
+      "palo": "oros"
+    },
+    {
+      "rango": 10,
+      "palo": "espadas"
+    },
+    {
+      "rango": 6,
+      "palo": "espadas"
+    }
+  ],
+  "respuesta": 1,
+  "captura": [
+    2
+  ],
+  "ecuacion": "8 + 7 = 15",
+  "trampas": [
+    "Con el 5 de oros te llevas 1 carta, pero no el 7 de oros.",
+    "Con el 6 de espadas te llevas 2 cartas, pero no el 7 de oros."
+  ],
+  "pregunta": [
+    "¿Cómo te llevas",
+    "el 7 de OROS?"
+  ],
+  "logro": "¡7 DE OROS!",
+  "solucion": "Juega la sota de espadas",
+  "numero": 2,
+  "tema": {
+    "id": "granate",
+    "fondo1": "#4a1020",
+    "fondo2": "#240710",
+    "fieltro": "#7a1f33",
+    "acento": "#ffd166",
+    "texto": "#fff4ec"
+  },
+  "semilla": 520947,
+  "meta": {
+    "titulo": "¿Cómo te llevas el 7 de oros? Reto de Escoba #2",
+    "descripcion": "El 7 de oros vale un punto entero. Solo hay una jugada que te lo lleva: ¿cuál es?\n\nSolución: la sota de espadas (8 + 7 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#sietedeoros",
+      "#barajaespañola",
+      "#juegosdecartas"
+    ]
+  }
+}

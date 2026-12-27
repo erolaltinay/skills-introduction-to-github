@@ -1,0 +1,73 @@
+{
+  "tipo": "escoba",
+  "mesa": [
+    {
+      "rango": 4,
+      "palo": "bastos"
+    },
+    {
+      "rango": 1,
+      "palo": "copas"
+    },
+    {
+      "rango": 1,
+      "palo": "oros"
+    },
+    {
+      "rango": 5,
+      "palo": "copas"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 4,
+      "palo": "espadas"
+    },
+    {
+      "rango": 11,
+      "palo": "oros"
+    },
+    {
+      "rango": 2,
+      "palo": "oros"
+    }
+  ],
+  "respuesta": 0,
+  "captura": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ecuacion": "4 + 4 + 1 + 1 + 5 = 15",
+  "trampas": [
+    "Con el caballo de oros solo te llevas 3 cartas.",
+    "Con el 2 de oros no te llevas nada."
+  ],
+  "pregunta": [
+    "¿Con qué carta",
+    "haces ESCOBA?"
+  ],
+  "logro": "¡ESCOBA!",
+  "solucion": "Juega el 4 de espadas",
+  "numero": 1,
+  "tema": {
+    "id": "verde",
+    "fondo1": "#0d3b2e",
+    "fondo2": "#06231b",
+    "fieltro": "#14684f",
+    "acento": "#f2c14e",
+    "texto": "#fff8e7"
+  },
+  "semilla": 280320,
+  "meta": {
+    "titulo": "¿Ves la ESCOBA? 🧹 Reto de Escoba #1",
+    "descripcion": "Tienes tres cartas en la mano y solo una limpia la mesa. ¿La encontraste antes de que acabe el tiempo?\n\nSolución: el 4 de espadas (4 + 4 + 1 + 1 + 5 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#cartasespañolas",
+      "#reto"
+    ]
+  }
+}
