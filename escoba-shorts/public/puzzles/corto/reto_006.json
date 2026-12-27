@@ -1,0 +1,114 @@
+{
+  "tipo": "maximo",
+  "mesa": [
+    {
+      "rango": 12,
+      "palo": "copas"
+    },
+    {
+      "rango": 10,
+      "palo": "bastos"
+    },
+    {
+      "rango": 2,
+      "palo": "copas"
+    },
+    {
+      "rango": 1,
+      "palo": "espadas"
+    },
+    {
+      "rango": 1,
+      "palo": "oros"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 3,
+      "palo": "bastos"
+    },
+    {
+      "rango": 2,
+      "palo": "oros"
+    },
+    {
+      "rango": 11,
+      "palo": "copas"
+    }
+  ],
+  "respuesta": 0,
+  "captura": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "ecuacion": "3 + 8 + 2 + 1 + 1 = 15",
+  "trampas": [
+    "Con el 2 de oros solo te llevas 3 cartas."
+  ],
+  "pregunta": [
+    "¿Qué jugada se lleva",
+    "MÁS CARTAS?"
+  ],
+  "logro": "¡5 CARTAS!",
+  "solucion": "Juega el 3 de bastos",
+  "numero": 6,
+  "tema": {
+    "id": "granate",
+    "fondo1": "#4a1020",
+    "fondo2": "#240710",
+    "fieltro": "#7a1f33",
+    "acento": "#ffd166",
+    "texto": "#fff4ec"
+  },
+  "semilla": 581025,
+  "meta": {
+    "titulo": "¿Qué jugada se lleva más cartas? Reto de Escoba #6",
+    "descripcion": "En la escoba, llevarse más cartas también cuenta. ¿Qué carta de tu mano se lleva más?\n\nSolución: el 3 de bastos (3 + 8 + 2 + 1 + 1 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#juegosdecartas",
+      "#acertijo"
+    ]
+  },
+  "corto": true,
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_006c_hook.wav",
+      "frames": 57,
+      "texto": "¿Qué jugada se lleva más cartas?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_006c_cuenta.wav",
+      "frames": 28,
+      "texto": "Tres segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_006c_solucion.wav",
+      "frames": 41,
+      "texto": "Juega el tres de bastos."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_006c_ecuacion.wav",
+      "frames": 78,
+      "texto": "tres más ocho más dos más uno más uno: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_006c_logro.wav",
+      "frames": 31,
+      "texto": "¡Cinco cartas!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_006c_trampa.wav",
+      "frames": 83,
+      "texto": "Ojo: con el dos de oros solo te llevas tres cartas."
+    },
+    "cta": {
+      "archivo": "voz/reto_006c_cta.wav",
+      "frames": 49,
+      "texto": "¿Cuántos segundos tardaste?"
+    }
+  }
+}

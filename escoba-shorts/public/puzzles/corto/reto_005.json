@@ -1,0 +1,111 @@
+{
+  "tipo": "siete",
+  "mesa": [
+    {
+      "rango": 5,
+      "palo": "bastos"
+    },
+    {
+      "rango": 6,
+      "palo": "bastos"
+    },
+    {
+      "rango": 12,
+      "palo": "espadas"
+    },
+    {
+      "rango": 7,
+      "palo": "oros"
+    },
+    {
+      "rango": 12,
+      "palo": "bastos"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 5,
+      "palo": "copas"
+    },
+    {
+      "rango": 10,
+      "palo": "oros"
+    },
+    {
+      "rango": 6,
+      "palo": "espadas"
+    }
+  ],
+  "respuesta": 1,
+  "captura": [
+    3
+  ],
+  "ecuacion": "8 + 7 = 15",
+  "trampas": [
+    "Con el 5 de copas te llevas 1 carta, pero no el siete de oros."
+  ],
+  "pregunta": [
+    "¿Cómo te llevas",
+    "el 7 de OROS?"
+  ],
+  "logro": "¡7 DE OROS!",
+  "solucion": "Juega la sota de oros",
+  "numero": 5,
+  "tema": {
+    "id": "verde",
+    "fondo1": "#0d3b2e",
+    "fondo2": "#06231b",
+    "fieltro": "#14684f",
+    "acento": "#f2c14e",
+    "texto": "#fff8e7"
+  },
+  "semilla": 823494,
+  "meta": {
+    "titulo": "¿Cómo te llevas el 7 de oros? Reto de Escoba #5",
+    "descripcion": "El 7 de oros vale un punto entero. Solo hay una jugada que te lo lleva: ¿cuál es?\n\nSolución: la sota de oros (8 + 7 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#sietedeoros",
+      "#barajaespañola",
+      "#juegosdecartas"
+    ]
+  },
+  "corto": true,
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_005c_hook.wav",
+      "frames": 55,
+      "texto": "¿Cómo te llevas el siete de oros?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_005c_cuenta.wav",
+      "frames": 28,
+      "texto": "Tres segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_005c_solucion.wav",
+      "frames": 41,
+      "texto": "Juega la sota de oros."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_005c_ecuacion.wav",
+      "frames": 45,
+      "texto": "ocho más siete: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_005c_logro.wav",
+      "frames": 49,
+      "texto": "¡El siete de oros es tuyo!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_005c_trampa.wav",
+      "frames": 115,
+      "texto": "Ojo: con el cinco de copas te llevas una carta, pero no el siete de oros."
+    },
+    "cta": {
+      "archivo": "voz/reto_005c_cta.wav",
+      "frames": 49,
+      "texto": "¿Cuántos segundos tardaste?"
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "tipo": "maximo",
+  "mesa": [
+    {
+      "rango": 4,
+      "palo": "copas"
+    },
+    {
+      "rango": 12,
+      "palo": "oros"
+    },
+    {
+      "rango": 1,
+      "palo": "espadas"
+    },
+    {
+      "rango": 2,
+      "palo": "copas"
+    },
+    {
+      "rango": 4,
+      "palo": "oros"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 4,
+      "palo": "espadas"
+    },
+    {
+      "rango": 10,
+      "palo": "oros"
+    },
+    {
+      "rango": 6,
+      "palo": "oros"
+    }
+  ],
+  "respuesta": 0,
+  "captura": [
+    0,
+    2,
+    3,
+    4
+  ],
+  "ecuacion": "4 + 4 + 1 + 2 + 4 = 15",
+  "trampas": [
+    "Con el 6 de oros solo te llevas 3 cartas."
+  ],
+  "pregunta": [
+    "¿Qué jugada se lleva",
+    "MÁS CARTAS?"
+  ],
+  "logro": "¡5 CARTAS!",
+  "solucion": "Juega el 4 de espadas",
+  "numero": 21,
+  "tema": {
+    "id": "verde",
+    "fondo1": "#0d3b2e",
+    "fondo2": "#06231b",
+    "fieltro": "#14684f",
+    "acento": "#f2c14e",
+    "texto": "#fff8e7"
+  },
+  "semilla": 292380,
+  "meta": {
+    "titulo": "¿Qué jugada se lleva más cartas? Reto de Escoba #21",
+    "descripcion": "En la escoba, llevarse más cartas también cuenta. ¿Qué carta de tu mano se lleva más?\n\nSolución: el 4 de espadas (4 + 4 + 1 + 2 + 4 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#juegosdecartas",
+      "#acertijo"
+    ]
+  },
+  "corto": true,
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_021c_hook.wav",
+      "frames": 57,
+      "texto": "¿Qué jugada se lleva más cartas?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_021c_cuenta.wav",
+      "frames": 28,
+      "texto": "Tres segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_021c_solucion.wav",
+      "frames": 45,
+      "texto": "Juega el cuatro de espadas."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_021c_ecuacion.wav",
+      "frames": 85,
+      "texto": "cuatro más cuatro más uno más dos más cuatro: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_021c_logro.wav",
+      "frames": 31,
+      "texto": "¡Cinco cartas!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_021c_trampa.wav",
+      "frames": 86,
+      "texto": "Ojo: con el seis de oros solo te llevas tres cartas."
+    },
+    "cta": {
+      "archivo": "voz/reto_021c_cta.wav",
+      "frames": 49,
+      "texto": "¿Cuántos segundos tardaste?"
+    }
+  }
+}

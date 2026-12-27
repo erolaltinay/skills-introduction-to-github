@@ -1,0 +1,76 @@
+{
+  "tipo": "maximo",
+  "mesa": [
+    {
+      "rango": 12,
+      "palo": "oros"
+    },
+    {
+      "rango": 5,
+      "palo": "espadas"
+    },
+    {
+      "rango": 5,
+      "palo": "copas"
+    },
+    {
+      "rango": 10,
+      "palo": "copas"
+    },
+    {
+      "rango": 1,
+      "palo": "copas"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 4,
+      "palo": "bastos"
+    },
+    {
+      "rango": 6,
+      "palo": "bastos"
+    },
+    {
+      "rango": 7,
+      "palo": "copas"
+    }
+  ],
+  "respuesta": 0,
+  "captura": [
+    1,
+    2,
+    4
+  ],
+  "ecuacion": "4 + 5 + 5 + 1 = 15",
+  "trampas": [
+    "Con el 6 de bastos solo te llevas 2 cartas.",
+    "Con el 7 de copas solo te llevas 1 carta."
+  ],
+  "pregunta": [
+    "¿Qué jugada se lleva",
+    "MÁS CARTAS?"
+  ],
+  "logro": "¡4 CARTAS!",
+  "solucion": "Juega el 4 de bastos",
+  "numero": 18,
+  "tema": {
+    "id": "granate",
+    "fondo1": "#4a1020",
+    "fondo2": "#240710",
+    "fieltro": "#7a1f33",
+    "acento": "#ffd166",
+    "texto": "#fff4ec"
+  },
+  "semilla": 769508,
+  "meta": {
+    "titulo": "¿Qué jugada se lleva más cartas? Reto de Escoba #18",
+    "descripcion": "En la escoba, llevarse más cartas también cuenta. ¿Qué carta de tu mano se lleva más?\n\nSolución: el 4 de bastos (4 + 5 + 5 + 1 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#juegosdecartas",
+      "#acertijo"
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "tipo": "escoba",
+  "mesa": [
+    {
+      "rango": 3,
+      "palo": "copas"
+    },
+    {
+      "rango": 4,
+      "palo": "espadas"
+    },
+    {
+      "rango": 1,
+      "palo": "bastos"
+    },
+    {
+      "rango": 2,
+      "palo": "oros"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 11,
+      "palo": "oros"
+    },
+    {
+      "rango": 11,
+      "palo": "copas"
+    },
+    {
+      "rango": 5,
+      "palo": "copas"
+    }
+  ],
+  "respuesta": 2,
+  "captura": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ecuacion": "5 + 3 + 4 + 1 + 2 = 15",
+  "trampas": [
+    "Con el caballo de oros solo te llevas 3 cartas."
+  ],
+  "pregunta": [
+    "¿Con qué carta",
+    "haces ESCOBA?"
+  ],
+  "logro": "¡ESCOBA!",
+  "solucion": "Juega el 5 de copas",
+  "numero": 19,
+  "tema": {
+    "id": "noche",
+    "fondo1": "#122042",
+    "fondo2": "#070d1f",
+    "fieltro": "#1f3a73",
+    "acento": "#7ee0c3",
+    "texto": "#f2f6ff"
+  },
+  "semilla": 55694,
+  "meta": {
+    "titulo": "¿Ves la ESCOBA? 🧹 Reto de Escoba #19",
+    "descripcion": "Tienes tres cartas en la mano y solo una limpia la mesa. ¿La encontraste antes de que acabe el tiempo?\n\nSolución: el 5 de copas (5 + 3 + 4 + 1 + 2 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#cartasespañolas",
+      "#reto"
+    ]
+  },
+  "corto": true,
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_019c_hook.wav",
+      "frames": 49,
+      "texto": "¿Con qué carta haces escoba?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_019c_cuenta.wav",
+      "frames": 28,
+      "texto": "Tres segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_019c_solucion.wav",
+      "frames": 44,
+      "texto": "Juega el cinco de copas."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_019c_ecuacion.wav",
+      "frames": 83,
+      "texto": "cinco más tres más cuatro más uno más dos: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_019c_logro.wav",
+      "frames": 21,
+      "texto": "¡Escoba!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_019c_trampa.wav",
+      "frames": 89,
+      "texto": "Ojo: con el caballo de oros solo te llevas tres cartas."
+    },
+    "cta": {
+      "archivo": "voz/reto_019c_cta.wav",
+      "frames": 49,
+      "texto": "¿Cuántos segundos tardaste?"
+    }
+  }
+}

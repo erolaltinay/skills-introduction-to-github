@@ -1,0 +1,110 @@
+{
+  "tipo": "escoba",
+  "mesa": [
+    {
+      "rango": 4,
+      "palo": "copas"
+    },
+    {
+      "rango": 1,
+      "palo": "oros"
+    },
+    {
+      "rango": 7,
+      "palo": "oros"
+    },
+    {
+      "rango": 2,
+      "palo": "bastos"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 6,
+      "palo": "copas"
+    },
+    {
+      "rango": 7,
+      "palo": "bastos"
+    },
+    {
+      "rango": 1,
+      "palo": "espadas"
+    }
+  ],
+  "respuesta": 2,
+  "captura": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ecuacion": "1 + 4 + 1 + 7 + 2 = 15",
+  "trampas": [
+    "Con el 6 de copas solo te llevas 2 cartas."
+  ],
+  "pregunta": [
+    "¿Con qué carta",
+    "haces ESCOBA?"
+  ],
+  "logro": "¡ESCOBA!",
+  "solucion": "Juega el as de espadas",
+  "numero": 28,
+  "tema": {
+    "id": "tierra",
+    "fondo1": "#4a2c12",
+    "fondo2": "#22140a",
+    "fieltro": "#7a4c21",
+    "acento": "#ffb84d",
+    "texto": "#fff6e8"
+  },
+  "semilla": 431490,
+  "meta": {
+    "titulo": "¿Ves la ESCOBA? 🧹 Reto de Escoba #28",
+    "descripcion": "Tienes tres cartas en la mano y solo una limpia la mesa. ¿La encontraste antes de que acabe el tiempo?\n\nSolución: el as de espadas (1 + 4 + 1 + 7 + 2 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#cartasespañolas",
+      "#reto"
+    ]
+  },
+  "corto": true,
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_028c_hook.wav",
+      "frames": 49,
+      "texto": "¿Con qué carta haces escoba?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_028c_cuenta.wav",
+      "frames": 28,
+      "texto": "Tres segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_028c_solucion.wav",
+      "frames": 38,
+      "texto": "Juega el as de espadas."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_028c_ecuacion.wav",
+      "frames": 80,
+      "texto": "uno más cuatro más uno más siete más dos: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_028c_logro.wav",
+      "frames": 21,
+      "texto": "¡Escoba!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_028c_trampa.wav",
+      "frames": 88,
+      "texto": "Ojo: con el seis de copas solo te llevas dos cartas."
+    },
+    "cta": {
+      "archivo": "voz/reto_028c_cta.wav",
+      "frames": 49,
+      "texto": "¿Cuántos segundos tardaste?"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "tipo": "escoba",
+  "mesa": [
+    {
+      "rango": 1,
+      "palo": "espadas"
+    },
+    {
+      "rango": 5,
+      "palo": "bastos"
+    },
+    {
+      "rango": 4,
+      "palo": "bastos"
+    },
+    {
+      "rango": 3,
+      "palo": "espadas"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 12,
+      "palo": "copas"
+    },
+    {
+      "rango": 3,
+      "palo": "bastos"
+    },
+    {
+      "rango": 2,
+      "palo": "bastos"
+    }
+  ],
+  "respuesta": 2,
+  "captura": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ecuacion": "2 + 1 + 5 + 4 + 3 = 15",
+  "trampas": [
+    "Con el 3 de bastos solo te llevas 3 cartas."
+  ],
+  "pregunta": [
+    "¿Con qué carta",
+    "haces ESCOBA?"
+  ],
+  "logro": "¡ESCOBA!",
+  "solucion": "Juega el 2 de bastos",
+  "numero": 25,
+  "tema": {
+    "id": "verde",
+    "fondo1": "#0d3b2e",
+    "fondo2": "#06231b",
+    "fieltro": "#14684f",
+    "acento": "#f2c14e",
+    "texto": "#fff8e7"
+  },
+  "semilla": 874927,
+  "meta": {
+    "titulo": "¿Ves la ESCOBA? 🧹 Reto de Escoba #25",
+    "descripcion": "Tienes tres cartas en la mano y solo una limpia la mesa. ¿La encontraste antes de que acabe el tiempo?\n\nSolución: el 2 de bastos (2 + 1 + 5 + 4 + 3 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#cartasespañolas",
+      "#reto"
+    ]
+  },
+  "corto": true,
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_025c_hook.wav",
+      "frames": 49,
+      "texto": "¿Con qué carta haces escoba?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_025c_cuenta.wav",
+      "frames": 28,
+      "texto": "Tres segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_025c_solucion.wav",
+      "frames": 41,
+      "texto": "Juega el dos de bastos."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_025c_ecuacion.wav",
+      "frames": 83,
+      "texto": "dos más uno más cinco más cuatro más tres: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_025c_logro.wav",
+      "frames": 21,
+      "texto": "¡Escoba!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_025c_trampa.wav",
+      "frames": 89,
+      "texto": "Ojo: con el tres de bastos solo te llevas tres cartas."
+    },
+    "cta": {
+      "archivo": "voz/reto_025c_cta.wav",
+      "frames": 49,
+      "texto": "¿Cuántos segundos tardaste?"
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "tipo": "maximo",
+  "mesa": [
+    {
+      "rango": 12,
+      "palo": "oros"
+    },
+    {
+      "rango": 5,
+      "palo": "espadas"
+    },
+    {
+      "rango": 5,
+      "palo": "copas"
+    },
+    {
+      "rango": 10,
+      "palo": "copas"
+    },
+    {
+      "rango": 1,
+      "palo": "copas"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 4,
+      "palo": "bastos"
+    },
+    {
+      "rango": 6,
+      "palo": "bastos"
+    },
+    {
+      "rango": 7,
+      "palo": "copas"
+    }
+  ],
+  "respuesta": 0,
+  "captura": [
+    1,
+    2,
+    4
+  ],
+  "ecuacion": "4 + 5 + 5 + 1 = 15",
+  "trampas": [
+    "Con el 6 de bastos solo te llevas 2 cartas."
+  ],
+  "pregunta": [
+    "¿Qué jugada se lleva",
+    "MÁS CARTAS?"
+  ],
+  "logro": "¡4 CARTAS!",
+  "solucion": "Juega el 4 de bastos",
+  "numero": 18,
+  "tema": {
+    "id": "granate",
+    "fondo1": "#4a1020",
+    "fondo2": "#240710",
+    "fieltro": "#7a1f33",
+    "acento": "#ffd166",
+    "texto": "#fff4ec"
+  },
+  "semilla": 769508,
+  "meta": {
+    "titulo": "¿Qué jugada se lleva más cartas? Reto de Escoba #18",
+    "descripcion": "En la escoba, llevarse más cartas también cuenta. ¿Qué carta de tu mano se lleva más?\n\nSolución: el 4 de bastos (4 + 5 + 5 + 1 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#juegosdecartas",
+      "#acertijo"
+    ]
+  },
+  "corto": true,
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_018c_hook.wav",
+      "frames": 57,
+      "texto": "¿Qué jugada se lleva más cartas?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_018c_cuenta.wav",
+      "frames": 28,
+      "texto": "Tres segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_018c_solucion.wav",
+      "frames": 45,
+      "texto": "Juega el cuatro de bastos."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_018c_ecuacion.wav",
+      "frames": 71,
+      "texto": "cuatro más cinco más cinco más uno: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_018c_logro.wav",
+      "frames": 29,
+      "texto": "¡Cuatro cartas!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_018c_trampa.wav",
+      "frames": 89,
+      "texto": "Ojo: con el seis de bastos solo te llevas dos cartas."
+    },
+    "cta": {
+      "archivo": "voz/reto_018c_cta.wav",
+      "frames": 49,
+      "texto": "¿Cuántos segundos tardaste?"
+    }
+  }
+}

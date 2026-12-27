@@ -1,0 +1,71 @@
+{
+  "tipo": "siete",
+  "mesa": [
+    {
+      "rango": 3,
+      "palo": "espadas"
+    },
+    {
+      "rango": 7,
+      "palo": "oros"
+    },
+    {
+      "rango": 3,
+      "palo": "bastos"
+    },
+    {
+      "rango": 7,
+      "palo": "espadas"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 11,
+      "palo": "espadas"
+    },
+    {
+      "rango": 1,
+      "palo": "espadas"
+    },
+    {
+      "rango": 6,
+      "palo": "espadas"
+    }
+  ],
+  "respuesta": 1,
+  "captura": [
+    1,
+    3
+  ],
+  "ecuacion": "1 + 7 + 7 = 15",
+  "trampas": [
+    "Con el caballo de espadas te llevas 2 cartas, pero no el 7 de oros.",
+    "Con el 6 de espadas no te llevas nada."
+  ],
+  "pregunta": [
+    "¿Cómo te llevas",
+    "el 7 de OROS?"
+  ],
+  "logro": "¡7 DE OROS!",
+  "solucion": "Juega el as de espadas",
+  "numero": 26,
+  "tema": {
+    "id": "granate",
+    "fondo1": "#4a1020",
+    "fondo2": "#240710",
+    "fieltro": "#7a1f33",
+    "acento": "#ffd166",
+    "texto": "#fff4ec"
+  },
+  "semilla": 197892,
+  "meta": {
+    "titulo": "¿Cómo te llevas el 7 de oros? Reto de Escoba #26",
+    "descripcion": "El 7 de oros vale un punto entero. Solo hay una jugada que te lo lleva: ¿cuál es?\n\nSolución: el as de espadas (1 + 7 + 7 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#sietedeoros",
+      "#barajaespañola",
+      "#juegosdecartas"
+    ]
+  }
+}

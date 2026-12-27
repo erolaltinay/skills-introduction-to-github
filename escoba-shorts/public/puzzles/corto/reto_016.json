@@ -1,0 +1,110 @@
+{
+  "tipo": "escoba",
+  "mesa": [
+    {
+      "rango": 1,
+      "palo": "bastos"
+    },
+    {
+      "rango": 3,
+      "palo": "espadas"
+    },
+    {
+      "rango": 1,
+      "palo": "espadas"
+    },
+    {
+      "rango": 4,
+      "palo": "oros"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 5,
+      "palo": "bastos"
+    },
+    {
+      "rango": 10,
+      "palo": "oros"
+    },
+    {
+      "rango": 6,
+      "palo": "bastos"
+    }
+  ],
+  "respuesta": 2,
+  "captura": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ecuacion": "6 + 1 + 3 + 1 + 4 = 15",
+  "trampas": [
+    "Con la sota de oros solo te llevas 2 cartas."
+  ],
+  "pregunta": [
+    "¿Con qué carta",
+    "haces ESCOBA?"
+  ],
+  "logro": "¡ESCOBA!",
+  "solucion": "Juega el 6 de bastos",
+  "numero": 16,
+  "tema": {
+    "id": "tierra",
+    "fondo1": "#4a2c12",
+    "fondo2": "#22140a",
+    "fieltro": "#7a4c21",
+    "acento": "#ffb84d",
+    "texto": "#fff6e8"
+  },
+  "semilla": 387240,
+  "meta": {
+    "titulo": "¿Ves la ESCOBA? 🧹 Reto de Escoba #16",
+    "descripcion": "Tienes tres cartas en la mano y solo una limpia la mesa. ¿La encontraste antes de que acabe el tiempo?\n\nSolución: el 6 de bastos (6 + 1 + 3 + 1 + 4 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#cartasespañolas",
+      "#reto"
+    ]
+  },
+  "corto": true,
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_016c_hook.wav",
+      "frames": 49,
+      "texto": "¿Con qué carta haces escoba?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_016c_cuenta.wav",
+      "frames": 28,
+      "texto": "Tres segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_016c_solucion.wav",
+      "frames": 41,
+      "texto": "Juega el seis de bastos."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_016c_ecuacion.wav",
+      "frames": 83,
+      "texto": "seis más uno más tres más uno más cuatro: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_016c_logro.wav",
+      "frames": 21,
+      "texto": "¡Escoba!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_016c_trampa.wav",
+      "frames": 84,
+      "texto": "Ojo: con la sota de oros solo te llevas dos cartas."
+    },
+    "cta": {
+      "archivo": "voz/reto_016c_cta.wav",
+      "frames": 49,
+      "texto": "¿Cuántos segundos tardaste?"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "tipo": "maximo",
+  "mesa": [
+    {
+      "rango": 6,
+      "palo": "oros"
+    },
+    {
+      "rango": 11,
+      "palo": "copas"
+    },
+    {
+      "rango": 3,
+      "palo": "oros"
+    },
+    {
+      "rango": 10,
+      "palo": "espadas"
+    },
+    {
+      "rango": 3,
+      "palo": "espadas"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 3,
+      "palo": "bastos"
+    },
+    {
+      "rango": 10,
+      "palo": "oros"
+    },
+    {
+      "rango": 11,
+      "palo": "bastos"
+    }
+  ],
+  "respuesta": 0,
+  "captura": [
+    0,
+    2,
+    4
+  ],
+  "ecuacion": "3 + 6 + 3 + 3 = 15",
+  "trampas": [
+    "Con el caballo de bastos solo te llevas 2 cartas.",
+    "Con la sota de oros no te llevas nada."
+  ],
+  "pregunta": [
+    "¿Qué jugada se lleva",
+    "MÁS CARTAS?"
+  ],
+  "logro": "¡4 CARTAS!",
+  "solucion": "Juega el 3 de bastos",
+  "numero": 24,
+  "tema": {
+    "id": "tierra",
+    "fondo1": "#4a2c12",
+    "fondo2": "#22140a",
+    "fieltro": "#7a4c21",
+    "acento": "#ffb84d",
+    "texto": "#fff6e8"
+  },
+  "semilla": 125026,
+  "meta": {
+    "titulo": "¿Qué jugada se lleva más cartas? Reto de Escoba #24",
+    "descripcion": "En la escoba, llevarse más cartas también cuenta. ¿Qué carta de tu mano se lleva más?\n\nSolución: el 3 de bastos (3 + 6 + 3 + 3 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#juegosdecartas",
+      "#acertijo"
+    ]
+  }
+}

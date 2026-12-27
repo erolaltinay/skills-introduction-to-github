@@ -1,0 +1,113 @@
+{
+  "tipo": "maximo",
+  "mesa": [
+    {
+      "rango": 10,
+      "palo": "espadas"
+    },
+    {
+      "rango": 12,
+      "palo": "bastos"
+    },
+    {
+      "rango": 3,
+      "palo": "copas"
+    },
+    {
+      "rango": 2,
+      "palo": "bastos"
+    },
+    {
+      "rango": 4,
+      "palo": "espadas"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 6,
+      "palo": "copas"
+    },
+    {
+      "rango": 3,
+      "palo": "espadas"
+    },
+    {
+      "rango": 11,
+      "palo": "espadas"
+    }
+  ],
+  "respuesta": 0,
+  "captura": [
+    2,
+    3,
+    4
+  ],
+  "ecuacion": "6 + 3 + 2 + 4 = 15",
+  "trampas": [
+    "Con el caballo de espadas solo te llevas 2 cartas."
+  ],
+  "pregunta": [
+    "¿Qué jugada se lleva",
+    "MÁS CARTAS?"
+  ],
+  "logro": "¡4 CARTAS!",
+  "solucion": "Juega el 6 de copas",
+  "numero": 27,
+  "tema": {
+    "id": "noche",
+    "fondo1": "#122042",
+    "fondo2": "#070d1f",
+    "fieltro": "#1f3a73",
+    "acento": "#7ee0c3",
+    "texto": "#f2f6ff"
+  },
+  "semilla": 927917,
+  "meta": {
+    "titulo": "¿Qué jugada se lleva más cartas? Reto de Escoba #27",
+    "descripcion": "En la escoba, llevarse más cartas también cuenta. ¿Qué carta de tu mano se lleva más?\n\nSolución: el 6 de copas (6 + 3 + 2 + 4 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#juegosdecartas",
+      "#acertijo"
+    ]
+  },
+  "corto": true,
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_027c_hook.wav",
+      "frames": 57,
+      "texto": "¿Qué jugada se lleva más cartas?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_027c_cuenta.wav",
+      "frames": 28,
+      "texto": "Tres segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_027c_solucion.wav",
+      "frames": 41,
+      "texto": "Juega el seis de copas."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_027c_ecuacion.wav",
+      "frames": 69,
+      "texto": "seis más tres más dos más cuatro: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_027c_logro.wav",
+      "frames": 29,
+      "texto": "¡Cuatro cartas!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_027c_trampa.wav",
+      "frames": 92,
+      "texto": "Ojo: con el caballo de espadas solo te llevas dos cartas."
+    },
+    "cta": {
+      "archivo": "voz/reto_027c_cta.wav",
+      "frames": 49,
+      "texto": "¿Cuántos segundos tardaste?"
+    }
+  }
+}
