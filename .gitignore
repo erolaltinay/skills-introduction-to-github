@@ -35,3 +35,6 @@
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Teslim paketleri (mp4/zip) ve yeniden üretilebilen ses dosyaları
+/teslim/
