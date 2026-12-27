@@ -111,8 +111,8 @@ Un reto nuevo cada día. ¡Suscríbete y entrena tu cabeza!
 | # | PDF'te olan | Bizde durum | Yapılacak |
 |---|---|---|---|
 | 1 | Kanal adı, adres kontrolü, slogan, renkler | ✅ **Bu oturumda yapıldı** | – |
-| 2 | **İki format** (8 sn kart + 25–50 sn anlatımlı). Tek format riskli diye uyarıyor | ❌ Tek format var | Haftada 2–3 adet 40–60 sn **"Lección"** videosu: puan sayma, 7 de oros, ne zaman escoba bırakılır. Ya da **"Partida comentada"**: bir el baştan sona |
-| 3 | Logo, banner, filigran | ✅ Logo ve banner hazır · ⚠️ Filigran yok | Videolarda üst etikete "@RetoDeCartas" eklenecek (sonraki üretimden itibaren) |
+| 2 | **İki format** (8 sn kart + 25–50 sn anlatımlı). Tek format riskli diye uyarıyor | ✅ **Lección** formatı eklendi (6 video, 29–39 sn) | Haftada 2 Lección (Salı, Cuma). İleride "Partida comentada": bir el baştan sona |
+| 3 | Logo, banner, filigran | ✅ Logo ve banner hazır · ✅ Lección'larda "@RETODECARTAS" etiketi var · ⚠️ İlk 30 Reto'da yok | Sonraki Reto üretiminde üst etikete eklenecek |
 | 4 | Kanal açıklaması (kopyala-yapıştır) | ✅ Madde 3 | – |
 | 5 | Başlık kuralları (`#shorts`, emoji, ≤90 karakter) | ⚠️ İlk sürümde `#shorts` yoktu | ✅ 30 videonun paketinde düzeltildi |
 | 6 | Sabit yorum sorusu | ⚠️ Yoktu | ✅ Her `aciklama.txt` dosyasına eklendi |
@@ -128,4 +128,4 @@ Un reto nuevo cada día. ¡Suscríbete y entrena tu cabeza!
 | 16 | Uzun video planı | ❌ | 3. ay: "Cómo jugar a la escoba" (8–10 dk) ve strateji videosu |
 | 17 | Kurulum paketi (başka bilgisayarda tek komut) | ⚠️ GitHub'da kod ve README var, Windows için tek tık kurulum yok | İstersen `kur.bat` hazırlanır |
 
-**En önemli 3 eksik:** (2) ikinci format, (11) İspanyolca kontrolü, (3) filigran.
+**Kalan en önemli eksikler:** (11) İspanyolca kontrolü, (3) Reto'larda filigran, (14) haftalık otomatik üretim.

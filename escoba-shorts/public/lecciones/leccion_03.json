@@ -1,0 +1,206 @@
+{
+  "numero": 3,
+  "semilla": 303,
+  "escenas": [
+    {
+      "texto": "La carta más **valiosa**",
+      "voz": "En la escoba hay una carta que puede darte hasta cuatro puntos de una vez: el siete de oros.",
+      "visual": {
+        "tipo": "cartas",
+        "cartas": [
+          {
+            "rango": 7,
+            "palo": "oros"
+          }
+        ],
+        "marcar": [
+          0
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_03_s0_0.wav",
+          "inicio": 20,
+          "frames": 142,
+          "texto": "En la escoba hay una carta que puede darte hasta cuatro puntos de una vez: el siete de oros."
+        }
+      ],
+      "inicio": 0,
+      "dur": 178
+    },
+    {
+      "texto": "Cuenta para **todo**",
+      "voz": [
+        "Cuenta para casi todo.",
+        "Suma para las cartas,",
+        "para los oros,",
+        "para los sietes,",
+        "y además vale un punto por sí sola."
+      ],
+      "visual": {
+        "tipo": "lista",
+        "items": [
+          "Más cartas",
+          "Más oros",
+          "Más sietes",
+          "El 7 de oros"
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_03_s1_0.wav",
+          "inicio": 10,
+          "frames": 43,
+          "texto": "Cuenta para casi todo."
+        },
+        {
+          "archivo": "voz/leccion_03_s1_1.wav",
+          "inicio": 61,
+          "frames": 39,
+          "texto": "Suma para las cartas,"
+        },
+        {
+          "archivo": "voz/leccion_03_s1_2.wav",
+          "inicio": 108,
+          "frames": 27,
+          "texto": "para los oros,"
+        },
+        {
+          "archivo": "voz/leccion_03_s1_3.wav",
+          "inicio": 143,
+          "frames": 29,
+          "texto": "para los sietes,"
+        },
+        {
+          "archivo": "voz/leccion_03_s1_4.wav",
+          "inicio": 180,
+          "frames": 67,
+          "texto": "y además vale un punto por sí sola."
+        }
+      ],
+      "inicio": 178,
+      "dur": 263
+    },
+    {
+      "texto": "Cómo **llevártelo**",
+      "voz": [
+        "Para llevártelo, el resto tiene que sumar ocho.",
+        "Por ejemplo: un dos en la mesa y un seis en tu mano."
+      ],
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 7,
+            "palo": "oros"
+          },
+          {
+            "rango": 2,
+            "palo": "bastos"
+          }
+        ],
+        "falta": {
+          "rango": 6,
+          "palo": "copas"
+        }
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_03_s2_0.wav",
+          "inicio": 10,
+          "frames": 78,
+          "texto": "Para llevártelo, el resto tiene que sumar ocho."
+        },
+        {
+          "archivo": "voz/leccion_03_s2_1.wav",
+          "inicio": 96,
+          "frames": 87,
+          "texto": "Por ejemplo: un dos en la mesa y un seis en tu mano."
+        }
+      ],
+      "inicio": 441,
+      "dur": 199
+    },
+    {
+      "texto": "No lo dejes **solo**",
+      "voz": [
+        "Y si lo tienes en la mano, no lo sueltes en una mesa vacía.",
+        "Con una sota, tu rival se lleva el siete de oros y encima hace escoba."
+      ],
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 7,
+            "palo": "oros"
+          }
+        ],
+        "falta": {
+          "rango": 10,
+          "palo": "copas"
+        },
+        "escoba": true
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_03_s3_0.wav",
+          "inicio": 10,
+          "frames": 100,
+          "texto": "Y si lo tienes en la mano, no lo sueltes en una mesa vacía."
+        },
+        {
+          "archivo": "voz/leccion_03_s3_1.wav",
+          "inicio": 118,
+          "frames": 114,
+          "texto": "Con una sota, tu rival se lleva el siete de oros y encima hace escoba."
+        }
+      ],
+      "inicio": 640,
+      "dur": 248
+    },
+    {
+      "texto": "¿Lo **cambiarías**?",
+      "voz": "¿Tú cambiarías una escoba por el siete de oros? Te leo en los comentarios.",
+      "visual": {
+        "tipo": "abanico",
+        "cartas": [
+          {
+            "rango": 7,
+            "palo": "copas"
+          },
+          {
+            "rango": 5,
+            "palo": "oros"
+          },
+          {
+            "rango": 3,
+            "palo": "espadas"
+          }
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_03_s4_0.wav",
+          "inicio": 10,
+          "frames": 115,
+          "texto": "¿Tú cambiarías una escoba por el siete de oros? Te leo en los comentarios."
+        }
+      ],
+      "inicio": 888,
+      "dur": 175
+    }
+  ],
+  "meta": {
+    "titulo": "El 7 de oros puede valer 4 puntos 🪙 #shorts",
+    "descripcion": "El siete de oros cuenta para las cartas, los oros, los sietes y además vale un punto propio. Así se caza y así se protege.",
+    "pregunta": "¿Cambiarías una escoba por el 7 de oros? 👇",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#barajaespañola",
+      "#juegosdecartas",
+      "#sietedeoros"
+    ]
+  },
+  "total": 1063
+}

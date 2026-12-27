@@ -1,0 +1,175 @@
+{
+  "numero": 4,
+  "semilla": 404,
+  "escenas": [
+    {
+      "texto": "Guarda las **sotas**",
+      "voz": "¿Tienes una sota en la mano? No la tires sin pensar.",
+      "visual": {
+        "tipo": "cartas",
+        "cartas": [
+          {
+            "rango": 10,
+            "palo": "oros"
+          },
+          {
+            "rango": 10,
+            "palo": "copas"
+          }
+        ],
+        "marcar": [
+          0,
+          1
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_04_s0_0.wav",
+          "inicio": 20,
+          "frames": 84,
+          "texto": "¿Tienes una sota en la mano? No la tires sin pensar."
+        }
+      ],
+      "inicio": 0,
+      "dur": 120
+    },
+    {
+      "texto": "**8 + 7** = 15",
+      "voz": [
+        "La sota vale ocho, y ocho más siete son quince.",
+        "Cualquier siete que quede solo en la mesa es tuyo."
+      ],
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 7,
+            "palo": "copas"
+          }
+        ],
+        "falta": {
+          "rango": 10,
+          "palo": "espadas"
+        },
+        "escoba": true
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_04_s1_0.wav",
+          "inicio": 10,
+          "frames": 83,
+          "texto": "La sota vale ocho, y ocho más siete son quince."
+        },
+        {
+          "archivo": "voz/leccion_04_s1_1.wav",
+          "inicio": 101,
+          "frames": 80,
+          "texto": "Cualquier siete que quede solo en la mesa es tuyo."
+        }
+      ],
+      "inicio": 120,
+      "dur": 197
+    },
+    {
+      "texto": "Los sietes dan **puntos**",
+      "voz": "Y los sietes importan: hay un punto para quien tenga más, y uno de ellos es el siete de oros.",
+      "visual": {
+        "tipo": "cartas",
+        "cartas": [
+          {
+            "rango": 7,
+            "palo": "oros"
+          },
+          {
+            "rango": 7,
+            "palo": "copas"
+          },
+          {
+            "rango": 7,
+            "palo": "espadas"
+          },
+          {
+            "rango": 7,
+            "palo": "bastos"
+          }
+        ],
+        "marcar": [
+          0
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_04_s2_0.wav",
+          "inicio": 10,
+          "frames": 153,
+          "texto": "Y los sietes importan: hay un punto para quien tenga más, y uno de ellos es el siete de oros."
+        }
+      ],
+      "inicio": 317,
+      "dur": 179
+    },
+    {
+      "texto": "Cuenta las **sotas**",
+      "voz": "Hay cuatro sotas en la baraja. Si ya han salido tres, la última vale oro: no la gastes en una jugada pequeña.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "4",
+        "sub": "sotas en la baraja"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_04_s3_0.wav",
+          "inicio": 10,
+          "frames": 187,
+          "texto": "Hay cuatro sotas en la baraja. Si ya han salido tres, la última vale oro: no la gastes en una jugada pequeña."
+        }
+      ],
+      "inicio": 496,
+      "dur": 213
+    },
+    {
+      "texto": "¿Sota o **escoba**?",
+      "voz": "¿Qué prefieres: guardar la sota o hacer una escoba ahora? Dímelo abajo.",
+      "visual": {
+        "tipo": "abanico",
+        "cartas": [
+          {
+            "rango": 7,
+            "palo": "copas"
+          },
+          {
+            "rango": 5,
+            "palo": "oros"
+          },
+          {
+            "rango": 3,
+            "palo": "espadas"
+          }
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_04_s4_0.wav",
+          "inicio": 10,
+          "frames": 114,
+          "texto": "¿Qué prefieres: guardar la sota o hacer una escoba ahora? Dímelo abajo."
+        }
+      ],
+      "inicio": 709,
+      "dur": 174
+    }
+  ],
+  "meta": {
+    "titulo": "Guarda las sotas: así se cazan los sietes 🃏 #shorts",
+    "descripcion": "La sota vale 8 y 8 + 7 = 15: con una sota, cualquier siete que quede solo en la mesa es tuyo. Por eso conviene contar las sotas que han salido.",
+    "pregunta": "¿Guardas la sota o haces escoba? 👇",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#barajaespañola",
+      "#juegosdecartas",
+      "#estrategia"
+    ]
+  },
+  "total": 883
+}

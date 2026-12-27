@@ -1,0 +1,188 @@
+{
+  "numero": 2,
+  "semilla": 202,
+  "escenas": [
+    {
+      "texto": "Cómo **no regalar** escobas",
+      "voz": "Hay un truco muy sencillo para no regalarle nunca una escoba a tu rival.",
+      "visual": {
+        "tipo": "abanico",
+        "cartas": [
+          {
+            "rango": 7,
+            "palo": "copas"
+          },
+          {
+            "rango": 5,
+            "palo": "oros"
+          },
+          {
+            "rango": 3,
+            "palo": "espadas"
+          }
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_02_s0_0.wav",
+          "inicio": 20,
+          "frames": 116,
+          "texto": "Hay un truco muy sencillo para no regalarle nunca una escoba a tu rival."
+        }
+      ],
+      "inicio": 0,
+      "dur": 152
+    },
+    {
+      "texto": "Suma lo que **queda**",
+      "voz": "Después de jugar, suma lo que queda en la mesa. Aquí quedan un tres y un cuatro: siete.",
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 3,
+            "palo": "copas"
+          },
+          {
+            "rango": 4,
+            "palo": "bastos"
+          }
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_02_s1_0.wav",
+          "inicio": 10,
+          "frames": 135,
+          "texto": "Después de jugar, suma lo que queda en la mesa. Aquí quedan un tres y un cuatro: siete."
+        }
+      ],
+      "inicio": 152,
+      "dur": 161
+    },
+    {
+      "texto": "Le falta **un 8**",
+      "voz": [
+        "A tu rival le basta una carta que valga ocho.",
+        "Una sota, y se lo lleva todo. Escoba."
+      ],
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 3,
+            "palo": "copas"
+          },
+          {
+            "rango": 4,
+            "palo": "bastos"
+          }
+        ],
+        "falta": {
+          "rango": 10,
+          "palo": "espadas"
+        },
+        "escoba": true
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_02_s2_0.wav",
+          "inicio": 10,
+          "frames": 78,
+          "texto": "A tu rival le basta una carta que valga ocho."
+        },
+        {
+          "archivo": "voz/leccion_02_s2_1.wav",
+          "inicio": 96,
+          "frames": 64,
+          "texto": "Una sota, y se lo lleva todo. Escoba."
+        }
+      ],
+      "inicio": 313,
+      "dur": 176
+    },
+    {
+      "texto": "Peligro: de **5 a 14**",
+      "voz": "Las cartas valen de uno a diez. Si la mesa suma entre cinco y catorce, siempre hay una carta que completa el quince.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "5 – 14",
+        "sub": "mesa peligrosa",
+        "color": "rojo"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_02_s3_0.wav",
+          "inicio": 10,
+          "frames": 189,
+          "texto": "Las cartas valen de uno a diez. Si la mesa suma entre cinco y catorce, siempre hay una carta que completa el quince."
+        }
+      ],
+      "inicio": 489,
+      "dur": 215
+    },
+    {
+      "texto": "Mesa **segura**",
+      "voz": "En cambio, si dejas cuatro o menos, o quince o más, ninguna carta puede limpiar la mesa.",
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 12,
+            "palo": "copas"
+          },
+          {
+            "rango": 6,
+            "palo": "oros"
+          }
+        ],
+        "etiqueta": {
+          "texto": "SEGURA",
+          "color": "verde"
+        }
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_02_s4_0.wav",
+          "inicio": 10,
+          "frames": 142,
+          "texto": "En cambio, si dejas cuatro o menos, o quince o más, ninguna carta puede limpiar la mesa."
+        }
+      ],
+      "inicio": 704,
+      "dur": 168
+    },
+    {
+      "texto": "¿La **conocías**?",
+      "voz": "¿Conocías esta regla? Pruébala en tu próxima partida y cuéntame.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "≤4 · ≥15",
+        "sub": "así no hay escoba"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_02_s5_0.wav",
+          "inicio": 10,
+          "frames": 111,
+          "texto": "¿Conocías esta regla? Pruébala en tu próxima partida y cuéntame."
+        }
+      ],
+      "inicio": 872,
+      "dur": 171
+    }
+  ],
+  "meta": {
+    "titulo": "La regla del 5 al 14: nunca regales una escoba 🧹 #shorts",
+    "descripcion": "Antes de soltar tu carta, suma lo que queda en la mesa. Si suma entre 5 y 14, tu rival puede hacer escoba. Si deja 4 o menos, o 15 o más, no hay escoba posible.",
+    "pregunta": "¿Conocías esta regla? 👇",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#barajaespañola",
+      "#juegosdecartas",
+      "#estrategia"
+    ]
+  },
+  "total": 1043
+}

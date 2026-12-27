@@ -1,0 +1,187 @@
+{
+  "numero": 5,
+  "semilla": 505,
+  "escenas": [
+    {
+      "texto": "Escoba **sin jugar**",
+      "voz": "¿Sabías que se puede hacer escoba antes de jugar una sola carta?",
+      "visual": {
+        "tipo": "abanico",
+        "cartas": [
+          {
+            "rango": 7,
+            "palo": "copas"
+          },
+          {
+            "rango": 5,
+            "palo": "oros"
+          },
+          {
+            "rango": 3,
+            "palo": "espadas"
+          }
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_05_s0_0.wav",
+          "inicio": 20,
+          "frames": 105,
+          "texto": "¿Sabías que se puede hacer escoba antes de jugar una sola carta?"
+        }
+      ],
+      "inicio": 0,
+      "dur": 141
+    },
+    {
+      "texto": "Las **4 cartas** del reparto",
+      "voz": [
+        "Al repartir se ponen cuatro cartas en la mesa.",
+        "Si suman quince, como aquí, el que reparte se las lleva y cuenta escoba."
+      ],
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 1,
+            "palo": "oros"
+          },
+          {
+            "rango": 3,
+            "palo": "copas"
+          },
+          {
+            "rango": 5,
+            "palo": "espadas"
+          },
+          {
+            "rango": 6,
+            "palo": "bastos"
+          }
+        ],
+        "etiqueta": {
+          "texto": "¡ESCOBA!",
+          "color": "oro"
+        }
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_05_s1_0.wav",
+          "inicio": 10,
+          "frames": 81,
+          "texto": "Al repartir se ponen cuatro cartas en la mesa."
+        },
+        {
+          "archivo": "voz/leccion_05_s1_1.wav",
+          "inicio": 99,
+          "frames": 114,
+          "texto": "Si suman quince, como aquí, el que reparte se las lleva y cuenta escoba."
+        }
+      ],
+      "inicio": 141,
+      "dur": 229
+    },
+    {
+      "texto": "Si suman **30**",
+      "voz": "Y si suman treinta, en la regla más común, son dos escobas de golpe.",
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 12,
+            "palo": "oros"
+          },
+          {
+            "rango": 5,
+            "palo": "copas"
+          },
+          {
+            "rango": 11,
+            "palo": "espadas"
+          },
+          {
+            "rango": 6,
+            "palo": "bastos"
+          }
+        ],
+        "etiqueta": {
+          "texto": "¡DOS ESCOBAS!",
+          "color": "oro"
+        }
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_05_s2_0.wav",
+          "inicio": 10,
+          "frames": 116,
+          "texto": "Y si suman treinta, en la regla más común, son dos escobas de golpe."
+        }
+      ],
+      "inicio": 370,
+      "dur": 142
+    },
+    {
+      "texto": "¿Cada **cuánto** pasa?",
+      "voz": "No te ilusiones: las cuatro cartas suman quince solo en unos tres de cada cien repartos.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "3 %",
+        "sub": "de los repartos suman 15"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_05_s3_0.wav",
+          "inicio": 10,
+          "frames": 149,
+          "texto": "No te ilusiones: las cuatro cartas suman quince solo en unos tres de cada cien repartos."
+        }
+      ],
+      "inicio": 512,
+      "dur": 175
+    },
+    {
+      "texto": "¿Te ha **pasado**?",
+      "voz": "¿Alguna vez te ha tocado una escoba de reparto? Cuéntamelo en los comentarios.",
+      "visual": {
+        "tipo": "abanico",
+        "cartas": [
+          {
+            "rango": 7,
+            "palo": "copas"
+          },
+          {
+            "rango": 5,
+            "palo": "oros"
+          },
+          {
+            "rango": 3,
+            "palo": "espadas"
+          }
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_05_s4_0.wav",
+          "inicio": 10,
+          "frames": 123,
+          "texto": "¿Alguna vez te ha tocado una escoba de reparto? Cuéntamelo en los comentarios."
+        }
+      ],
+      "inicio": 687,
+      "dur": 183
+    }
+  ],
+  "meta": {
+    "titulo": "Escoba sin jugar una carta: la escoba de reparto 🧹 #shorts",
+    "descripcion": "Si las cuatro cartas que se ponen en la mesa al repartir suman 15, el que reparte hace escoba. Pasa en unos 3 de cada 100 repartos (3.120 de 91.390 combinaciones).",
+    "pregunta": "¿Te ha tocado alguna vez? 👇",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#barajaespañola",
+      "#juegosdecartas",
+      "#reglas"
+    ]
+  },
+  "total": 870
+}

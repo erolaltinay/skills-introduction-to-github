@@ -1,0 +1,175 @@
+{
+  "numero": 1,
+  "semilla": 101,
+  "escenas": [
+    {
+      "texto": "¿Cómo se gana a la **Escoba**?",
+      "voz": "¿Sabes cómo se cuentan los puntos en la escoba? Son solo cinco, y casi nadie se acuerda de todos.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "5",
+        "sub": "puntos por ronda"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_01_s0_0.wav",
+          "inicio": 20,
+          "frames": 164,
+          "texto": "¿Sabes cómo se cuentan los puntos en la escoba? Son solo cinco, y casi nadie se acuerda de todos."
+        }
+      ],
+      "inicio": 0,
+      "dur": 200
+    },
+    {
+      "texto": "Los **5 puntos**",
+      "voz": [
+        "Al final de cada ronda, se suma un punto por cada una de estas cosas.",
+        "Uno: cada escoba que hayas hecho.",
+        "Dos: tener más cartas.",
+        "Tres: tener más oros.",
+        "Cuatro: llevarte el siete de oros.",
+        "Y cinco: tener más sietes."
+      ],
+      "visual": {
+        "tipo": "lista",
+        "items": [
+          "Cada escoba",
+          "Más cartas",
+          "Más oros",
+          "El 7 de oros",
+          "Más sietes"
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_01_s1_0.wav",
+          "inicio": 10,
+          "frames": 114,
+          "texto": "Al final de cada ronda, se suma un punto por cada una de estas cosas."
+        },
+        {
+          "archivo": "voz/leccion_01_s1_1.wav",
+          "inicio": 132,
+          "frames": 56,
+          "texto": "Uno: cada escoba que hayas hecho."
+        },
+        {
+          "archivo": "voz/leccion_01_s1_2.wav",
+          "inicio": 196,
+          "frames": 45,
+          "texto": "Dos: tener más cartas."
+        },
+        {
+          "archivo": "voz/leccion_01_s1_3.wav",
+          "inicio": 249,
+          "frames": 44,
+          "texto": "Tres: tener más oros."
+        },
+        {
+          "archivo": "voz/leccion_01_s1_4.wav",
+          "inicio": 301,
+          "frames": 56,
+          "texto": "Cuatro: llevarte el siete de oros."
+        },
+        {
+          "archivo": "voz/leccion_01_s1_5.wav",
+          "inicio": 365,
+          "frames": 50,
+          "texto": "Y cinco: tener más sietes."
+        }
+      ],
+      "inicio": 200,
+      "dur": 431
+    },
+    {
+      "texto": "Una carta, **varios puntos**",
+      "voz": "Fíjate en el siete de oros: cuenta como carta, como oro y como siete, y además vale un punto por sí solo.",
+      "visual": {
+        "tipo": "cartas",
+        "cartas": [
+          {
+            "rango": 7,
+            "palo": "oros"
+          }
+        ],
+        "marcar": [
+          0
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_01_s2_0.wav",
+          "inicio": 10,
+          "frames": 176,
+          "texto": "Fíjate en el siete de oros: cuenta como carta, como oro y como siete, y además vale un punto por sí solo."
+        }
+      ],
+      "inicio": 631,
+      "dur": 202
+    },
+    {
+      "texto": "¿A cuántos **puntos**?",
+      "voz": "La partida suele jugarse a quince o a veintiún puntos. Decídelo antes de empezar.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "15 · 21",
+        "sub": "puntos para ganar"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_01_s3_0.wav",
+          "inicio": 10,
+          "frames": 142,
+          "texto": "La partida suele jugarse a quince o a veintiún puntos. Decídelo antes de empezar."
+        }
+      ],
+      "inicio": 833,
+      "dur": 168
+    },
+    {
+      "texto": "¿Cuál se te **olvidaba**?",
+      "voz": "¿Cuál de los cinco se te olvidaba? Dímelo en los comentarios.",
+      "visual": {
+        "tipo": "abanico",
+        "cartas": [
+          {
+            "rango": 7,
+            "palo": "copas"
+          },
+          {
+            "rango": 5,
+            "palo": "oros"
+          },
+          {
+            "rango": 3,
+            "palo": "espadas"
+          }
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_01_s4_0.wav",
+          "inicio": 10,
+          "frames": 93,
+          "texto": "¿Cuál de los cinco se te olvidaba? Dímelo en los comentarios."
+        }
+      ],
+      "inicio": 1001,
+      "dur": 153
+    }
+  ],
+  "meta": {
+    "titulo": "Los 5 puntos de la Escoba que casi nadie recuerda 🧹 #shorts",
+    "descripcion": "¿Sabes contar los puntos en la Escoba del 15? Escobas, cartas, oros, el siete de oros y los sietes: así se puntúa cada ronda.",
+    "pregunta": "¿Cuál de los cinco se te olvidaba? 👇",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#barajaespañola",
+      "#juegosdecartas",
+      "#reglas"
+    ]
+  },
+  "total": 1154
+}

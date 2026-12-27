@@ -1,0 +1,183 @@
+{
+  "numero": 6,
+  "semilla": 606,
+  "escenas": [
+    {
+      "texto": "Las cartas que **sobran**",
+      "voz": "Cuando se acaba la última mano, casi siempre quedan cartas en la mesa. ¿De quién son?",
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 2,
+            "palo": "oros"
+          },
+          {
+            "rango": 5,
+            "palo": "copas"
+          },
+          {
+            "rango": 11,
+            "palo": "bastos"
+          }
+        ],
+        "suma": false
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_06_s0_0.wav",
+          "inicio": 20,
+          "frames": 142,
+          "texto": "Cuando se acaba la última mano, casi siempre quedan cartas en la mesa. ¿De quién son?"
+        }
+      ],
+      "inicio": 0,
+      "dur": 178
+    },
+    {
+      "texto": "Para el **último** que se llevó",
+      "voz": [
+        "Son para el último jugador que se llevó cartas.",
+        "Pero ojo: eso no cuenta como escoba."
+      ],
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 2,
+            "palo": "oros"
+          },
+          {
+            "rango": 5,
+            "palo": "copas"
+          },
+          {
+            "rango": 11,
+            "palo": "bastos"
+          }
+        ],
+        "suma": false,
+        "etiqueta": {
+          "texto": "NO ES ESCOBA",
+          "color": "rojo"
+        }
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_06_s1_0.wav",
+          "inicio": 10,
+          "frames": 80,
+          "texto": "Son para el último jugador que se llevó cartas."
+        },
+        {
+          "archivo": "voz/leccion_06_s1_1.wav",
+          "inicio": 98,
+          "frames": 62,
+          "texto": "Pero ojo: eso no cuenta como escoba."
+        }
+      ],
+      "inicio": 178,
+      "dur": 176
+    },
+    {
+      "texto": "Pueden decidir la **ronda**",
+      "voz": "Esas cartas suman para las cartas, los oros y los sietes. A veces deciden la ronda entera.",
+      "visual": {
+        "tipo": "lista",
+        "items": [
+          "Más cartas",
+          "Más oros",
+          "Más sietes"
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_06_s2_0.wav",
+          "inicio": 10,
+          "frames": 156,
+          "texto": "Esas cartas suman para las cartas, los oros y los sietes. A veces deciden la ronda entera."
+        }
+      ],
+      "inicio": 354,
+      "dur": 182
+    },
+    {
+      "texto": "Guarda una **jugada**",
+      "voz": "Truco: en la última mano, si puedes, guarda para el final una carta que se lleve algo. Así lo que sobra es tuyo.",
+      "visual": {
+        "tipo": "cartas",
+        "cartas": [
+          {
+            "rango": 4,
+            "palo": "espadas"
+          },
+          {
+            "rango": 11,
+            "palo": "oros"
+          },
+          {
+            "rango": 1,
+            "palo": "copas"
+          }
+        ],
+        "marcar": [
+          1
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_06_s3_0.wav",
+          "inicio": 10,
+          "frames": 187,
+          "texto": "Truco: en la última mano, si puedes, guarda para el final una carta que se lleve algo. Así lo que sobra es tuyo."
+        }
+      ],
+      "inicio": 536,
+      "dur": 213
+    },
+    {
+      "texto": "¿Lo **sabías**?",
+      "voz": "¿Sabías que no cuenta como escoba? Escríbelo en los comentarios.",
+      "visual": {
+        "tipo": "abanico",
+        "cartas": [
+          {
+            "rango": 7,
+            "palo": "copas"
+          },
+          {
+            "rango": 5,
+            "palo": "oros"
+          },
+          {
+            "rango": 3,
+            "palo": "espadas"
+          }
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_06_s4_0.wav",
+          "inicio": 10,
+          "frames": 106,
+          "texto": "¿Sabías que no cuenta como escoba? Escríbelo en los comentarios."
+        }
+      ],
+      "inicio": 749,
+      "dur": 166
+    }
+  ],
+  "meta": {
+    "titulo": "¿De quién son las cartas que sobran al final? 🧹 #shorts",
+    "descripcion": "Al terminar la última mano, las cartas que quedan en la mesa son para el último jugador que se llevó cartas, pero no cuentan como escoba.",
+    "pregunta": "¿Lo sabías? 👇",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#barajaespañola",
+      "#juegosdecartas",
+      "#reglas"
+    ]
+  },
+  "total": 915
+}

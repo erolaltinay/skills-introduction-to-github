@@ -37,3 +37,19 @@ python voz.py public/puzzles/reto_004.json --corto          # public/puzzles/cor
 npx remotion render Reto out/corto_004.mp4 --props=public/puzzles/corto/reto_004.json
 ```
 3 sn geri sayım, tek tuzak cümlesi, kısa kapanış.
+
+## Lección videoları (2. format, 30–40 sn)
+
+Kural ve strateji anlatan, sahne sahne seslendirilmiş videolar. Krem zemin ve
+altyazıyla Reto'lardan görsel olarak ayrışır. YouTube'un "şablondan seri üretim"
+riskine karşı kanalın ikinci formatı budur.
+
+1. İçeriği yaz: `public/lecciones/leccion_NN.json`. Her sahnede `texto` (ekrandaki
+   başlık, vurgu `**...**` ile), `voz` (seslendirme; tek metin ya da cümle listesi)
+   ve `visual` var. Görsel türleri: `cartas`, `abanico`, `mesa` (masa toplamı, eksik
+   kart `falta`, `escoba`, `etiqueta`), `lista`, `numero`.
+2. Ses, müzik ve zamanlama: `python leccion.py public/lecciones/leccion_NN.json --modelos models`
+3. Render: `npx remotion render Leccion out/leccion_NN.mp4 --props=public/lecciones/leccion_NN.json`
+
+Mevcut dersler: 1) Los 5 puntos · 2) La regla del 5 al 14 · 3) El 7 de oros ·
+4) Las sotas cazan sietes · 5) La escoba de reparto · 6) Las cartas que sobran.
