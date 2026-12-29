@@ -1,0 +1,282 @@
+{
+  "numero": 9,
+  "semilla": 909,
+  "escenas": [
+    {
+      "texto": "¿Y si **no puedes** llevarte nada?",
+      "voz": "A veces ninguna de tus cartas suma quince. ¿Cuál tiras?",
+      "visual": {
+        "tipo": "abanico",
+        "cartas": [
+          {
+            "rango": 7,
+            "palo": "espadas"
+          },
+          {
+            "rango": 2,
+            "palo": "copas"
+          },
+          {
+            "rango": 12,
+            "palo": "bastos"
+          }
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_09_s0_0.wav",
+          "inicio": 20,
+          "frames": 90,
+          "texto": "A veces ninguna de tus cartas suma quince. ¿Cuál tiras?"
+        }
+      ],
+      "inicio": 0,
+      "dur": 126
+    },
+    {
+      "texto": "Mesa: **6 y 3**",
+      "voz": [
+        "En la mesa hay un seis y un tres.",
+        "Ni el siete, ni el dos, ni el rey suman quince."
+      ],
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 6,
+            "palo": "bastos"
+          },
+          {
+            "rango": 3,
+            "palo": "copas"
+          }
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_09_s1_0.wav",
+          "inicio": 10,
+          "frames": 59,
+          "texto": "En la mesa hay un seis y un tres."
+        },
+        {
+          "archivo": "voz/leccion_09_s1_1.wav",
+          "inicio": 77,
+          "frames": 78,
+          "texto": "Ni el siete, ni el dos, ni el rey suman quince."
+        }
+      ],
+      "inicio": 126,
+      "dur": 171
+    },
+    {
+      "texto": "El 2: **peligro**",
+      "voz": [
+        "Si tiras el dos, la mesa suma once.",
+        "Con un cuatro, tu rival hace escoba."
+      ],
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 6,
+            "palo": "bastos"
+          },
+          {
+            "rango": 3,
+            "palo": "copas"
+          },
+          {
+            "rango": 2,
+            "palo": "copas"
+          }
+        ],
+        "etiqueta": {
+          "texto": "PELIGRO",
+          "color": "rojo"
+        }
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_09_s2_0.wav",
+          "inicio": 10,
+          "frames": 65,
+          "texto": "Si tiras el dos, la mesa suma once."
+        },
+        {
+          "archivo": "voz/leccion_09_s2_1.wav",
+          "inicio": 83,
+          "frames": 61,
+          "texto": "Con un cuatro, tu rival hace escoba."
+        }
+      ],
+      "inicio": 297,
+      "dur": 160
+    },
+    {
+      "texto": "El 7: **regalo**",
+      "voz": [
+        "Si tiras el siete, no hay escoba.",
+        "Pero le dejas un siete a tu rival, y los sietes dan un punto."
+      ],
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 6,
+            "palo": "bastos"
+          },
+          {
+            "rango": 3,
+            "palo": "copas"
+          },
+          {
+            "rango": 7,
+            "palo": "espadas"
+          }
+        ],
+        "etiqueta": {
+          "texto": "REGALO",
+          "color": "oro"
+        }
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_09_s3_0.wav",
+          "inicio": 10,
+          "frames": 57,
+          "texto": "Si tiras el siete, no hay escoba."
+        },
+        {
+          "archivo": "voz/leccion_09_s3_1.wav",
+          "inicio": 75,
+          "frames": 97,
+          "texto": "Pero le dejas un siete a tu rival, y los sietes dan un punto."
+        }
+      ],
+      "inicio": 457,
+      "dur": 188
+    },
+    {
+      "texto": "El rey: **seguro**",
+      "voz": [
+        "Tira el rey. La mesa suma diecinueve.",
+        "No hay escoba posible, y no regalas nada valioso."
+      ],
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 6,
+            "palo": "bastos"
+          },
+          {
+            "rango": 3,
+            "palo": "copas"
+          },
+          {
+            "rango": 12,
+            "palo": "bastos"
+          }
+        ],
+        "etiqueta": {
+          "texto": "SEGURA",
+          "color": "verde"
+        }
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_09_s4_0.wav",
+          "inicio": 10,
+          "frames": 62,
+          "texto": "Tira el rey. La mesa suma diecinueve."
+        },
+        {
+          "archivo": "voz/leccion_09_s4_1.wav",
+          "inicio": 80,
+          "frames": 87,
+          "texto": "No hay escoba posible, y no regalas nada valioso."
+        }
+      ],
+      "inicio": 645,
+      "dur": 183
+    },
+    {
+      "texto": "Tu **regla**",
+      "voz": [
+        "Cuando no puedas llevarte nada:",
+        "deja la mesa en quince o más, o en cuatro o menos.",
+        "No tires sietes.",
+        "Y no tires oros."
+      ],
+      "visual": {
+        "tipo": "lista",
+        "items": [
+          "Mesa en 15+ o en 4-",
+          "Nada de sietes",
+          "Nada de oros"
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_09_s5_0.wav",
+          "inicio": 10,
+          "frames": 55,
+          "texto": "Cuando no puedas llevarte nada:"
+        },
+        {
+          "archivo": "voz/leccion_09_s5_1.wav",
+          "inicio": 73,
+          "frames": 80,
+          "texto": "deja la mesa en quince o más, o en cuatro o menos."
+        },
+        {
+          "archivo": "voz/leccion_09_s5_2.wav",
+          "inicio": 161,
+          "frames": 33,
+          "texto": "No tires sietes."
+        },
+        {
+          "archivo": "voz/leccion_09_s5_3.wav",
+          "inicio": 202,
+          "frames": 34,
+          "texto": "Y no tires oros."
+        }
+      ],
+      "inicio": 828,
+      "dur": 252
+    },
+    {
+      "texto": "¿Tú qué **tirabas**?",
+      "voz": "¿Tú qué carta habrías tirado? Dímelo en los comentarios.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "REY",
+        "sub": "la jugada segura"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_09_s6_0.wav",
+          "inicio": 10,
+          "frames": 88,
+          "texto": "¿Tú qué carta habrías tirado? Dímelo en los comentarios."
+        }
+      ],
+      "inicio": 1080,
+      "dur": 148
+    }
+  ],
+  "meta": {
+    "titulo": "Si no puedes llevarte nada, tira ESTA carta 🧹 #shorts",
+    "descripcion": "Mesa: 6 y 3. En la mano: 7, 2 y rey. Ninguna suma 15. El 2 deja la mesa en 11 (escoba para tu rival), el 7 regala un siete. El rey deja 19: sin escoba y sin regalos.",
+    "pregunta": "¿Tú qué carta habrías tirado? 👇",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#barajaespañola",
+      "#juegosdecartas",
+      "#estrategia"
+    ]
+  },
+  "total": 1228
+}

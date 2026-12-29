@@ -1,0 +1,221 @@
+{
+  "numero": 8,
+  "semilla": 808,
+  "escenas": [
+    {
+      "texto": "Tres números **mágicos**",
+      "voz": "Tres números te dicen cuándo un punto ya es tuyo, sin esperar al recuento.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "21 · 6 · 3",
+        "sub": "puntos asegurados"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_08_s0_0.wav",
+          "inicio": 20,
+          "frames": 123,
+          "texto": "Tres números te dicen cuándo un punto ya es tuyo, sin esperar al recuento."
+        }
+      ],
+      "inicio": 0,
+      "dur": 159
+    },
+    {
+      "texto": "**21** cartas",
+      "voz": "Hay cuarenta cartas. Si ya tienes veintiuna, el punto de más cartas es tuyo.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "21",
+        "sub": "de 40 cartas"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_08_s1_0.wav",
+          "inicio": 10,
+          "frames": 132,
+          "texto": "Hay cuarenta cartas. Si ya tienes veintiuna, el punto de más cartas es tuyo."
+        }
+      ],
+      "inicio": 159,
+      "dur": 158
+    },
+    {
+      "texto": "**6** oros",
+      "voz": [
+        "Hay diez oros.",
+        "Con seis, nadie te puede alcanzar: el punto de oros es tuyo."
+      ],
+      "visual": {
+        "tipo": "cartas",
+        "cartas": [
+          {
+            "rango": 1,
+            "palo": "oros"
+          },
+          {
+            "rango": 3,
+            "palo": "oros"
+          },
+          {
+            "rango": 4,
+            "palo": "oros"
+          },
+          {
+            "rango": 5,
+            "palo": "oros"
+          },
+          {
+            "rango": 6,
+            "palo": "oros"
+          },
+          {
+            "rango": 12,
+            "palo": "oros"
+          }
+        ],
+        "marcar": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_08_s2_0.wav",
+          "inicio": 10,
+          "frames": 31,
+          "texto": "Hay diez oros."
+        },
+        {
+          "archivo": "voz/leccion_08_s2_1.wav",
+          "inicio": 49,
+          "frames": 101,
+          "texto": "Con seis, nadie te puede alcanzar: el punto de oros es tuyo."
+        }
+      ],
+      "inicio": 317,
+      "dur": 166
+    },
+    {
+      "texto": "**3** sietes",
+      "voz": "Y hay cuatro sietes. Con tres en tu montón, el punto de los sietes ya está ganado.",
+      "visual": {
+        "tipo": "cartas",
+        "cartas": [
+          {
+            "rango": 7,
+            "palo": "oros"
+          },
+          {
+            "rango": 7,
+            "palo": "copas"
+          },
+          {
+            "rango": 7,
+            "palo": "espadas"
+          },
+          {
+            "rango": 7,
+            "palo": "bastos"
+          }
+        ],
+        "marcar": [
+          0,
+          1,
+          2
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_08_s3_0.wav",
+          "inicio": 10,
+          "frames": 139,
+          "texto": "Y hay cuatro sietes. Con tres en tu montón, el punto de los sietes ya está ganado."
+        }
+      ],
+      "inicio": 483,
+      "dur": 165
+    },
+    {
+      "texto": "**Apúntatelo**",
+      "voz": [
+        "Resumen:",
+        "veintiuna cartas.",
+        "Seis oros.",
+        "Tres sietes."
+      ],
+      "visual": {
+        "tipo": "lista",
+        "items": [
+          "21 cartas",
+          "6 oros",
+          "3 sietes"
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_08_s4_0.wav",
+          "inicio": 10,
+          "frames": 20,
+          "texto": "Resumen:"
+        },
+        {
+          "archivo": "voz/leccion_08_s4_1.wav",
+          "inicio": 38,
+          "frames": 35,
+          "texto": "veintiuna cartas."
+        },
+        {
+          "archivo": "voz/leccion_08_s4_2.wav",
+          "inicio": 81,
+          "frames": 24,
+          "texto": "Seis oros."
+        },
+        {
+          "archivo": "voz/leccion_08_s4_3.wav",
+          "inicio": 113,
+          "frames": 26,
+          "texto": "Tres sietes."
+        }
+      ],
+      "inicio": 648,
+      "dur": 155
+    },
+    {
+      "texto": "¿Llevas la **cuenta**?",
+      "voz": "Con un punto asegurado, deja de perseguirlo y ve a por los demás. ¿Tú llevas la cuenta mientras juegas?",
+      "visual": {
+        "tipo": "numero",
+        "valor": "21 · 6 · 3",
+        "sub": "y el punto es tuyo"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_08_s5_0.wav",
+          "inicio": 10,
+          "frames": 170,
+          "texto": "Con un punto asegurado, deja de perseguirlo y ve a por los demás. ¿Tú llevas la cuenta mientras juegas?"
+        }
+      ],
+      "inicio": 803,
+      "dur": 230
+    }
+  ],
+  "meta": {
+    "titulo": "21, 6 y 3: los números que te aseguran puntos en la Escoba #shorts",
+    "descripcion": "Hay 40 cartas, 10 oros y 4 sietes. Con 21 cartas, 6 oros o 3 sietes ese punto ya es tuyo, pase lo que pase.",
+    "pregunta": "¿Tú llevas la cuenta mientras juegas? 👇",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#barajaespañola",
+      "#juegosdecartas",
+      "#estrategia"
+    ]
+  },
+  "total": 1033
+}

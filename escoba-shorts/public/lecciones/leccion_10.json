@@ -1,0 +1,226 @@
+{
+  "numero": 10,
+  "semilla": 1010,
+  "escenas": [
+    {
+      "texto": "Guarda los **ases**",
+      "voz": "Las cartas pequeñas valen poco, pero se llevan mucho.",
+      "visual": {
+        "tipo": "cartas",
+        "cartas": [
+          {
+            "rango": 1,
+            "palo": "oros"
+          },
+          {
+            "rango": 1,
+            "palo": "copas"
+          },
+          {
+            "rango": 1,
+            "palo": "espadas"
+          },
+          {
+            "rango": 1,
+            "palo": "bastos"
+          }
+        ],
+        "marcar": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_10_s0_0.wav",
+          "inicio": 20,
+          "frames": 92,
+          "texto": "Las cartas pequeñas valen poco, pero se llevan mucho."
+        }
+      ],
+      "inicio": 0,
+      "dur": 128
+    },
+    {
+      "texto": "La **mesa**",
+      "voz": "Mira esta mesa: seis, cuatro, cuatro y uno.",
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 6,
+            "palo": "bastos"
+          },
+          {
+            "rango": 4,
+            "palo": "copas"
+          },
+          {
+            "rango": 4,
+            "palo": "espadas"
+          },
+          {
+            "rango": 1,
+            "palo": "copas"
+          }
+        ],
+        "suma": false
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_10_s1_0.wav",
+          "inicio": 10,
+          "frames": 73,
+          "texto": "Mira esta mesa: seis, cuatro, cuatro y uno."
+        }
+      ],
+      "inicio": 128,
+      "dur": 99
+    },
+    {
+      "texto": "Con el rey: **2 cartas**",
+      "voz": [
+        "Con el rey necesitas cinco.",
+        "Cuatro y uno: te llevas dos cartas."
+      ],
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 4,
+            "palo": "espadas"
+          },
+          {
+            "rango": 1,
+            "palo": "copas"
+          }
+        ],
+        "falta": {
+          "rango": 12,
+          "palo": "bastos"
+        },
+        "etiqueta": {
+          "texto": "2 CARTAS",
+          "color": "oro"
+        }
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_10_s2_0.wav",
+          "inicio": 10,
+          "frames": 51,
+          "texto": "Con el rey necesitas cinco."
+        },
+        {
+          "archivo": "voz/leccion_10_s2_1.wav",
+          "inicio": 69,
+          "frames": 64,
+          "texto": "Cuatro y uno: te llevas dos cartas."
+        }
+      ],
+      "inicio": 227,
+      "dur": 149
+    },
+    {
+      "texto": "Con el as: **3 cartas**",
+      "voz": [
+        "Con el as necesitas catorce.",
+        "Seis, cuatro y cuatro: te llevas tres cartas."
+      ],
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 6,
+            "palo": "bastos"
+          },
+          {
+            "rango": 4,
+            "palo": "copas"
+          },
+          {
+            "rango": 4,
+            "palo": "espadas"
+          }
+        ],
+        "falta": {
+          "rango": 1,
+          "palo": "bastos"
+        },
+        "etiqueta": {
+          "texto": "3 CARTAS",
+          "color": "verde"
+        }
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_10_s3_0.wav",
+          "inicio": 10,
+          "frames": 50,
+          "texto": "Con el as necesitas catorce."
+        },
+        {
+          "archivo": "voz/leccion_10_s3_1.wav",
+          "inicio": 68,
+          "frames": 75,
+          "texto": "Seis, cuatro y cuatro: te llevas tres cartas."
+        }
+      ],
+      "inicio": 376,
+      "dur": 159
+    },
+    {
+      "texto": "¿**Por qué**?",
+      "voz": "Cuanto más baja es tu carta, más tiene que sumar la mesa. Y eso suelen ser más cartas.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "1 + 14",
+        "sub": "el as busca catorce"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_10_s4_0.wav",
+          "inicio": 10,
+          "frames": 150,
+          "texto": "Cuanto más baja es tu carta, más tiene que sumar la mesa. Y eso suelen ser más cartas."
+        }
+      ],
+      "inicio": 535,
+      "dur": 176
+    },
+    {
+      "texto": "¿Lo **sabías**?",
+      "voz": "Más cartas es un punto. Guarda tus ases para las mesas llenas. ¿Lo sabías?",
+      "visual": {
+        "tipo": "numero",
+        "valor": "AS",
+        "sub": "se lleva más cartas"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_10_s5_0.wav",
+          "inicio": 10,
+          "frames": 127,
+          "texto": "Más cartas es un punto. Guarda tus ases para las mesas llenas. ¿Lo sabías?"
+        }
+      ],
+      "inicio": 711,
+      "dur": 187
+    }
+  ],
+  "meta": {
+    "titulo": "Guarda los ases: la carta pequeña que más se lleva 🃏 #shorts",
+    "descripcion": "Con el rey necesitas que la mesa sume 5; con el as, 14. Por eso las cartas bajas suelen llevarse más cartas. Mesa 6-4-4-1: el rey se lleva dos, el as se lleva tres.",
+    "pregunta": "¿Tú guardas los ases o los juegas pronto? 👇",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#barajaespañola",
+      "#juegosdecartas",
+      "#estrategia"
+    ]
+  },
+  "total": 898
+}

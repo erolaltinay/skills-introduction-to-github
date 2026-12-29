@@ -1,0 +1,250 @@
+{
+  "numero": 7,
+  "semilla": 707,
+  "escenas": [
+    {
+      "texto": "La Escoba en **30 segundos**",
+      "voz": "¿No sabes jugar a la Escoba? En treinta segundos te lo explico.",
+      "visual": {
+        "tipo": "abanico",
+        "cartas": [
+          {
+            "rango": 1,
+            "palo": "oros"
+          },
+          {
+            "rango": 7,
+            "palo": "copas"
+          },
+          {
+            "rango": 12,
+            "palo": "espadas"
+          }
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_07_s0_0.wav",
+          "inicio": 20,
+          "frames": 101,
+          "texto": "¿No sabes jugar a la Escoba? En treinta segundos te lo explico."
+        }
+      ],
+      "inicio": 0,
+      "dur": 137
+    },
+    {
+      "texto": "Baraja de **40 cartas**",
+      "voz": [
+        "Se juega con la baraja española de cuarenta cartas.",
+        "La sota vale ocho, el caballo nueve y el rey diez."
+      ],
+      "visual": {
+        "tipo": "cartas",
+        "cartas": [
+          {
+            "rango": 10,
+            "palo": "bastos"
+          },
+          {
+            "rango": 11,
+            "palo": "copas"
+          },
+          {
+            "rango": 12,
+            "palo": "oros"
+          }
+        ],
+        "marcar": [
+          0,
+          1,
+          2
+        ]
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_07_s1_0.wav",
+          "inicio": 10,
+          "frames": 87,
+          "texto": "Se juega con la baraja española de cuarenta cartas."
+        },
+        {
+          "archivo": "voz/leccion_07_s1_1.wav",
+          "inicio": 105,
+          "frames": 88,
+          "texto": "La sota vale ocho, el caballo nueve y el rey diez."
+        }
+      ],
+      "inicio": 137,
+      "dur": 209
+    },
+    {
+      "texto": "**3** para ti, **4** a la mesa",
+      "voz": "Cada jugador recibe tres cartas, y se ponen cuatro boca arriba en la mesa.",
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 5,
+            "palo": "copas"
+          },
+          {
+            "rango": 2,
+            "palo": "espadas"
+          },
+          {
+            "rango": 6,
+            "palo": "bastos"
+          },
+          {
+            "rango": 1,
+            "palo": "oros"
+          }
+        ],
+        "suma": false
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_07_s2_0.wav",
+          "inicio": 10,
+          "frames": 128,
+          "texto": "Cada jugador recibe tres cartas, y se ponen cuatro boca arriba en la mesa."
+        }
+      ],
+      "inicio": 346,
+      "dur": 154
+    },
+    {
+      "texto": "Suma **15**",
+      "voz": [
+        "En tu turno, juega una carta que sume quince con las de la mesa.",
+        "Cinco y dos son siete. Con una sota, quince. Te las llevas."
+      ],
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 5,
+            "palo": "copas"
+          },
+          {
+            "rango": 2,
+            "palo": "espadas"
+          }
+        ],
+        "falta": {
+          "rango": 10,
+          "palo": "bastos"
+        }
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_07_s3_0.wav",
+          "inicio": 10,
+          "frames": 99,
+          "texto": "En tu turno, juega una carta que sume quince con las de la mesa."
+        },
+        {
+          "archivo": "voz/leccion_07_s3_1.wav",
+          "inicio": 117,
+          "frames": 97,
+          "texto": "Cinco y dos son siete. Con una sota, quince. Te las llevas."
+        }
+      ],
+      "inicio": 500,
+      "dur": 230
+    },
+    {
+      "texto": "Limpia la mesa: **escoba**",
+      "voz": "Si te llevas todas las cartas de la mesa, haces escoba y ganas un punto.",
+      "visual": {
+        "tipo": "mesa",
+        "mesa": [
+          {
+            "rango": 3,
+            "palo": "copas"
+          },
+          {
+            "rango": 4,
+            "palo": "oros"
+          }
+        ],
+        "falta": {
+          "rango": 10,
+          "palo": "espadas"
+        },
+        "escoba": true
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_07_s4_0.wav",
+          "inicio": 10,
+          "frames": 123,
+          "texto": "Si te llevas todas las cartas de la mesa, haces escoba y ganas un punto."
+        }
+      ],
+      "inicio": 730,
+      "dur": 149
+    },
+    {
+      "texto": "Gana quien llega a **21**",
+      "voz": [
+        "Al final se cuentan los puntos: escobas, más cartas, más oros, el siete de oros y más sietes.",
+        "Gana quien llegue antes a veintiuno, o a quince, según dónde juegues."
+      ],
+      "visual": {
+        "tipo": "numero",
+        "valor": "21",
+        "sub": "puntos para ganar"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_07_s5_0.wav",
+          "inicio": 10,
+          "frames": 156,
+          "texto": "Al final se cuentan los puntos: escobas, más cartas, más oros, el siete de oros y más sietes."
+        },
+        {
+          "archivo": "voz/leccion_07_s5_1.wav",
+          "inicio": 174,
+          "frames": 114,
+          "texto": "Gana quien llegue antes a veintiuno, o a quince, según dónde juegues."
+        }
+      ],
+      "inicio": 879,
+      "dur": 304
+    },
+    {
+      "texto": "¿**Jugamos**?",
+      "voz": "Ya sabes jugar. Ahora pon a prueba tu cabeza con los retos del canal.",
+      "visual": {
+        "tipo": "numero",
+        "valor": "15",
+        "sub": "la suma mágica"
+      },
+      "segs": [
+        {
+          "archivo": "voz/leccion_07_s6_0.wav",
+          "inicio": 10,
+          "frames": 117,
+          "texto": "Ya sabes jugar. Ahora pon a prueba tu cabeza con los retos del canal."
+        }
+      ],
+      "inicio": 1183,
+      "dur": 177
+    }
+  ],
+  "meta": {
+    "titulo": "Cómo se juega a la Escoba en 30 segundos 🃏 #shorts",
+    "descripcion": "Baraja española de 40 cartas. Tres cartas para cada jugador y cuatro en la mesa. Juega una carta que sume 15 con las de la mesa y te las llevas. Si limpias la mesa, es escoba.",
+    "pregunta": "¿Quién te enseñó a jugar a la Escoba? 👇",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#barajaespañola",
+      "#juegosdecartas",
+      "#reglas"
+    ]
+  },
+  "total": 1360
+}
