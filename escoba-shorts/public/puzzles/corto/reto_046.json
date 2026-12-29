@@ -1,0 +1,110 @@
+{
+  "tipo": "escoba",
+  "mesa": [
+    {
+      "rango": 5,
+      "palo": "oros"
+    },
+    {
+      "rango": 2,
+      "palo": "oros"
+    },
+    {
+      "rango": 3,
+      "palo": "oros"
+    },
+    {
+      "rango": 1,
+      "palo": "bastos"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 10,
+      "palo": "bastos"
+    },
+    {
+      "rango": 7,
+      "palo": "bastos"
+    },
+    {
+      "rango": 4,
+      "palo": "copas"
+    }
+  ],
+  "respuesta": 2,
+  "captura": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ecuacion": "4 + 5 + 2 + 3 + 1 = 15",
+  "trampas": [
+    "Con el 7 de bastos solo te llevas 3 cartas."
+  ],
+  "pregunta": [
+    "¿Con qué carta",
+    "haces ESCOBA?"
+  ],
+  "logro": "¡ESCOBA!",
+  "solucion": "Juega el 4 de copas",
+  "numero": 46,
+  "tema": {
+    "id": "granate",
+    "fondo1": "#4a1020",
+    "fondo2": "#240710",
+    "fieltro": "#7a1f33",
+    "acento": "#ffd166",
+    "texto": "#fff4ec"
+  },
+  "semilla": 186695,
+  "meta": {
+    "titulo": "¿Ves la ESCOBA? 🧹 Reto de Escoba #46",
+    "descripcion": "Tienes tres cartas en la mano y solo una limpia la mesa. ¿La encontraste antes de que acabe el tiempo?\n\nSolución: el 4 de copas (4 + 5 + 2 + 3 + 1 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#cartasespañolas",
+      "#reto"
+    ]
+  },
+  "corto": true,
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_046c_hook.wav",
+      "frames": 49,
+      "texto": "¿Con qué carta haces escoba?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_046c_cuenta.wav",
+      "frames": 28,
+      "texto": "Tres segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_046c_solucion.wav",
+      "frames": 44,
+      "texto": "Juega el cuatro de copas."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_046c_ecuacion.wav",
+      "frames": 83,
+      "texto": "cuatro más cinco más dos más tres más uno: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_046c_logro.wav",
+      "frames": 21,
+      "texto": "¡Escoba!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_046c_trampa.wav",
+      "frames": 91,
+      "texto": "Ojo: con el siete de bastos solo te llevas tres cartas."
+    },
+    "cta": {
+      "archivo": "voz/reto_046c_cta.wav",
+      "frames": 49,
+      "texto": "¿Cuántos segundos tardaste?"
+    }
+  }
+}

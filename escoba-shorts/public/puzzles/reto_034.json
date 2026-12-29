@@ -1,0 +1,73 @@
+{
+  "tipo": "escoba",
+  "mesa": [
+    {
+      "rango": 2,
+      "palo": "oros"
+    },
+    {
+      "rango": 3,
+      "palo": "bastos"
+    },
+    {
+      "rango": 3,
+      "palo": "oros"
+    },
+    {
+      "rango": 1,
+      "palo": "espadas"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 12,
+      "palo": "oros"
+    },
+    {
+      "rango": 7,
+      "palo": "copas"
+    },
+    {
+      "rango": 6,
+      "palo": "oros"
+    }
+  ],
+  "respuesta": 2,
+  "captura": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ecuacion": "6 + 2 + 3 + 3 + 1 = 15",
+  "trampas": [
+    "Con el rey de oros solo te llevas 2 cartas.",
+    "Con el 7 de copas solo te llevas 3 cartas."
+  ],
+  "pregunta": [
+    "¿Con qué carta",
+    "haces ESCOBA?"
+  ],
+  "logro": "¡ESCOBA!",
+  "solucion": "Juega el 6 de oros",
+  "numero": 34,
+  "tema": {
+    "id": "granate",
+    "fondo1": "#4a1020",
+    "fondo2": "#240710",
+    "fieltro": "#7a1f33",
+    "acento": "#ffd166",
+    "texto": "#fff4ec"
+  },
+  "semilla": 957363,
+  "meta": {
+    "titulo": "¿Ves la ESCOBA? 🧹 Reto de Escoba #34",
+    "descripcion": "Tienes tres cartas en la mano y solo una limpia la mesa. ¿La encontraste antes de que acabe el tiempo?\n\nSolución: el 6 de oros (6 + 2 + 3 + 3 + 1 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#cartasespañolas",
+      "#reto"
+    ]
+  }
+}

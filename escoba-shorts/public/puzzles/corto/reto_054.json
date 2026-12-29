@@ -1,0 +1,114 @@
+{
+  "tipo": "maximo",
+  "mesa": [
+    {
+      "rango": 7,
+      "palo": "espadas"
+    },
+    {
+      "rango": 2,
+      "palo": "espadas"
+    },
+    {
+      "rango": 5,
+      "palo": "espadas"
+    },
+    {
+      "rango": 3,
+      "palo": "espadas"
+    },
+    {
+      "rango": 4,
+      "palo": "espadas"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 1,
+      "palo": "espadas"
+    },
+    {
+      "rango": 4,
+      "palo": "copas"
+    },
+    {
+      "rango": 7,
+      "palo": "copas"
+    }
+  ],
+  "respuesta": 0,
+  "captura": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "ecuacion": "1 + 2 + 5 + 3 + 4 = 15",
+  "trampas": [
+    "Con el 4 de copas solo te llevas 3 cartas."
+  ],
+  "pregunta": [
+    "¿Qué jugada se lleva",
+    "MÁS CARTAS?"
+  ],
+  "logro": "¡5 CARTAS!",
+  "solucion": "Juega el as de espadas",
+  "numero": 54,
+  "tema": {
+    "id": "granate",
+    "fondo1": "#4a1020",
+    "fondo2": "#240710",
+    "fieltro": "#7a1f33",
+    "acento": "#ffd166",
+    "texto": "#fff4ec"
+  },
+  "semilla": 484925,
+  "meta": {
+    "titulo": "¿Qué jugada se lleva más cartas? Reto de Escoba #54",
+    "descripcion": "En la escoba, llevarse más cartas también cuenta. ¿Qué carta de tu mano se lleva más?\n\nSolución: el as de espadas (1 + 2 + 5 + 3 + 4 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#juegosdecartas",
+      "#acertijo"
+    ]
+  },
+  "corto": true,
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_054c_hook.wav",
+      "frames": 57,
+      "texto": "¿Qué jugada se lleva más cartas?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_054c_cuenta.wav",
+      "frames": 28,
+      "texto": "Tres segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_054c_solucion.wav",
+      "frames": 38,
+      "texto": "Juega el as de espadas."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_054c_ecuacion.wav",
+      "frames": 84,
+      "texto": "uno más dos más cinco más tres más cuatro: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_054c_logro.wav",
+      "frames": 31,
+      "texto": "¡Cinco cartas!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_054c_trampa.wav",
+      "frames": 88,
+      "texto": "Ojo: con el cuatro de copas solo te llevas tres cartas."
+    },
+    "cta": {
+      "archivo": "voz/reto_054c_cta.wav",
+      "frames": 49,
+      "texto": "¿Cuántos segundos tardaste?"
+    }
+  }
+}

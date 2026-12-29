@@ -1,0 +1,76 @@
+{
+  "tipo": "maximo",
+  "mesa": [
+    {
+      "rango": 6,
+      "palo": "copas"
+    },
+    {
+      "rango": 4,
+      "palo": "copas"
+    },
+    {
+      "rango": 11,
+      "palo": "copas"
+    },
+    {
+      "rango": 2,
+      "palo": "oros"
+    },
+    {
+      "rango": 4,
+      "palo": "oros"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 1,
+      "palo": "oros"
+    },
+    {
+      "rango": 2,
+      "palo": "espadas"
+    },
+    {
+      "rango": 10,
+      "palo": "bastos"
+    }
+  ],
+  "respuesta": 0,
+  "captura": [
+    0,
+    1,
+    4
+  ],
+  "ecuacion": "1 + 6 + 4 + 4 = 15",
+  "trampas": [
+    "Con el 2 de espadas solo te llevas 2 cartas.",
+    "Con la sota de bastos no te llevas nada."
+  ],
+  "pregunta": [
+    "¿Qué jugada se lleva",
+    "MÁS CARTAS?"
+  ],
+  "logro": "¡4 CARTAS!",
+  "solucion": "Juega el as de oros",
+  "numero": 57,
+  "tema": {
+    "id": "verde",
+    "fondo1": "#0d3b2e",
+    "fondo2": "#06231b",
+    "fieltro": "#14684f",
+    "acento": "#f2c14e",
+    "texto": "#fff8e7"
+  },
+  "semilla": 739092,
+  "meta": {
+    "titulo": "¿Qué jugada se lleva más cartas? Reto de Escoba #57",
+    "descripcion": "En la escoba, llevarse más cartas también cuenta. ¿Qué carta de tu mano se lleva más?\n\nSolución: el as de oros (1 + 6 + 4 + 4 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#juegosdecartas",
+      "#acertijo"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "tipo": "escoba",
+  "mesa": [
+    {
+      "rango": 5,
+      "palo": "oros"
+    },
+    {
+      "rango": 2,
+      "palo": "espadas"
+    },
+    {
+      "rango": 5,
+      "palo": "bastos"
+    },
+    {
+      "rango": 1,
+      "palo": "copas"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 11,
+      "palo": "copas"
+    },
+    {
+      "rango": 7,
+      "palo": "oros"
+    },
+    {
+      "rango": 2,
+      "palo": "oros"
+    }
+  ],
+  "respuesta": 2,
+  "captura": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ecuacion": "2 + 5 + 2 + 5 + 1 = 15",
+  "trampas": [
+    "Con el 7 de oros solo te llevas 3 cartas.",
+    "Con el caballo de copas solo te llevas 2 cartas."
+  ],
+  "pregunta": [
+    "¿Con qué carta",
+    "haces ESCOBA?"
+  ],
+  "logro": "¡ESCOBA!",
+  "solucion": "Juega el 2 de oros",
+  "numero": 43,
+  "tema": {
+    "id": "noche",
+    "fondo1": "#122042",
+    "fondo2": "#070d1f",
+    "fieltro": "#1f3a73",
+    "acento": "#7ee0c3",
+    "texto": "#f2f6ff"
+  },
+  "semilla": 845111,
+  "meta": {
+    "titulo": "¿Ves la ESCOBA? 🧹 Reto de Escoba #43",
+    "descripcion": "Tienes tres cartas en la mano y solo una limpia la mesa. ¿La encontraste antes de que acabe el tiempo?\n\nSolución: el 2 de oros (2 + 5 + 2 + 5 + 1 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#cartasespañolas",
+      "#reto"
+    ]
+  }
+}

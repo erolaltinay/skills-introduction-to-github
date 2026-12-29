@@ -1,0 +1,73 @@
+{
+  "tipo": "escoba",
+  "mesa": [
+    {
+      "rango": 1,
+      "palo": "oros"
+    },
+    {
+      "rango": 2,
+      "palo": "bastos"
+    },
+    {
+      "rango": 5,
+      "palo": "oros"
+    },
+    {
+      "rango": 3,
+      "palo": "bastos"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 7,
+      "palo": "copas"
+    },
+    {
+      "rango": 10,
+      "palo": "espadas"
+    },
+    {
+      "rango": 4,
+      "palo": "oros"
+    }
+  ],
+  "respuesta": 2,
+  "captura": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ecuacion": "4 + 1 + 2 + 5 + 3 = 15",
+  "trampas": [
+    "Con el 7 de copas solo te llevas 3 cartas.",
+    "Con la sota de espadas solo te llevas 2 cartas."
+  ],
+  "pregunta": [
+    "¿Con qué carta",
+    "haces ESCOBA?"
+  ],
+  "logro": "¡ESCOBA!",
+  "solucion": "Juega el 4 de oros",
+  "numero": 55,
+  "tema": {
+    "id": "noche",
+    "fondo1": "#122042",
+    "fondo2": "#070d1f",
+    "fieltro": "#1f3a73",
+    "acento": "#7ee0c3",
+    "texto": "#f2f6ff"
+  },
+  "semilla": 982223,
+  "meta": {
+    "titulo": "¿Ves la ESCOBA? 🧹 Reto de Escoba #55",
+    "descripcion": "Tienes tres cartas en la mano y solo una limpia la mesa. ¿La encontraste antes de que acabe el tiempo?\n\nSolución: el 4 de oros (4 + 1 + 2 + 5 + 3 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#cartasespañolas",
+      "#reto"
+    ]
+  }
+}

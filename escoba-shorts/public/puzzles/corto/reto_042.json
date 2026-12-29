@@ -1,0 +1,114 @@
+{
+  "tipo": "maximo",
+  "mesa": [
+    {
+      "rango": 2,
+      "palo": "copas"
+    },
+    {
+      "rango": 4,
+      "palo": "espadas"
+    },
+    {
+      "rango": 3,
+      "palo": "bastos"
+    },
+    {
+      "rango": 1,
+      "palo": "espadas"
+    },
+    {
+      "rango": 7,
+      "palo": "espadas"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 5,
+      "palo": "oros"
+    },
+    {
+      "rango": 7,
+      "palo": "oros"
+    },
+    {
+      "rango": 4,
+      "palo": "oros"
+    }
+  ],
+  "respuesta": 0,
+  "captura": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ecuacion": "5 + 2 + 4 + 3 + 1 = 15",
+  "trampas": [
+    "Con el 7 de oros solo te llevas 3 cartas."
+  ],
+  "pregunta": [
+    "¿Qué jugada se lleva",
+    "MÁS CARTAS?"
+  ],
+  "logro": "¡5 CARTAS!",
+  "solucion": "Juega el 5 de oros",
+  "numero": 42,
+  "tema": {
+    "id": "granate",
+    "fondo1": "#4a1020",
+    "fondo2": "#240710",
+    "fieltro": "#7a1f33",
+    "acento": "#ffd166",
+    "texto": "#fff4ec"
+  },
+  "semilla": 825224,
+  "meta": {
+    "titulo": "¿Qué jugada se lleva más cartas? Reto de Escoba #42",
+    "descripcion": "En la escoba, llevarse más cartas también cuenta. ¿Qué carta de tu mano se lleva más?\n\nSolución: el 5 de oros (5 + 2 + 4 + 3 + 1 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#juegosdecartas",
+      "#acertijo"
+    ]
+  },
+  "corto": true,
+  "voz": {
+    "hook": {
+      "archivo": "voz/reto_042c_hook.wav",
+      "frames": 57,
+      "texto": "¿Qué jugada se lleva más cartas?"
+    },
+    "cuenta": {
+      "archivo": "voz/reto_042c_cuenta.wav",
+      "frames": 28,
+      "texto": "Tres segundos."
+    },
+    "solucion": {
+      "archivo": "voz/reto_042c_solucion.wav",
+      "frames": 41,
+      "texto": "Juega el cinco de oros."
+    },
+    "ecuacion": {
+      "archivo": "voz/reto_042c_ecuacion.wav",
+      "frames": 86,
+      "texto": "cinco más dos más cuatro más tres más uno: ¡quince!"
+    },
+    "logro": {
+      "archivo": "voz/reto_042c_logro.wav",
+      "frames": 31,
+      "texto": "¡Cinco cartas!"
+    },
+    "trampa": {
+      "archivo": "voz/reto_042c_trampa.wav",
+      "frames": 87,
+      "texto": "Ojo: con el siete de oros solo te llevas tres cartas."
+    },
+    "cta": {
+      "archivo": "voz/reto_042c_cta.wav",
+      "frames": 49,
+      "texto": "¿Cuántos segundos tardaste?"
+    }
+  }
+}

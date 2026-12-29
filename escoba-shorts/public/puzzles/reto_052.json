@@ -1,0 +1,73 @@
+{
+  "tipo": "escoba",
+  "mesa": [
+    {
+      "rango": 5,
+      "palo": "copas"
+    },
+    {
+      "rango": 1,
+      "palo": "bastos"
+    },
+    {
+      "rango": 1,
+      "palo": "copas"
+    },
+    {
+      "rango": 4,
+      "palo": "oros"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 7,
+      "palo": "copas"
+    },
+    {
+      "rango": 11,
+      "palo": "copas"
+    },
+    {
+      "rango": 4,
+      "palo": "copas"
+    }
+  ],
+  "respuesta": 2,
+  "captura": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ecuacion": "4 + 5 + 1 + 1 + 4 = 15",
+  "trampas": [
+    "Con el 7 de copas no te llevas nada.",
+    "Con el caballo de copas solo te llevas 3 cartas."
+  ],
+  "pregunta": [
+    "¿Con qué carta",
+    "haces ESCOBA?"
+  ],
+  "logro": "¡ESCOBA!",
+  "solucion": "Juega el 4 de copas",
+  "numero": 52,
+  "tema": {
+    "id": "tierra",
+    "fondo1": "#4a2c12",
+    "fondo2": "#22140a",
+    "fieltro": "#7a4c21",
+    "acento": "#ffb84d",
+    "texto": "#fff6e8"
+  },
+  "semilla": 492537,
+  "meta": {
+    "titulo": "¿Ves la ESCOBA? 🧹 Reto de Escoba #52",
+    "descripcion": "Tienes tres cartas en la mano y solo una limpia la mesa. ¿La encontraste antes de que acabe el tiempo?\n\nSolución: el 4 de copas (4 + 5 + 1 + 1 + 4 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#cartasespañolas",
+      "#reto"
+    ]
+  }
+}

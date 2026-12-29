@@ -1,0 +1,75 @@
+{
+  "tipo": "siete",
+  "mesa": [
+    {
+      "rango": 5,
+      "palo": "copas"
+    },
+    {
+      "rango": 4,
+      "palo": "espadas"
+    },
+    {
+      "rango": 10,
+      "palo": "espadas"
+    },
+    {
+      "rango": 12,
+      "palo": "oros"
+    },
+    {
+      "rango": 7,
+      "palo": "oros"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 11,
+      "palo": "oros"
+    },
+    {
+      "rango": 3,
+      "palo": "copas"
+    },
+    {
+      "rango": 1,
+      "palo": "oros"
+    }
+  ],
+  "respuesta": 1,
+  "captura": [
+    0,
+    4
+  ],
+  "ecuacion": "3 + 5 + 7 = 15",
+  "trampas": [
+    "Con el caballo de oros no te llevas nada.",
+    "Con el as de oros te llevas 2 cartas, pero no el 7 de oros."
+  ],
+  "pregunta": [
+    "¿Cómo te llevas",
+    "el 7 de OROS?"
+  ],
+  "logro": "¡7 DE OROS!",
+  "solucion": "Juega el 3 de copas",
+  "numero": 50,
+  "tema": {
+    "id": "granate",
+    "fondo1": "#4a1020",
+    "fondo2": "#240710",
+    "fieltro": "#7a1f33",
+    "acento": "#ffd166",
+    "texto": "#fff4ec"
+  },
+  "semilla": 978438,
+  "meta": {
+    "titulo": "¿Cómo te llevas el 7 de oros? Reto de Escoba #50",
+    "descripcion": "El 7 de oros vale un punto entero. Solo hay una jugada que te lo lleva: ¿cuál es?\n\nSolución: el 3 de copas (3 + 5 + 7 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#sietedeoros",
+      "#barajaespañola",
+      "#juegosdecartas"
+    ]
+  }
+}

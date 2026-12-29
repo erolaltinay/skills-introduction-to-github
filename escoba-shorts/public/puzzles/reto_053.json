@@ -1,0 +1,75 @@
+{
+  "tipo": "siete",
+  "mesa": [
+    {
+      "rango": 11,
+      "palo": "copas"
+    },
+    {
+      "rango": 7,
+      "palo": "oros"
+    },
+    {
+      "rango": 4,
+      "palo": "espadas"
+    },
+    {
+      "rango": 11,
+      "palo": "espadas"
+    },
+    {
+      "rango": 10,
+      "palo": "bastos"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 7,
+      "palo": "espadas"
+    },
+    {
+      "rango": 4,
+      "palo": "bastos"
+    },
+    {
+      "rango": 3,
+      "palo": "espadas"
+    }
+  ],
+  "respuesta": 1,
+  "captura": [
+    1,
+    2
+  ],
+  "ecuacion": "4 + 7 + 4 = 15",
+  "trampas": [
+    "Con el 7 de espadas te llevas 1 carta, pero no el 7 de oros.",
+    "Con el 3 de espadas te llevas 2 cartas, pero no el 7 de oros."
+  ],
+  "pregunta": [
+    "¿Cómo te llevas",
+    "el 7 de OROS?"
+  ],
+  "logro": "¡7 DE OROS!",
+  "solucion": "Juega el 4 de bastos",
+  "numero": 53,
+  "tema": {
+    "id": "verde",
+    "fondo1": "#0d3b2e",
+    "fondo2": "#06231b",
+    "fieltro": "#14684f",
+    "acento": "#f2c14e",
+    "texto": "#fff8e7"
+  },
+  "semilla": 411454,
+  "meta": {
+    "titulo": "¿Cómo te llevas el 7 de oros? Reto de Escoba #53",
+    "descripcion": "El 7 de oros vale un punto entero. Solo hay una jugada que te lo lleva: ¿cuál es?\n\nSolución: el 4 de bastos (4 + 7 + 4 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#sietedeoros",
+      "#barajaespañola",
+      "#juegosdecartas"
+    ]
+  }
+}

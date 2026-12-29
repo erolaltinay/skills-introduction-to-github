@@ -146,7 +146,7 @@ export const Reto: React.FC<Puzzle> = (p) => {
             letterSpacing: 3,
           }}
         >
-          RETO #{p.numero} · ESCOBA DEL 15
+          RETO #{p.numero} · @RETODECARTAS
         </div>
       </div>
 

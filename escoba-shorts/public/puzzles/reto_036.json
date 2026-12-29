@@ -1,0 +1,76 @@
+{
+  "tipo": "maximo",
+  "mesa": [
+    {
+      "rango": 2,
+      "palo": "oros"
+    },
+    {
+      "rango": 11,
+      "palo": "oros"
+    },
+    {
+      "rango": 1,
+      "palo": "copas"
+    },
+    {
+      "rango": 12,
+      "palo": "espadas"
+    },
+    {
+      "rango": 4,
+      "palo": "copas"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 2,
+      "palo": "espadas"
+    },
+    {
+      "rango": 12,
+      "palo": "bastos"
+    },
+    {
+      "rango": 5,
+      "palo": "oros"
+    }
+  ],
+  "respuesta": 0,
+  "captura": [
+    0,
+    2,
+    3
+  ],
+  "ecuacion": "2 + 2 + 1 + 10 = 15",
+  "trampas": [
+    "Con el 5 de oros solo te llevas 2 cartas.",
+    "Con el rey de bastos solo te llevas 2 cartas."
+  ],
+  "pregunta": [
+    "¿Qué jugada se lleva",
+    "MÁS CARTAS?"
+  ],
+  "logro": "¡4 CARTAS!",
+  "solucion": "Juega el 2 de espadas",
+  "numero": 36,
+  "tema": {
+    "id": "tierra",
+    "fondo1": "#4a2c12",
+    "fondo2": "#22140a",
+    "fieltro": "#7a4c21",
+    "acento": "#ffb84d",
+    "texto": "#fff6e8"
+  },
+  "semilla": 42478,
+  "meta": {
+    "titulo": "¿Qué jugada se lleva más cartas? Reto de Escoba #36",
+    "descripcion": "En la escoba, llevarse más cartas también cuenta. ¿Qué carta de tu mano se lleva más?\n\nSolución: el 2 de espadas (2 + 2 + 1 + 10 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#juegosdecartas",
+      "#acertijo"
+    ]
+  }
+}

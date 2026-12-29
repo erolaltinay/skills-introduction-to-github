@@ -1,0 +1,73 @@
+{
+  "tipo": "escoba",
+  "mesa": [
+    {
+      "rango": 11,
+      "palo": "espadas"
+    },
+    {
+      "rango": 1,
+      "palo": "copas"
+    },
+    {
+      "rango": 2,
+      "palo": "espadas"
+    },
+    {
+      "rango": 2,
+      "palo": "oros"
+    }
+  ],
+  "mano": [
+    {
+      "rango": 4,
+      "palo": "espadas"
+    },
+    {
+      "rango": 7,
+      "palo": "bastos"
+    },
+    {
+      "rango": 1,
+      "palo": "oros"
+    }
+  ],
+  "respuesta": 2,
+  "captura": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ecuacion": "1 + 9 + 1 + 2 + 2 = 15",
+  "trampas": [
+    "Con el 4 de espadas solo te llevas 2 cartas.",
+    "Con el 7 de bastos no te llevas nada."
+  ],
+  "pregunta": [
+    "¿Con qué carta",
+    "haces ESCOBA?"
+  ],
+  "logro": "¡ESCOBA!",
+  "solucion": "Juega el as de oros",
+  "numero": 58,
+  "tema": {
+    "id": "granate",
+    "fondo1": "#4a1020",
+    "fondo2": "#240710",
+    "fieltro": "#7a1f33",
+    "acento": "#ffd166",
+    "texto": "#fff4ec"
+  },
+  "semilla": 137497,
+  "meta": {
+    "titulo": "¿Ves la ESCOBA? 🧹 Reto de Escoba #58",
+    "descripcion": "Tienes tres cartas en la mano y solo una limpia la mesa. ¿La encontraste antes de que acabe el tiempo?\n\nSolución: el as de oros (1 + 9 + 1 + 2 + 2 = 15).\nEscribe en los comentarios cuántos segundos tardaste.",
+    "hashtags": [
+      "#escoba",
+      "#escobadel15",
+      "#cartasespañolas",
+      "#reto"
+    ]
+  }
+}
