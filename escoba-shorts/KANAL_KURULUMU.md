@@ -82,7 +82,7 @@ Un reto nuevo cada día. ¡Suscríbete y entrena tu cabeza!
 
 - İlk hafta yavaş: yeni kanalın ilk günden çok video yüklemesi spam şüphesi doğurabilir; ilk 7 günün Analytics verisine bakıp günde 2'ye geç.
 - 01:00 videoları Studio'da **sonraki günün tarihiyle** zamanlanır (4 Ocak gecesi = 05.01 01:00).
-- Video başına tarih ve saat: ekteki **yükleme takvimi** (bu belgenin son sayfaları).
+- Video başına tarih ve saat: ekteki **yükleme takvimi** (bu belgenin son sayfaları). Takvim 31.01.2027'ye kadar 70 yayını kapsıyor: 60 Reto ve 10 Lección.
 - 3 hafta sonra Analytics → Kitle → "İzleyicilerinizin YouTube'da olduğu zamanlar" grafiğine göre saatleri kaydır.
 - İspanya 28 Mart 2027'de yaz saatine geçer; fark 1 saate iner (Türkiye saatiyle 1 saat erken yükle).
 
@@ -90,7 +90,7 @@ Un reto nuevo cada día. ¡Suscríbete y entrena tu cabeza!
 
 | Dönem | Yapılacak | Bak ve karar ver |
 |---|---|---|
-| 1–19. gün | 30 Reto + 6 Lección'u takvime göre yayınla | Akışta izlemeyi seçenlerin oranı, ortalama izlenme yüzdesi, ülke dağılımı |
+| 1–35. gün | 60 Reto + 10 Lección'u takvime göre yayınla (28.12 – 31.01) | Akışta izlemeyi seçenlerin oranı, ortalama izlenme yüzdesi, ülke dağılımı |
 | 2. ay | En iyi bulmaca türünü artır (escoba / 7 de oros / en çok kart). İkinci format ekle (aşağıda madde 2) | Hangi tür daha çok yorum alıyor? |
 | 3. ay | Chinchón ya da Tute bulmacası dene. Bir uzun video dene | 90 günde 1 milyon izlenme yoksa açıyı ya da oyunu değiştir |
 
@@ -121,7 +121,7 @@ Un reto nuevo cada día. ¡Suscríbete y entrena tu cabeza!
 |---|---|---|---|
 | 1 | Kanal adı, adres kontrolü, slogan, renkler | ✅ **Bu oturumda yapıldı** | – |
 | 2 | **İki format** (8 sn kart + 25–50 sn anlatımlı). Tek format riskli diye uyarıyor | ✅ **Lección** formatı eklendi (6 video, 29–39 sn) | Haftada 2 Lección (Salı, Cuma). İleride "Partida comentada": bir el baştan sona |
-| 3 | Logo, banner, filigran | ✅ Logo ve banner hazır · ✅ Lección'larda "@RETODECARTAS" etiketi var · ⚠️ İlk 30 Reto'da yok | Sonraki Reto üretiminde üst etikete eklenecek |
+| 3 | Logo, banner, filigran | ✅ Logo, banner ve filigran hazır · ✅ Lección'larda ve Reto 31–60'ta "@RETODECARTAS" etiketi var · ⚠️ İlk 30 Reto'da yok | – |
 | 4 | Kanal açıklaması (kopyala-yapıştır) | ✅ Madde 3 | – |
 | 5 | Başlık kuralları (`#shorts`, emoji, ≤90 karakter) | ⚠️ İlk sürümde `#shorts` yoktu | ✅ 30 videonun paketinde düzeltildi |
 | 6 | Sabit yorum sorusu | ⚠️ Yoktu | ✅ Her `aciklama.txt` dosyasına eklendi |
@@ -137,4 +137,4 @@ Un reto nuevo cada día. ¡Suscríbete y entrena tu cabeza!
 | 16 | Uzun video planı | ❌ | 3. ay: "Cómo jugar a la escoba" (8–10 dk) ve strateji videosu |
 | 17 | Kurulum paketi (başka bilgisayarda tek komut) | ⚠️ GitHub'da kod ve README var, Windows için tek tık kurulum yok | İstersen `kur.bat` hazırlanır |
 
-**Kalan en önemli eksikler:** (11) İspanyolca kontrolü, (3) Reto'larda filigran, (14) haftalık otomatik üretim.
+**Kalan en önemli eksikler:** (11) İspanyolca kontrolü, (14) haftalık otomatik üretim.
