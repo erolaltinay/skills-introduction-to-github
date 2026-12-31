@@ -15,6 +15,7 @@ cd fark-bot
 python3 -m farkbot basla              # Ctrl+C ile durana kadar
 python3 -m farkbot basla --dakika 10  # kısa deneme
 python3 -m farkbot rapor              # sonuç
+python3 -m farkbot gecmis             # son 30 gün, Coinbase ve Kraken
 ```
 
 Aynı komutla kaldığı yerden sürer. Sıfırdan başlamak için `data` klasörünü silin. Bilgisayar
@@ -52,5 +53,17 @@ kaybı. Kâr yalnızca fark işlemlerinin sonucudur, gerçek sonuç bundan daha 
 
 `firsatlar.csv` fırsatlar, `islemler.csv` sahte işlemler, `farklar.csv` her dakikanın en iyi
 farkı, `durum.json` sahte bakiye. Saatler bilgisayarın saatidir.
+
+## İlk sonuçlar (31 Aralık 2026)
+
+- 10 dakikalık canlı deneme (BtcTurk, Coinbase, Kraken): 300 karşılaştırma, 0 fırsat. En iyi anda
+  bile ücretlerden sonra %0,72 zarar.
+- Son 30 gün, 718 saat sonu (Coinbase, Kraken): en büyük fark %0,73, gereken yaklaşık %1,45;
+  0 fırsat. Her borsada ücret %0,10 olsaydı 24 fırsat ve toplam +4,55 USDT. Saat sonu fiyatları
+  aynı ana ait olmadığı için bu bir üst sınırdır.
+
+Bulut sunucusundaki kısa denemelerin toplamı `hisse-bot/sanal/fark/` içinde birikir ve
+`hisse-bot/sanal/DURUM.md` raporunda görünür:
+`python3 -m farkbot --klasor ../hisse-bot/sanal/fark basla --dakika 10`
 
 Yatırım tavsiyesi değildir.

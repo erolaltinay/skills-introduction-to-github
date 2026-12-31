@@ -290,6 +290,28 @@ def cheap_three(lists, price, market):
     return ucuz.rotate(price, pick, begin, CHEAP_TARGET, m.fee_per_trade, m.cost_pct, m.capital)
 
 
+def gap_bot(root):
+    """The Bitcoin gap bot (../fark-bot), whose pretend account is kept next to ours."""
+    path = os.path.join(root, "fark", "durum.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        s = json.load(f)
+
+    def count(name):
+        file = os.path.join(root, "fark", name)
+        return len(pd.read_csv(file)) if os.path.exists(file) else 0
+
+    start = 1000  # baslangic_bakiye_usdt in fark-bot/ayar.json
+    return ["## Bitcoin borsa farkı botu", "",
+            "Sürekli çalışmaz, kısa denemelerin toplamıdır; hisse portföyleriyle süresi aynı değildir. "
+            "Eldeki BTC'nin değer değişimi hesaba katılmaz.", "",
+            "| Değer (USDT) | Getiri | İzlenen süre | Karşılaştırma | Fırsat | Sahte işlem |",
+            "|---|---|---|---|---|---|",
+            f"| {start + s['kar']:,.2f} | {pct(s['kar'] / start * 100)} | {s['saniye'] / 60:.0f} dakika "
+            f"| {s['tarama']} | {count('firsatlar.csv')} | {count('islemler.csv')} |", ""]
+
+
 def report(j, folder):
     started = [d[0]["tarih"] for d in j["portfoyler"].values() if d]
     if not started:
@@ -356,6 +378,7 @@ def report(j, folder):
                 lines += [f"{day:%d.%m.%Y} kapanışı olmayan: {', '.join(lost)} (önceki fiyat kullanıldı).", ""]
     if open_now:
         lines += ["## ucuz3 satışları", ""] + (trades or ["Henüz satış yok."]) + [""]
+    lines += gap_bot(ROOT)
     lines += ["## Haber freni", ""]
     sold = [x for x in j["kararlar"].values() if x["karar"] == "sat"]
     lines += [f"- {x['tarih']} **{x['hisse']}**: {x['baslik']} - {x['neden']} ([kaynak]({x['baglanti']}))"

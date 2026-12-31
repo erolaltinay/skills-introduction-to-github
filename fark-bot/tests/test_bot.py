@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from farkbot import borsalar
+from farkbot import borsalar, gecmis
 from farkbot.bot import Bot, fill, outcome, report, rows
 
 CFG = {"borsalar": {"a": {"ucret_yuzde": 0.1}, "b": {"ucret_yuzde": 0.1}}, "guvenlik_payi_yuzde": 0.05,
@@ -118,3 +118,19 @@ def test_market_drops_refused_busy_broken_and_stuck_exchanges():
     assert calls.count("refused") == calls.count("busy") == 1 and calls.count("broken") == 2
     c.now += 60
     assert set(m.books()) == {"live"}
+
+
+def test_history_trades_only_gaps_above_fees_in_either_direction():
+    prices = {0: (100, 100.1), 1: (100, 102), 2: (102, 100)}
+    r = gecmis.replay(prices, 0.001, 0.002, 0.0005, 100)
+    assert r["firsat"] == 2 and r["saat"] == 3 and r["en_buyuk"] == pytest.approx(0.02)
+    assert r["kar"] == pytest.approx((2 - 0.1 - 0.204) + (2 - 0.2 - 0.102))
+
+
+def test_history_skips_empty_and_unfinished_hours(monkeypatch):
+    k = [[0, 0, 0, 0, "10", 0, 0, 3], [3600, 0, 0, 0, "10", 0, 0, 0], [7200, 0, 0, 0, "11", 0, 0, 1],
+         [10800, 0, 0, 0, "12", 0, 0, 1]]
+    monkeypatch.setattr(gecmis, "get", lambda url: {"error": [], "result": {"XBTUSDT": k}}
+                        if "kraken" in url else [[t, 0, 0, 0, 9, 1] for t in (0, 3600, 7200, 10800)])
+    monkeypatch.setattr(gecmis.time, "sleep", lambda s: None)
+    assert gecmis.closes(now=10900) == {0: (9, 10), 7200: (9, 11)}

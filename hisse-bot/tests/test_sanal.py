@@ -178,3 +178,12 @@ def test_lost_closes_come_back_from_other_records(monkeypatch):
     monkeypatch.setattr(sanal.bist, "recent", lambda t, *a: pd.Series([4.0, 4, 4.4], days))
     got = sanal.fill_gaps(new, old, days[2], "x").loc[days[2]]
     assert got["A.IS"] == 6 and got["B.IS"] == pytest.approx(4.4) and pd.isna(got["C"])
+
+
+def test_gap_bot_section_is_optional_and_counts_trades(tmp_path):
+    assert sanal.gap_bot(str(tmp_path)) == []
+    (tmp_path / "fark").mkdir()
+    (tmp_path / "fark" / "durum.json").write_text('{"kar": -5.0, "saniye": 600, "tarama": 290}')
+    (tmp_path / "fark" / "firsatlar.csv").write_text("zaman,al\n1,a\n2,b\n")
+    text = "\n".join(sanal.gap_bot(str(tmp_path)))
+    assert "| 995.00 | -%0,5 | 10 dakika | 290 | 2 | 0 |" in text
