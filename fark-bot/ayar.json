@@ -1,0 +1,13 @@
+{
+  "borsalar": {
+    "binance":  {"acik": true, "ucret_yuzde": 0.10},
+    "btcturk":  {"acik": true, "ucret_yuzde": 0.14},
+    "coinbase": {"acik": true, "ucret_yuzde": 0.60},
+    "kraken":   {"acik": true, "ucret_yuzde": 0.80}
+  },
+  "guvenlik_payi_yuzde": 0.05,
+  "baslangic_bakiye_usdt": 1000,
+  "islem_tutari_usdt": 100,
+  "gecikme_saniye": 1,
+  "tarama_araligi_saniye": 2
+}
