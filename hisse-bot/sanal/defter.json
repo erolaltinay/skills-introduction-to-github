@@ -181,11 +181,29 @@
    "baglanti": "https://www.kap.org.tr/tr/Bildirim/1668403",
    "karar": "sat",
    "neden": "Savcilik sorusturmasinda sirkete ve ana hissedarlara tedbir uygulandigini sirket KAP'ta dogruladi; tedbirler kalkti ama sorusturmanin kapandigina dair aciklama yok"
+  },
+  "kap-1718238-TOASO": {
+   "piyasa": "bist",
+   "hisse": "TOASO",
+   "tarih": "2026-12-28",
+   "baslik": "Faaliyetlerin Kısmen veya Tamamen Durdurulması ya da İmkansız Hale Gelmesi: Yıl sonu envanter sayımı ve bakım çalışmaları nedeniyle üretime geçici olarak ara verilmesi",
+   "baglanti": "https://www.kap.org.tr/tr/Bildirim/1718238",
+   "karar": "tut",
+   "neden": "Yıl sonu sayımı ve planlı bakım için geçici duruş; üretim 11 Ocak 2027'de başlıyor."
+  },
+  "kap-1718247-TUPRS": {
+   "piyasa": "bist",
+   "hisse": "TUPRS",
+   "tarih": "2026-12-28",
+   "baslik": "Faaliyetlerin Kısmen veya Tamamen Durdurulması ya da İmkansız Hale Gelmesi: İzmit Rafinerisi Fuel Oil Dönüşüm Tesisi Bakım Duruşu",
+   "baglanti": "https://www.kap.org.tr/tr/Bildirim/1718247",
+   "karar": "tut",
+   "neden": "İzmit'te tek ünitede planlı, yaklaşık 45 günlük bakım; şirket satış hacminde doğrudan etki beklemiyor, yaklaşık 230 milyon dolar FAVÖK kaybı öngörüyor. Ana faaliyet süresiz durmuyor."
   }
  },
  "son_kontrol": {
-  "us": "2026-12-26",
-  "bist": "2026-12-26"
+  "us": "2027-01-02",
+  "bist": "2027-01-02"
  },
  "sec_no": {
   "YUM": [
@@ -419,7 +437,17 @@
   1716117,
   1716110,
   1717448,
-  1716933
+  1716933,
+  1720436,
+  1719836,
+  1719297,
+  1718334,
+  1717562,
+  1719656,
+  1719336,
+  1720349,
+  1719744,
+  1719515
  ],
  "ucuz3": {
   "us": [
